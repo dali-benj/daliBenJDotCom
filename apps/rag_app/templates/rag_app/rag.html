@@ -258,7 +258,7 @@
 
         .input-group {
             position: relative;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.75rem;
         }
 
         /* Django Query Form input styling */
@@ -304,40 +304,57 @@
             font-size: 1.1rem;
         }
 
-        /* Suggestion Chips */
-        .suggestions {
-            display: flex;
+        .source-tag-group {
+            display: inline-flex;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 1.75rem;
         }
 
-        .suggestions-title {
-            font-size: 0.82rem;
-            color: var(--text-dim);
+        .local-badge {
+            font-size: 0.76rem;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-right: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #38bdf8;
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            padding: 3px 9px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
-        .chip {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            padding: 5px 12px;
-            border-radius: 9999px;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
+        .web-badge {
+            font-size: 0.76rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            color: #a5b4fc;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 3px 9px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
-        .chip:hover {
-            background: rgba(99, 102, 241, 0.15);
-            border-color: var(--primary-light);
-            color: #ffffff;
-            transform: translateY(-1px);
+        .local-source-path {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            font-family: 'JetBrains Mono', monospace;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .local-source-path code {
+            color: #e2e8f0;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.84rem;
         }
 
         .submit-btn {
@@ -750,14 +767,6 @@
                         {{ form.query }}
                     </div>
 
-                    <!-- Suggestion Chips -->
-                    <div class="suggestions">
-                        <span class="suggestions-title">Try asking:</span>
-                        <button type="button" class="chip" onclick="setQuery('Who is Dali Ben Jemaa and what are his key expertise areas?')">About Dali Ben Jemaa</button>
-                        <button type="button" class="chip" onclick="setQuery('What projects has Dali Ben Jemaa delivered at ITU / UNICEF Giga?')">ITU / UNICEF Project</button>
-                        <button type="button" class="chip" onclick="setQuery('What are the latest developments in generative AI and agentic workflows?')">Recent GenAI Trends</button>
-                    </div>
-
                     <div style="display: none;">
                         {{ form.captcha }}
                     </div>
@@ -825,7 +834,15 @@
                             {% for doc in results.source_documents %}
                             <div class="source-card">
                                 <div class="source-meta-row">
-                                    <span class="source-tag">Source #{{ forloop.counter }}</span>
+                                    <div class="source-tag-group">
+                                        <span class="source-tag">Source #{{ forloop.counter }}</span>
+                                        {% if doc.metadata.is_local or "http" not in doc.metadata.source %}
+                                            <span class="local-badge">📁 Local Document</span>
+                                        {% else %}
+                                            <span class="web-badge">🌐 Web Intelligence</span>
+                                        {% endif %}
+                                    </div>
+
                                     {% if doc.metadata.source %}
                                         {% if "http" in doc.metadata.source %}
                                             <a href="{{ doc.metadata.source }}" target="_blank" rel="noopener noreferrer" class="source-link">
@@ -834,8 +851,8 @@
                                                 <span>↗</span>
                                             </a>
                                         {% else %}
-                                            <span style="font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">
-                                                📄 {{ doc.metadata.source }}
+                                            <span class="local-source-path">
+                                                <code>{{ doc.metadata.source }}</code>
                                             </span>
                                         {% endif %}
                                     {% endif %}
@@ -879,15 +896,6 @@
 
     <!-- Interactive Scripts -->
     <script>
-        // Suggestion chip handler
-        function setQuery(text) {
-            const queryInput = document.querySelector('input[name="query"]') || document.getElementById('id_query');
-            if (queryInput) {
-                queryInput.value = text;
-                queryInput.focus();
-            }
-        }
-
         // Copy answer to clipboard
         function copyAnswer() {
             const answerEl = document.getElementById('answer-content');

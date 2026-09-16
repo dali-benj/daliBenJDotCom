@@ -379,7 +379,28 @@ async def perform_search(query, data_file_path, index_path="faiss_index", chain_
             content_preview = doc.page_content[:100] + "..." if len(doc.page_content) > 100 else doc.page_content
             logger.info(f"Source doc {i} content preview: {content_preview}")
         
-        source_docs = [{'content': doc.page_content, 'metadata': doc.metadata} for doc in result['source_documents']]
+        source_docs = []
+        for doc in result['source_documents']:
+            meta = dict(doc.metadata) if doc.metadata else {}
+            raw_source = str(meta.get('source', '')).strip()
+
+            if raw_source.startswith('http://') or raw_source.startswith('https://'):
+                meta['is_local'] = False
+                meta['source'] = raw_source
+            else:
+                meta['is_local'] = True
+                # Format local file paths as relative, e.g. "rag_app/anime_corner_data.jsonl"
+                if "rag_app/" in raw_source:
+                    rel_path = "rag_app/" + raw_source.split("rag_app/")[-1]
+                elif "apps/" in raw_source:
+                    rel_path = raw_source.split("apps/")[-1]
+                elif raw_source:
+                    rel_path = f"rag_app/{os.path.basename(raw_source)}"
+                else:
+                    rel_path = "rag_app/anime_corner_data.jsonl"
+                meta['source'] = rel_path
+
+            source_docs.append({'content': doc.page_content, 'metadata': meta})
         logger.info(f"Processed source docs: {len(source_docs)}")
         
         return {
