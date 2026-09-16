@@ -1,6 +1,7 @@
 *.env
 *.secret
 *jsonl
+*logs*
 # Created by https://www.gitignore.io
 
 ### OSX ###

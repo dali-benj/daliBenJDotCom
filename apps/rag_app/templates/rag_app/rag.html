@@ -3,418 +3,956 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAG System - Dali Ben Jemaa</title>
+    <title>RAG Intelligence Engine | Dali Ben Jemaa</title>
+    <meta name="description" content="Retrieval-Augmented Generation (RAG) system combining FAISS vector embeddings, live Tavily web intelligence, and DeepSeek-V3 synthesis.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --primary-dark: #3730a3;
+            --accent: #06b6d4;
+            --accent-glow: rgba(6, 182, 212, 0.15);
+            --bg-body: #0b0f19;
+            --bg-card: rgba(17, 24, 39, 0.75);
+            --bg-card-hover: rgba(30, 41, 59, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-highlight: rgba(99, 102, 241, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(79, 70, 229, 0.18) 0px, transparent 45%),
+                radial-gradient(at 85% 25%, rgba(6, 182, 212, 0.12) 0px, transparent 40%),
+                radial-gradient(at 50% 80%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
         }
-        
+
         .container {
-            max-width: 1000px;
+            max-width: 1080px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 0 24px;
+            width: 100%;
         }
-        
-        .header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1rem 0;
-            margin-bottom: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+
+        /* Navigation Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(11, 15, 25, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
         }
-        
-        .header-content {
+
+        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 2rem;
+            height: 72px;
         }
-        
+
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #667eea;
-        }
-        
-        .back-link a {
-            color: #667eea;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
             text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6ee7b7;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 9999px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse-dot 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.85); }
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
             font-weight: 600;
             padding: 8px 16px;
-            border: 2px solid #667eea;
-            border-radius: 25px;
-            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 9999px;
+            transition: all 0.25s ease;
         }
-        
-        .back-link a:hover {
-            background: #667eea;
-            color: white;
-            transform: translateY(-2px);
+
+        .back-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(-3px);
         }
-        
-        .main-content {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 3rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 3.5rem 0 5rem;
         }
-        
-        .page-title {
+
+        /* Hero / Header Section */
+        .rag-hero {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
         }
-        
-        .page-title h1 {
-            font-size: 2.5rem;
-            color: #333;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+
+        .rag-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #c7d2fe;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            margin-bottom: 1.25rem;
+        }
+
+        .rag-title {
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 40%, #cbd5e1 70%, #94a3b8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
-        
-        .page-title p {
-            color: #666;
+
+        .rag-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 680px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        /* Architecture Pills */
+        .tech-badges {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: #cbd5e1;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.2s ease;
+        }
+
+        .tech-badge:hover {
+            border-color: var(--border-highlight);
+            color: #ffffff;
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Search Form Card */
+        .query-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.25rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .query-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-light), var(--accent), transparent);
+        }
+
+        .query-label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 0.75rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Django Query Form input styling */
+        .form-control,
+        input[name="query"],
+        #id_query {
+            width: 100%;
+            padding: 16px 20px;
+            padding-left: 48px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.05rem;
+            transition: all 0.25s ease;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-control:focus,
+        input[name="query"]:focus,
+        #id_query:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: rgba(15, 23, 42, 0.95);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-control::placeholder,
+        input[name="query"]::placeholder,
+        #id_query::placeholder {
+            color: var(--text-dim);
+            font-size: 0.98rem;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            pointer-events: none;
             font-size: 1.1rem;
         }
-        
-        .form-container {
-            background: #f8f9fa;
-            padding: 2rem;
-            border-radius: 15px;
-            margin-bottom: 2rem;
-            border: 1px solid #e9ecef;
+
+        /* Suggestion Chips */
+        .suggestions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 1.75rem;
         }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
+
+        .suggestions-title {
+            font-size: 0.82rem;
+            color: var(--text-dim);
             font-weight: 600;
-            color: #333;
-        }
-        
-        .form-group input {
-            width: 100%;
-            padding: 15px 20px;
-            border: 2px solid #e9ecef;
-            border-radius: 10px;
-            font-size: 16px;
-            transition: all 0.3s;
-            background: white;
-        }
-        
-        .form-group input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-        
-        .submit-btn {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 15px 30px;
-            border: none;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            width: 100%;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.05em;
+            margin-right: 4px;
         }
-        
+
+        .chip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 5px 12px;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chip:hover {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: var(--primary-light);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px 28px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4);
+        }
+
         .submit-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 8px 30px rgba(79, 70, 229, 0.6);
         }
-        
+
         .submit-btn:disabled {
-            opacity: 0.7;
+            opacity: 0.65;
             cursor: not-allowed;
             transform: none;
+            box-shadow: none;
         }
-        
+
+        /* Modern Loading Animation */
         .loading {
             display: none;
-            text-align: center;
             margin: 2rem 0;
-            padding: 2rem;
-            background: #f8f9fa;
-            border-radius: 15px;
+            padding: 2.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            animation: fadeIn 0.3s ease;
         }
-        
-        .spinner {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #667eea;
+
+        .loader-ring {
+            display: inline-block;
+            position: relative;
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1.25rem;
+        }
+
+        .loader-ring div {
+            box-sizing: border-box;
+            display: block;
+            position: absolute;
+            width: 52px;
+            height: 52px;
+            margin: 6px;
+            border: 4px solid var(--primary-light);
             border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 1rem;
+            animation: loader-spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+            border-color: var(--primary-light) transparent transparent transparent;
         }
-        
-        @keyframes spin {
+
+        .loader-ring div:nth-child(1) { animation-delay: -0.45s; }
+        .loader-ring div:nth-child(2) { animation-delay: -0.3s; }
+        .loader-ring div:nth-child(3) { animation-delay: -0.15s; }
+
+        @keyframes loader-spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        
-        .loading-text {
-            color: #667eea;
-            font-weight: 600;
-            font-size: 1.1rem;
+
+        .loading-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.4rem;
         }
-        
-        .results {
-            margin-top: 2rem;
-        }
-        
-        .answer-section {
-            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-            padding: 2rem;
-            border-radius: 15px;
-            margin-bottom: 2rem;
-            border-left: 5px solid #667eea;
-        }
-        
-        .answer-section h2 {
-            color: #333;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-        
-        .answer {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            line-height: 1.8;
-        }
-        
-        .sources-section {
-            margin-top: 2rem;
-        }
-        
-        .sources-section h2 {
-            color: #333;
-            margin-bottom: 1.5rem;
-            font-size: 1.5rem;
-        }
-        
-        .source-doc {
-            background: white;
-            border: 1px solid #e9ecef;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            transition: all 0.3s;
-        }
-        
-        .source-doc:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        }
-        
-        .source-doc h4 {
-            color: #667eea;
-            margin-bottom: 0.5rem;
-            font-size: 1rem;
-        }
-        
-        .source-doc p {
-            margin-bottom: 0.5rem;
-            color: #666;
-        }
-        
-        .source-doc .metadata {
+
+        .loading-subtitle {
             font-size: 0.9rem;
-            color: #999;
-            font-style: italic;
+            color: var(--text-muted);
         }
-        
-        .error {
-            background: linear-gradient(135deg, #ffe6e6, #ffcccc);
-            color: #d63384;
-            padding: 1.5rem;
-            border-radius: 10px;
-            margin: 1rem 0;
-            border-left: 5px solid #d63384;
-            font-weight: 600;
+
+        /* Results Container */
+        .results {
+            animation: fadeIn 0.4s ease;
         }
-        
-        .feature-badges {
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Answer Card */
+        .answer-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-highlight);
+            border-radius: 24px;
+            padding: 2.25rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px -10px rgba(79, 70, 229, 0.2);
+        }
+
+        .answer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent), var(--primary));
+        }
+
+        .answer-header {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
             gap: 1rem;
-            margin: 2rem 0;
+        }
+
+        .answer-header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .ai-pill {
+            background: rgba(6, 182, 212, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            padding: 3px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .answer-text {
+            color: #f1f5f9;
+            font-size: 1.05rem;
+            line-height: 1.85;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        /* Sources Section */
+        .sources-section {
+            margin-top: 2.5rem;
+        }
+
+        .sources-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .sources-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sources-count {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .source-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.25s ease;
+        }
+
+        .source-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.4);
+        }
+
+        .source-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 1rem;
             flex-wrap: wrap;
         }
-        
-        .badge {
-            background: rgba(102, 126, 234, 0.1);
-            color: #667eea;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
+
+        .source-tag {
+            font-size: 0.78rem;
             font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            color: #a5b4fc;
+            background: rgba(99, 102, 241, 0.12);
+            padding: 3px 8px;
+            border-radius: 6px;
         }
-        
+
+        .source-link {
+            color: #38bdf8;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+            max-width: 450px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .source-link:hover {
+            color: #7dd3fc;
+            text-decoration: underline;
+        }
+
+        .source-title-text {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.6rem;
+        }
+
+        .source-snippet {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            background: rgba(11, 15, 25, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Error Banner */
+        .error-banner {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-left: 4px solid #ef4444;
+            color: #fca5a5;
+            padding: 1.25rem 1.5rem;
+            border-radius: 14px;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #070a11;
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0 2.5rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .footer-nav a:hover {
+            color: #ffffff;
+        }
+
+        .copyright {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
         @media (max-width: 768px) {
-            .container {
-                padding: 10px;
-            }
-            
-            .main-content {
-                padding: 2rem 1.5rem;
-            }
-            
-            .page-title h1 {
+            .rag-title {
                 font-size: 2rem;
             }
-            
-            .header-content {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
+            .query-card {
+                padding: 1.5rem;
+            }
+            .answer-card {
+                padding: 1.5rem;
+            }
+            nav {
+                height: 64px;
+            }
+            .header-actions .status-pill {
+                display: none;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="header-content">
-                <div class="logo">Dali Ben Jemaa</div>
-                <div class="back-link">
-                    <a href="/">← Back to Portfolio</a>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">Dali Ben Jemaa<span>.</span></a>
+                <div class="header-actions">
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        <span>RAG Engine Online</span>
+                    </div>
+                    <a href="/" class="back-link">← Back to Portfolio</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Hero Introduction -->
+            <div class="rag-hero">
+                <div class="rag-badge">
+                    <span>⚡</span>
+                    <span>Retrieval-Augmented Generation</span>
+                </div>
+                <h1 class="rag-title">AI Knowledge & Web Retrieval</h1>
+                <p class="rag-desc">
+                    Ask questions and receive accurate, grounded answers powered by FAISS vector embeddings, live Tavily search engine intelligence, and DeepSeek-V3 synthesis.
+                </p>
+
+                <div class="tech-badges">
+                    <span class="tech-badge">⚡ DeepSeek-V3</span>
+                    <span class="tech-badge">🔍 Tavily Web Engine</span>
+                    <span class="tech-badge">🧠 FastEmbed Embeddings</span>
+                    <span class="tech-badge">📚 FAISS Vector Store</span>
+                    <span class="tech-badge">🛡️ Hallucination Guardrails</span>
                 </div>
             </div>
-        </div>
 
-        <div class="main-content">
-            <div class="page-title">
-                <h1>RAG-Powered Q&A System</h1>
-                <p>Ask questions and get intelligent answers powered by Retrieval-Augmented Generation</p>
-            </div>
-
-            <div class="feature-badges">
-                <span class="badge">🤖 AI-Powered</span>
-                <span class="badge">🔍 Real-time Search</span>
-                <span class="badge">📚 Document Analysis</span>
-                <span class="badge">⚡ Async Processing</span>
-            </div>
-
-            <div class="form-container">
+            <!-- Query Input Card -->
+            <div class="query-card">
                 <form method="post" id="rag-form">
                     {% csrf_token %}
-                    <div class="form-group">
-                        <label for="id_query">Ask your question:</label>
+                    <label for="id_query" class="query-label">Enter your query or research prompt:</label>
+                    <div class="input-group">
+                        <span class="input-icon">🔍</span>
                         {{ form.query }}
                     </div>
-                    <div class="form-group">
+
+                    <!-- Suggestion Chips -->
+                    <div class="suggestions">
+                        <span class="suggestions-title">Try asking:</span>
+                        <button type="button" class="chip" onclick="setQuery('Who is Dali Ben Jemaa and what are his key expertise areas?')">About Dali Ben Jemaa</button>
+                        <button type="button" class="chip" onclick="setQuery('What projects has Dali Ben Jemaa delivered at ITU / UNICEF Giga?')">ITU / UNICEF Project</button>
+                        <button type="button" class="chip" onclick="setQuery('What are the latest developments in generative AI and agentic workflows?')">Recent GenAI Trends</button>
+                    </div>
+
+                    <div style="display: none;">
                         {{ form.captcha }}
                     </div>
-                    <button type="submit" id="submit-btn" class="submit-btn">Search</button>
+
+                    <button type="submit" id="submit-btn" class="submit-btn">
+                        <span>Execute Search & Generate</span>
+                        <span>→</span>
+                    </button>
                 </form>
             </div>
-            
+
+            <!-- Animated Processing Indicator -->
             <div class="loading" id="loading">
-                <div class="spinner"></div>
-                <div class="loading-text">Processing your query... This may take a few moments.</div>
+                <div class="loader-ring">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <div class="loading-title" id="loading-title">Retrieving context & synthesizing response...</div>
+                <div class="loading-subtitle" id="loading-subtitle">Querying FAISS vector index & searching Tavily web engine</div>
             </div>
 
+            <!-- Error Banner -->
+            {% if error_message %}
+                <div class="error-banner">
+                    <span style="font-size: 1.25rem;">⚠️</span>
+                    <div>
+                        <strong>Search Notice:</strong> {{ error_message }}
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Results Section -->
             {% if results %}
-                <div class="results">
-                    <div class="answer-section">
-                        <h2>💡 Answer</h2>
-                        <div class="answer">{{ results.answer }}</div>
+                <div class="results" id="results-area">
+                    <!-- Synthesized Answer -->
+                    <div class="answer-card">
+                        <div class="answer-header">
+                            <div class="answer-header-title">
+                                <span>💡</span>
+                                <span>Synthesized Answer</span>
+                                <span class="ai-pill">DeepSeek-V3</span>
+                            </div>
+                            <button type="button" class="copy-btn" id="copy-answer-btn" onclick="copyAnswer()">
+                                <span>📋</span>
+                                <span id="copy-btn-text">Copy Answer</span>
+                            </button>
+                        </div>
+                        <div class="answer-text" id="answer-content">{{ results.answer }}</div>
                     </div>
 
+                    <!-- Referenced Sources -->
                     {% if results.source_documents %}
                     <div class="sources-section">
-                        <h2>📚 Source Documents</h2>
-                        {% for doc in results.source_documents %}
-                            <div class="source-doc">
-                                <h4>Document {{ forloop.counter }}</h4>
-                                {% if doc.content %}
-                                    <p>{{ doc.content|truncatewords:50 }}</p>
-                                {% else %}
-                                    <p><em>No content available</em></p>
-                                {% endif %}
-                                <div class="metadata">
-                                    {% if doc.metadata %}
-                                        <strong>Source:</strong> {{ doc.metadata.source|default:"Unknown" }}
-                                        {% if doc.metadata.title %}
-                                            <br><strong>Title:</strong> {{ doc.metadata.title }}
+                        <div class="sources-header">
+                            <div class="sources-title">
+                                <span>📚</span>
+                                <span>Grounding Context & Sources</span>
+                            </div>
+                            <div class="sources-count">{{ results.source_documents|length }} Sources Retrieved</div>
+                        </div>
+
+                        <div class="sources-grid">
+                            {% for doc in results.source_documents %}
+                            <div class="source-card">
+                                <div class="source-meta-row">
+                                    <span class="source-tag">Source #{{ forloop.counter }}</span>
+                                    {% if doc.metadata.source %}
+                                        {% if "http" in doc.metadata.source %}
+                                            <a href="{{ doc.metadata.source }}" target="_blank" rel="noopener noreferrer" class="source-link">
+                                                <span>🔗</span>
+                                                <span>{{ doc.metadata.source }}</span>
+                                                <span>↗</span>
+                                            </a>
+                                        {% else %}
+                                            <span style="font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">
+                                                📄 {{ doc.metadata.source }}
+                                            </span>
                                         {% endif %}
-                                    {% else %}
-                                        <strong>Source:</strong> Unknown
                                     {% endif %}
                                 </div>
+
+                                {% if doc.metadata.title %}
+                                    <div class="source-title-text">{{ doc.metadata.title }}</div>
+                                {% endif %}
+
+                                {% if doc.content %}
+                                    <div class="source-snippet">{{ doc.content|truncatewords:65 }}</div>
+                                {% else %}
+                                    <div class="source-snippet" style="font-style: italic; color: var(--text-dim);">No preview snippet available.</div>
+                                {% endif %}
                             </div>
-                        {% endfor %}
+                            {% endfor %}
+                        </div>
                     </div>
                     {% endif %}
                 </div>
-            {% elif error_message %}
-                <div class="error">
-                    <strong>⚠️ Error:</strong> {{ error_message }}
-                </div>
             {% endif %}
         </div>
-    </div>
-    
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-nav">
+                <a href="/">Portfolio</a>
+                <a href="/#experience">Experience</a>
+                <a href="/#expertise">Expertise</a>
+                <a href="/#projects">Projects</a>
+                <a href="/#contact">Contact</a>
+                <a href="https://github.com/dali-benj/daliBenJDotCom" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Dali Ben Jemaa. All rights reserved. RAG Engine powered by FAISS, Tavily & DeepSeek.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
     <script>
+        // Suggestion chip handler
+        function setQuery(text) {
+            const queryInput = document.querySelector('input[name="query"]') || document.getElementById('id_query');
+            if (queryInput) {
+                queryInput.value = text;
+                queryInput.focus();
+            }
+        }
+
+        // Copy answer to clipboard
+        function copyAnswer() {
+            const answerEl = document.getElementById('answer-content');
+            const copyBtnText = document.getElementById('copy-btn-text');
+            if (!answerEl) return;
+
+            navigator.clipboard.writeText(answerEl.innerText).then(() => {
+                if (copyBtnText) {
+                    copyBtnText.textContent = 'Copied!';
+                    setTimeout(() => {
+                        copyBtnText.textContent = 'Copy Answer';
+                    }, 2000);
+                }
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        // Form submission & loading state
         document.getElementById('rag-form').addEventListener('submit', function(e) {
             const submitBtn = document.getElementById('submit-btn');
             const loading = document.getElementById('loading');
-            const queryInput = document.querySelector('input[name="query"]');
-            
-            // Validate input
-            if (!queryInput.value.trim()) {
+            const queryInput = document.querySelector('input[name="query"]') || document.getElementById('id_query');
+
+            if (!queryInput || !queryInput.value.trim()) {
                 e.preventDefault();
-                alert('Please enter a question before searching.');
+                alert('Please enter a question or topic before searching.');
                 return;
             }
-            
-            // Show loading state
+
+            // Show loading animation
             loading.style.display = 'block';
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Processing...';
-            
-            // Scroll to loading indicator
-            loading.scrollIntoView({ behavior: 'smooth' });
+            submitBtn.innerHTML = '<span>Processing Query...</span>';
+
+            // Scroll smoothly to loader
+            loading.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Cycle through status messages for dynamic feedback
+            const messages = [
+                { title: 'Querying FAISS vector index...', sub: 'Scanning local high-dimensional document embeddings' },
+                { title: 'Searching Tavily web engine...', sub: 'Extracting live, real-time web context' },
+                { title: 'Synthesizing response with DeepSeek...', sub: 'Running inference with DeepSeek-V3' }
+            ];
+
+            let step = 0;
+            const titleEl = document.getElementById('loading-title');
+            const subEl = document.getElementById('loading-subtitle');
+
+            const interval = setInterval(() => {
+                step = (step + 1) % messages.length;
+                if (titleEl && subEl) {
+                    titleEl.textContent = messages[step].title;
+                    subEl.textContent = messages[step].sub;
+                }
+            }, 2500);
         });
-        
-        // Add some interactive effects
+
+        // Scroll to results automatically if present
         document.addEventListener('DOMContentLoaded', function() {
-            const sourceDocs = document.querySelectorAll('.source-doc');
-            sourceDocs.forEach(doc => {
-                doc.addEventListener('click', function() {
-                    this.style.transform = 'scale(1.02)';
-                    setTimeout(() => {
-                        this.style.transform = '';
-                    }, 200);
-                });
-            });
+            const resultsArea = document.getElementById('results-area');
+            if (resultsArea) {
+                // If this is a response render with results, scroll down gently to results
+                resultsArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         });
     </script>
 </body>

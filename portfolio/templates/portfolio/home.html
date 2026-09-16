@@ -3,378 +3,1014 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ name }} - {{ title }}</title>
+    <title>{{ name }} | {{ title }}</title>
+    <meta name="description" content="{{ tagline }}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
     <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --primary-dark: #3730a3;
+            --accent: #06b6d4;
+            --accent-glow: rgba(6, 182, 212, 0.15);
+            --bg-body: #0b0f19;
+            --bg-card: rgba(17, 24, 39, 0.75);
+            --bg-card-hover: rgba(30, 41, 59, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-highlight: rgba(99, 102, 241, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(79, 70, 229, 0.18) 0px, transparent 45%),
+                radial-gradient(at 85% 25%, rgba(6, 182, 212, 0.12) 0px, transparent 40%),
+                radial-gradient(at 50% 80%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
         }
-        
+
         .container {
-            max-width: 1200px;
+            max-width: 1180px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 24px;
         }
-        
+
+        /* Navigation */
         header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1rem 0;
             position: sticky;
             top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            background: rgba(11, 15, 25, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
         }
-        
+
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            height: 72px;
         }
-        
+
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #667eea;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        
+
+        .logo span {
+            color: var(--accent);
+        }
+
         .nav-links {
             display: flex;
+            align-items: center;
             list-style: none;
             gap: 2rem;
         }
-        
+
         .nav-links a {
             text-decoration: none;
-            color: #333;
+            color: var(--text-muted);
+            font-size: 0.92rem;
             font-weight: 500;
-            transition: color 0.3s;
+            transition: all 0.2s ease;
         }
-        
+
         .nav-links a:hover {
-            color: #667eea;
+            color: #ffffff;
         }
-        
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #ffffff !important;
+            padding: 8px 18px;
+            border-radius: 9999px;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5);
+        }
+
+        /* Hero Section */
         .hero {
+            padding: 6rem 0 4rem;
             text-align: center;
-            padding: 4rem 0;
-            color: white;
+            position: relative;
         }
-        
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #c7d2fe;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+        }
+
         .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-size: 3.75rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(135deg, #ffffff 40%, #cbd5e1 70%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        
-        .hero h2 {
+
+        .hero-title {
             font-size: 1.5rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
         }
-        
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            opacity: 0.8;
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 760px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
         }
-        
-        .cta-buttons {
+
+        .hero-actions {
             display: flex;
             gap: 1rem;
             justify-content: center;
+            align-items: center;
             flex-wrap: wrap;
+            margin-bottom: 3.5rem;
         }
-        
+
         .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 50px;
-            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 28px;
+            border-radius: 12px;
+            font-size: 0.95rem;
             font-weight: 600;
-            transition: all 0.3s;
+            text-decoration: none;
+            transition: all 0.25s ease;
             cursor: pointer;
         }
-        
+
         .btn-primary {
-            background: white;
-            color: #667eea;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
         }
-        
+
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.6);
         }
-        
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            border: 2px solid white;
+
+        .btn-accent {
+            background: rgba(6, 182, 212, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(6, 182, 212, 0.4);
         }
-        
-        .btn-secondary:hover {
-            background: white;
-            color: #667eea;
+
+        .btn-accent:hover {
+            background: rgba(6, 182, 212, 0.25);
+            transform: translateY(-2px);
+            color: #ffffff;
         }
-        
-        .section {
-            background: white;
-            margin: 2rem 0;
-            padding: 3rem 0;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
         }
-        
-        .section h2 {
-            text-align: center;
-            margin-bottom: 2rem;
-            color: #333;
-            font-size: 2.5rem;
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
         }
-        
-        .skills-grid {
+
+        /* Impact Metrics Grid */
+        .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-top: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            max-width: 1050px;
+            margin: 0 auto;
         }
-        
-        .skill-item {
-            background: #f8f9fa;
-            padding: 1rem;
-            border-radius: 10px;
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.75rem 1.25rem;
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
             text-align: center;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-highlight);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-value {
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
             font-weight: 600;
-            color: #667eea;
-            transition: transform 0.3s;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
         }
-        
-        .skill-item:hover {
-            transform: translateY(-5px);
-            background: #667eea;
-            color: white;
+
+        .stat-sub {
+            font-size: 0.8rem;
+            color: var(--text-dim);
         }
-        
-        .projects-grid {
+
+        /* Section Layouts */
+        .section {
+            padding: 5rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-tag {
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Pillars / About */
+        .pillars-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.5rem;
         }
-        
-        .project-card {
-            background: #f8f9fa;
+
+        .pillar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
             padding: 2rem;
-            border-radius: 15px;
-            transition: transform 0.3s;
+            transition: all 0.3s ease;
         }
-        
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+        .pillar-card:hover {
+            border-color: var(--border-highlight);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
         }
-        
-        .project-card h3 {
-            color: #667eea;
+
+        .pillar-icon {
+            font-size: 2rem;
+            margin-bottom: 1.25rem;
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.12);
+            padding: 12px;
+            border-radius: 14px;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+        }
+
+        .pillar-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.25rem;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .timeline-card:hover {
+            border-color: var(--border-highlight);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .timeline-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
             margin-bottom: 1rem;
         }
-        
-        .tech-stack {
+
+        .timeline-role {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .timeline-company {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .timeline-location {
+            color: var(--text-dim);
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        .timeline-meta {
+            text-align: right;
+        }
+
+        .timeline-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 4px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .badge-domain {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #a5b4fc;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .timeline-bullets {
+            list-style: none;
+            margin-top: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .timeline-bullets li {
+            position: relative;
+            padding-left: 24px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .timeline-bullets li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            top: -1px;
+            color: var(--primary-light);
+            font-size: 1.1rem;
+        }
+
+        /* Featured Live Project Card */
+        .featured-card {
+            background: linear-gradient(135deg, rgba(30, 27, 75, 0.6) 0%, rgba(17, 24, 39, 0.9) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            border-radius: 24px;
+            padding: 2.75rem;
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .featured-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34d399;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+        }
+
+        .featured-title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-subtitle {
+            font-size: 1.05rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .featured-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.75rem;
+            max-width: 820px;
+        }
+
+        .tech-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
-            margin: 1rem 0;
+            margin-bottom: 2rem;
         }
-        
+
         .tech-tag {
-            background: #667eea;
-            color: white;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-family: 'JetBrains Mono', monospace;
         }
-        
-        .project-links {
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-group {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-group:hover {
+            border-color: var(--border-highlight);
+            transform: translateY(-3px);
+        }
+
+        .skill-group-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1.25rem;
             display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
+            align-items: center;
+            gap: 10px;
         }
-        
-        .project-links a {
-            color: #667eea;
-            text-decoration: none;
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-pill {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .skill-pill:hover {
+            background: rgba(99, 102, 241, 0.25);
+            color: #ffffff;
+            border-color: var(--primary-light);
+        }
+
+        /* Education & Languages Grid */
+        .edu-lang-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .edu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .edu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .edu-card:hover {
+            border-color: var(--border-highlight);
+        }
+
+        .edu-degree {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .edu-school {
+            color: var(--accent);
+            font-size: 0.95rem;
             font-weight: 600;
+            margin-bottom: 4px;
         }
-        
-        .project-links a:hover {
-            text-decoration: underline;
+
+        .edu-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 8px;
         }
-        
-        .experience-item, .education-item {
-            background: #f8f9fa;
-            padding: 2rem;
-            border-radius: 15px;
-            margin-bottom: 1rem;
+
+        .edu-focus {
+            font-size: 0.88rem;
+            color: var(--text-muted);
         }
-        
-        .experience-item h3, .education-item h3 {
-            color: #667eea;
+
+        .lang-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .lang-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lang-flag {
+            font-size: 1.75rem;
+        }
+
+        .lang-name {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .lang-level {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background: #070a11;
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 0 3rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #ffffff;
             margin-bottom: 0.5rem;
         }
-        
-        .duration {
-            color: #666;
-            font-style: italic;
-            margin-bottom: 1rem;
+
+        .footer-desc {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1rem;
         }
-        
-        footer {
-            background: #333;
-            color: white;
-            text-align: center;
-            padding: 2rem 0;
-            margin-top: 2rem;
-        }
-        
-        .contact-links {
+
+        .contact-methods {
             display: flex;
             justify-content: center;
-            gap: 2rem;
-            margin-top: 1rem;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
         }
-        
-        .contact-links a {
-            color: white;
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #e2e8f0;
             text-decoration: none;
-            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
         }
-        
-        .contact-links a:hover {
-            color: #667eea;
+
+        .contact-item:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary-light);
+            color: #ffffff;
+            transform: translateY(-2px);
         }
-        
+
+        .copyright {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .edu-lang-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 768px) {
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: 2.6rem;
             }
-            
+            .hero-title {
+                font-size: 1.25rem;
+            }
             .nav-links {
                 display: none;
             }
-            
-            .cta-buttons {
+            .timeline-top {
                 flex-direction: column;
-                align-items: center;
+            }
+            .timeline-meta {
+                text-align: left;
+            }
+            .featured-card {
+                padding: 1.75rem;
             }
         }
     </style>
 </head>
 <body>
+
+    <!-- Navigation -->
     <header>
-        <nav class="container">
-            <div class="logo">{{ name }}</div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    {{ name }}<span>.</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#featured">Live RAG</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="/rag/" class="nav-cta">Try RAG System</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
+        <!-- Hero Section -->
         <section class="hero">
             <div class="container">
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    <span>📍 {{ location }}</span>
+                </div>
                 <h1>{{ name }}</h1>
-                <h2>{{ title }}</h2>
-                <p>Passionate about building intelligent systems that solve real-world problems. Specializing in machine learning, deep learning, and full-stack development.</p>
-                <div class="cta-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="/rag/" class="btn btn-secondary">Try RAG Demo</a>
+                <div class="hero-title">{{ title }}</div>
+                <p class="hero-desc">{{ tagline }}</p>
+
+                <div class="hero-actions">
+                    <a href="#experience" class="btn btn-primary">
+                        <span>💼 Explore Experience</span>
+                    </a>
+                    <a href="/rag/" class="btn btn-accent">
+                        <span>🤖 Try Live RAG System</span>
+                    </a>
+                    <a href="#contact" class="btn btn-ghost">
+                        <span>📬 Contact Me</span>
+                    </a>
+                </div>
+
+                <!-- Impact Metrics -->
+                <div class="stats-grid">
+                    {% for stat in stats %}
+                    <div class="stat-card">
+                        <div class="stat-value">{{ stat.value }}</div>
+                        <div class="stat-label">{{ stat.label }}</div>
+                        <div class="stat-sub">{{ stat.sub }}</div>
+                    </div>
+                    {% endfor %}
                 </div>
             </div>
         </section>
 
-        <div class="container">
-            <section class="section" id="skills">
-                <h2>Technical Skills</h2>
-                <div class="skills-grid">
-                    {% for skill in skills %}
-                    <div class="skill-item">{{ skill }}</div>
+        <!-- About / Domain Pillars -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Core Expertise</span>
+                    <h2 class="section-title">Bridging Data Science & Business Value</h2>
+                    <p class="section-subtitle">A multidisciplinary engineering approach to building scalable predictive and generative AI systems.</p>
+                </div>
+
+                <div class="pillars-grid">
+                    <div class="pillar-card">
+                        <div class="pillar-icon">🎯</div>
+                        <h3>Predictive Modeling & Recommendation</h3>
+                        <p>Specialized in crafting high-accuracy recommendation engines and demand forecasting solutions that directly increase client retention and drive millions in verified business savings.</p>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="pillar-icon">⚡</div>
+                        <h3>Big Data & Real-Time Architectures</h3>
+                        <p>Architecting robust data ingestion and processing pipelines using Python, Apache Spark, and cloud platforms (AWS SageMaker), cutting batch execution runtimes by up to 50%.</p>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="pillar-icon">🤖</div>
+                        <h3>Generative AI & Agentic Systems</h3>
+                        <p>Designing modern Retrieval-Augmented Generation (RAG) pipelines, vector database search (FAISS), multi-agent workflows, and LLM fine-tuning tailored for domain-specific automation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Experience Section -->
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Career History</span>
+                    <h2 class="section-title">Professional Experience</h2>
+                    <p class="section-subtitle">Track record of technical leadership and impactful delivery across global agencies and enterprise industries.</p>
+                </div>
+
+                <div class="timeline">
+                    {% for exp in experience %}
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <div>
+                                <div class="timeline-role">{{ exp.position }}</div>
+                                <div class="timeline-company">
+                                    {{ exp.company }}
+                                    <span class="timeline-location">• {{ exp.location }}</span>
+                                </div>
+                            </div>
+                            <div class="timeline-meta">
+                                <div class="timeline-date">{{ exp.duration }}</div>
+                                <span class="badge-domain">{{ exp.badge }}</span>
+                            </div>
+                        </div>
+                        <ul class="timeline-bullets">
+                            {% for bullet in exp.bullets %}
+                            <li>{{ bullet }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
                     {% endfor %}
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section class="section" id="projects">
-                <h2>Featured Projects</h2>
-                <div class="projects-grid">
-                    {% for project in projects %}
-                    <div class="project-card">
-                        <h3>{{ project.title }}</h3>
-                        <p>{{ project.description }}</p>
-                        <div class="tech-stack">
-                            {% for tech in project.tech_stack %}
-                            <span class="tech-tag">{{ tech }}</span>
-                            {% endfor %}
+        <!-- Featured Live Project Section -->
+        <section class="section" id="featured">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Interactive Application</span>
+                    <h2 class="section-title">Live System Demonstration</h2>
+                    <p class="section-subtitle">Explore an end-to-end intelligent retrieval application running in production.</p>
+                </div>
+
+                <div class="featured-card">
+                    <div class="featured-badge">⚡ Live On This Server</div>
+                    <h3 class="featured-title">{{ featured_project.title }}</h3>
+                    <div class="featured-subtitle">{{ featured_project.subtitle }}</div>
+                    <p class="featured-desc">{{ featured_project.description }}</p>
+
+                    <div class="tech-tags">
+                        {% for tech in featured_project.tech_stack %}
+                        <span class="tech-tag">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="{{ featured_project.demo_url }}" class="btn btn-primary">
+                            <span>🚀 Launch Live Demo</span>
+                        </a>
+                        <a href="{{ featured_project.github_url }}" target="_blank" class="btn btn-ghost">
+                            <span>📂 Source Code on GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Technical Competencies</span>
+                    <h2 class="section-title">Skills & Tooling</h2>
+                    <p class="section-subtitle">Modern stack spanning machine learning frameworks, data engineering tools, and cloud infrastructure.</p>
+                </div>
+
+                <div class="skills-grid">
+                    {% for group in skill_categories %}
+                    <div class="skill-group">
+                        <div class="skill-group-title">
+                            <span>{{ group.icon }}</span>
+                            <span>{{ group.category }}</span>
                         </div>
-                        <div class="project-links">
-                            {% if project.github_url != '#' %}
-                            <a href="{{ project.github_url }}" target="_blank">GitHub</a>
-                            {% endif %}
-                            {% if project.demo_url != '#' %}
-                            <a href="{{ project.demo_url }}">Live Demo</a>
-                            {% endif %}
+                        <div class="skill-list">
+                            {% for skill in group.skills %}
+                            <span class="skill-pill">{{ skill }}</span>
+                            {% endfor %}
                         </div>
                     </div>
                     {% endfor %}
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section class="section" id="experience">
-                <h2>Professional Experience</h2>
-                {% for exp in experience %}
-                <div class="experience-item">
-                    <h3>{{ exp.position }} - {{ exp.company }}</h3>
-                    <div class="duration">{{ exp.duration }}</div>
-                    <p>{{ exp.description }}</p>
+        <!-- Education & Languages -->
+        <section class="section" id="education">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Academic Background</span>
+                    <h2 class="section-title">Education & Languages</h2>
+                    <p class="section-subtitle">Strong mathematical, telecommunications, and software engineering pedigree.</p>
                 </div>
-                {% endfor %}
-            </section>
 
-            <section class="section" id="education">
-                <h2>Education</h2>
-                {% for edu in education %}
-                <div class="education-item">
-                    <h3>{{ edu.degree }}</h3>
-                    <div class="duration">{{ edu.school }} - {{ edu.year }}</div>
-                    <p><strong>Focus:</strong> {{ edu.focus }}</p>
+                <div class="edu-lang-grid">
+                    <div class="edu-list">
+                        {% for edu in education %}
+                        <div class="edu-card">
+                            <div class="edu-degree">{{ edu.degree }}</div>
+                            <div class="edu-school">{{ edu.school }} · <span style="font-weight: 400; color: var(--text-dim);">{{ edu.location }}</span></div>
+                            <div class="edu-time">{{ edu.duration }}</div>
+                            <div class="edu-focus"><strong>Focus:</strong> {{ edu.focus }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="lang-list">
+                        {% for lang in languages %}
+                        <div class="lang-card">
+                            <span class="lang-flag">{{ lang.flag }}</span>
+                            <div>
+                                <div class="lang-name">{{ lang.language }}</div>
+                                <div class="lang-level">{{ lang.level }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
                 </div>
-                {% endfor %}
-            </section>
-        </div>
+            </div>
+        </section>
     </main>
 
+    <!-- Footer / Contact Section -->
     <footer id="contact">
         <div class="container">
-            <h2>Get In Touch</h2>
-            <p>Let's collaborate on your next ML project!</p>
-            <div class="contact-links">
-                <a href="mailto:{{ email }}">Email</a>
-                <a href="{{ github }}" target="_blank">GitHub</a>
-                <a href="{{ linkedin }}" target="_blank">LinkedIn</a>
+            <h2 class="footer-title">Let's Connect</h2>
+            <p class="footer-desc">Open to strategic AI initiatives, technical advisory, and senior data science challenges.</p>
+
+            <div class="contact-methods">
+                <a href="mailto:{{ email }}" class="contact-item">
+                    <span>✉️</span>
+                    <span>{{ email }}</span>
+                </a>
+                <a href="{{ linkedin }}" target="_blank" class="contact-item">
+                    <span>🔗</span>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="{{ github }}" target="_blank" class="contact-item">
+                    <span>💻</span>
+                    <span>GitHub</span>
+                </a>
+                <div class="contact-item" style="cursor: default;">
+                    <span>📍</span>
+                    <span>{{ location }}</span>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2026 {{ name }}. All rights reserved.
             </div>
         </div>
     </footer>
+
 </body>
 </html>
