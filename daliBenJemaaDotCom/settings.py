@@ -196,6 +196,7 @@ RECAPTCHA_REQUIRED_SCORE = 0.85  # Set a threshold (0.0 to 1.0)
 RECAPTCHA_PUBLIC_KEY = os.environ.get('RECAPTCHA_PUBLIC_KEY')
 RECAPTCHA_PRIVATE_KEY = os.environ.get('RECAPTCHA_PRIVATE_KEY')
 DEEPSEEK_API_KEY = os.environ.get('DEEPSEEK_API_KEY')
+TAVILY_API_KEY = os.environ.get('TAVILY_API_KEY')
 DEBUG = os.environ.get('DEBUG') == 'True' # Convert to boolean.
 ALLOWED_HOSTS = ['*'] if DEBUG else os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').replace('"', '').split(',')
 

@@ -77,6 +77,84 @@ def sync_deepseek_api_call(prompt, stop=None):
         raise
 
 
+async def fetch_tavily_results(query, max_results=5):
+    """Fetch search results using Tavily Search API."""
+    import logging
+    logger = logging.getLogger(__name__)
+
+    api_key = getattr(settings, 'TAVILY_API_KEY', None) or os.environ.get('TAVILY_API_KEY')
+    if not api_key:
+        logger.warning("TAVILY_API_KEY is not configured; cannot use Tavily search.")
+        return []
+
+    # 1. Try official tavily-python SDK if installed
+    try:
+        from tavily import AsyncTavilyClient
+        client = AsyncTavilyClient(api_key=api_key)
+        response = await client.search(
+            query=query,
+            max_results=max_results,
+            search_depth="basic"
+        )
+        results = response.get('results', [])
+        documents = []
+        for r in results:
+            content = r.get('content') or r.get('raw_content') or ''
+            if content.strip():
+                documents.append(Document(
+                    page_content=content.strip(),
+                    metadata={
+                        'source': r.get('url', ''),
+                        'title': r.get('title', '')
+                    }
+                ))
+        if documents:
+            logger.info(f"Tavily SDK returned {len(documents)} documents for query: '{query}'")
+            return documents
+    except ImportError:
+        logger.debug("tavily-python SDK not installed; falling back to direct Tavily REST API.")
+    except Exception as e:
+        logger.warning(f"Tavily SDK search error: {e}; falling back to direct REST API.")
+
+    # 2. Direct async HTTP request to Tavily REST API
+    try:
+        url = "https://api.tavily.com/search"
+        payload = {
+            "api_key": api_key,
+            "query": query,
+            "max_results": max_results,
+            "search_depth": "basic",
+            "include_answer": False
+        }
+        headers = {
+            "Content-Type": "application/json"
+        }
+        async with aiohttp.ClientSession() as session:
+            async with session.post(url, json=payload, headers=headers, timeout=aiohttp.ClientTimeout(total=25)) as resp:
+                if resp.status == 200:
+                    data = await resp.json()
+                    documents = []
+                    for r in data.get('results', []):
+                        content = r.get('content') or r.get('raw_content') or ''
+                        if content.strip():
+                            documents.append(Document(
+                                page_content=content.strip(),
+                                metadata={
+                                    'source': r.get('url', ''),
+                                    'title': r.get('title', '')
+                                }
+                            ))
+                    logger.info(f"Tavily REST API returned {len(documents)} documents for query: '{query}'")
+                    return documents
+                else:
+                    err_text = await resp.text()
+                    logger.error(f"Tavily REST API returned status {resp.status}: {err_text[:200]}")
+                    return []
+    except Exception as e:
+        logger.error(f"Tavily search request exception: {e}")
+        return []
+
+
 async def fetch_searxng_results(query, max_results=10):
     """Fetch search results from self-hosted SearxNG instance."""
     import aiohttp
@@ -123,8 +201,30 @@ async def fetch_searxng_results(query, max_results=10):
         logger.error(f"SearxNG search error: {str(e)}")
         return []
 
-async def fetch_and_extract(query, max_results=10, delay=2):
-    import time
+
+async def fetch_single_url(session, result):
+    link = result["link"]
+    try:
+        async with session.get(link, timeout=aiohttp.ClientTimeout(total=20)) as response:
+            response.raise_for_status()
+            html_content = await response.text()
+            
+            extracted_text = extract(html_content, favor_recall=True)
+            if extracted_text:
+                return Document(page_content=extracted_text.strip(), metadata={"source": link, "title": result.get("title", "")})
+            else:
+                soup = BeautifulSoup(html_content, 'html.parser')
+                body = soup.find('body')
+                text_content = body.text.strip() if body else ''
+                if text_content:
+                    return Document(page_content=text_content, metadata={"source": link, "title": result.get("title", "")})
+                else:
+                    return None
+    except Exception as e:
+        return None
+
+
+async def fetch_and_extract(query, max_results=5, delay=1):
     import logging
     logger = logging.getLogger(__name__)
     
@@ -134,92 +234,50 @@ async def fetch_and_extract(query, max_results=10, delay=2):
         logger.info(f"Using cached search results for '{query}'")
         return _search_cache[cache_key]
     
-    # Try DuckDuckGo first, then fallback to SearxNG
-    web_results = []
-    
-    # First attempt: DuckDuckGo
-    logger.info(f"Trying DuckDuckGo search for '{query}' with max_results={max_results}")
-    await asyncio.sleep(delay)  # Initial delay
-    
-    max_retries = 2
-    for attempt in range(max_retries):
+    documents = []
+
+    # 1. Primary search engine: Tavily
+    logger.info(f"Searching web using Tavily for '{query}' with max_results={max_results}")
+    documents = await fetch_tavily_results(query, max_results=max_results)
+
+    # 2. Fallback to SearxNG if Tavily returned no documents
+    if not documents:
+        logger.warning(f"Tavily returned no documents for '{query}'. Attempting SearxNG fallback...")
+        try:
+            searx_results = await fetch_searxng_results(query, max_results)
+            if searx_results:
+                async with aiohttp.ClientSession() as session:
+                    for result in searx_results:
+                        doc = await fetch_single_url(session, result)
+                        if doc:
+                            documents.append(doc)
+        except Exception as e:
+            logger.warning(f"SearxNG fallback error: {e}")
+
+    # 3. Fallback to DuckDuckGo if still no documents
+    if not documents:
+        logger.warning(f"Attempting DuckDuckGo fallback for '{query}'...")
         try:
             search = DuckDuckGoSearchResults(
                 output_format="list", 
                 max_results=max_results,
                 safesearch="moderate"
             )
-            web_results = search.invoke(query)
-            logger.info(f"DuckDuckGo search successful")
-            break
+            ddg_results = search.invoke(query)
+            if ddg_results:
+                async with aiohttp.ClientSession() as session:
+                    for result in ddg_results:
+                        doc = await fetch_single_url(session, result)
+                        if doc:
+                            documents.append(doc)
         except Exception as e:
-            if "Ratelimit" in str(e) or "202" in str(e):
-                if attempt < max_retries - 1:
-                    wait_time = (3 ** attempt) + 2
-                    logger.warning(f"DuckDuckGo rate limited, waiting {wait_time} seconds before retry {attempt + 1}")
-                    await asyncio.sleep(wait_time)
-                    continue
-                else:
-                    logger.warning(f"DuckDuckGo failed after {max_retries} attempts, trying SearxNG fallback")
-                    # Fallback to SearxNG
-                    web_results = await fetch_searxng_results(query, max_results)
-                    if not web_results:
-                        raise Exception(f"Both DuckDuckGo and SearxNG failed: {str(e)}")
-                    break
-            else:
-                logger.error(f"DuckDuckGo search error: {str(e)}")
-                raise Exception(f"Web search error: {str(e)}")
+            logger.warning(f"DuckDuckGo fallback error: {e}")
     
-    if not web_results:
-        logger.warning("No web search results found from any source")
-        raise Exception("No web search results found")
-    
-    documents = []
-    
-    async def fetch_single_url(session, result):
-        link = result["link"]
-        try:
-            async with session.get(link, timeout=aiohttp.ClientTimeout(total=30)) as response:
-                response.raise_for_status()
-                html_content = await response.text()
-                
-                extracted_text = extract(html_content, favor_recall=True)
-                if extracted_text:
-                    return Document(page_content=extracted_text.strip(), metadata={"source": link})
-                else:
-                    soup = BeautifulSoup(html_content, 'html.parser')
-                    text_content = soup.find('body').text.strip()
-                    if text_content:
-                        return Document(page_content=text_content, metadata={"source": link})
-                    else:
-                        print(f"No usable text found in: {link}")
-                        return None
-        except aiohttp.ClientError as e:
-            print(f"Error fetching {link}: {e}")
-            return None
-        except Exception as e:
-            print(f"An unexpected error occurred processing {link}: {e}")
-            return None
-    
-    # Fetch all URLs with staggered requests to be more respectful
-    async with aiohttp.ClientSession() as session:
-        results = []
-        for i, result in enumerate(web_results):
-            # Add small delay between requests to avoid overwhelming servers
-            if i > 0:
-                await asyncio.sleep(0.5)
-            doc = await fetch_single_url(session, result)
-            results.append(doc)
-        
-        for result in results:
-            if result and not isinstance(result, Exception):
-                documents.append(result)
-            elif isinstance(result, Exception):
-                print(f"Task failed with exception: {result}")
-    
-    # Cache the results to avoid future duplicate API calls
-    _search_cache[cache_key] = documents
-    logger.info(f"Cached search results for '{query}' ({len(documents)} documents)")
+    if documents:
+        _search_cache[cache_key] = documents
+        logger.info(f"Cached search results for '{query}' ({len(documents)} documents)")
+    else:
+        logger.warning(f"No web search results found for '{query}' from any provider")
     
     return documents
 
@@ -282,16 +340,15 @@ async def perform_search(query, data_file_path, index_path="faiss_index", chain_
             _faiss_cache[index_path] = db  # Cache the created index
             print("Created and saved new FAISS index.")
 
-        # Fetch web documents asynchronously
+        # Fetch web documents asynchronously via Tavily
         web_documents = await fetch_and_extract(query)
-        if not web_documents:
-            logger.error("Failed to fetch web documents - this is required for the RAG system")
-            return None
-        
-        text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
-        web_texts = text_splitter.split_documents(web_documents)
-        db.add_documents(web_texts)
-        logger.info(f"Added {len(web_texts)} web documents to the vector store")
+        if web_documents:
+            text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
+            web_texts = text_splitter.split_documents(web_documents)
+            db.add_documents(web_texts)
+            logger.info(f"Added {len(web_texts)} web documents to the vector store")
+        else:
+            logger.warning("No web documents fetched; proceeding with existing knowledge base")
 
         template = """You are a helpful AI assistant.  Use the following pieces of context to answer the question at the end.
         If you don't know the answer, just say that you don't know, don't try to make up an answer.  Keep your answer concise.
