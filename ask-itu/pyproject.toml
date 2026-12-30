@@ -1,0 +1,55 @@
+[project]
+name = "one-itu-gateway"
+version = "1.0.0"
+description = "One-ITU Intelligence Gateway: read-only, citation-locked MCP server and web playground over public ITU and IETF data. Independent, unofficial proof of concept."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Mohamed Ali Ben Jemaa" }]
+dependencies = [
+    # The governance choke point overrides MCPServer.call_tool, which depends on SDK internals: keep the pin narrow.
+    "mcp>=2.4.1,<2.5",
+    "pydantic>=2.14,<3",
+    "starlette>=1.11,<2",
+    "uvicorn>=0.58,<1",
+    "fastapi>=0.170,<1",
+    "httpx>=0.29,<1",
+    "anyio>=4.16,<5",
+    "networkx>=3.4",
+    "anthropic>=1.0",
+]
+
+[project.optional-dependencies]
+# Offline ingestion only. PyMuPDF is AGPL-licensed and is not installed in the runtime images.
+ingest = ["pymupdf>=1.26", "pyyaml>=6.0"]
+
+[project.scripts]
+one-itu-mcp = "mcp_server.__main__:main"
+one-itu-web = "web_app.__main__:main"
+one-itu-ingest = "ingest.ingest:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2", "pymupdf>=1.26", "pyyaml>=6.0", "ruff>=0.9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/one_itu_common", "src/mcp_server", "src/web_app", "src/ingest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "live: calls real public APIs over the network (deselected by default; run with -m live)",
+    "corpus: needs the built data/corpus.db",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S608"]
+ignore = ["E501"]

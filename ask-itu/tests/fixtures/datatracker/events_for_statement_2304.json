@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "limit": 20,
+    "next": null,
+    "offset": 0,
+    "previous": null,
+    "total_count": 3
+  },
+  "objects": [
+    {
+      "by": "/api/v1/person/person/107859/",
+      "desc": "Statement Posted",
+      "id": 5051,
+      "resource_uri": "/api/v1/liaisons/liaisonstatementevent/5051/",
+      "statement": "/api/v1/liaisons/liaisonstatement/2304/",
+      "time": "2026-12-09T22:22:51Z",
+      "type": "/api/v1/name/liaisonstatementeventtypename/posted/"
+    },
+    {
+      "by": "/api/v1/person/person/107859/",
+      "desc": "Statement Approved",
+      "id": 5050,
+      "resource_uri": "/api/v1/liaisons/liaisonstatementevent/5050/",
+      "statement": "/api/v1/liaisons/liaisonstatement/2304/",
+      "time": "2026-12-09T22:22:51Z",
+      "type": "/api/v1/name/liaisonstatementeventtypename/approved/"
+    },
+    {
+      "by": "/api/v1/person/person/113585/",
+      "desc": "Statement Submitted",
+      "id": 5004,
+      "resource_uri": "/api/v1/liaisons/liaisonstatementevent/5004/",
+      "statement": "/api/v1/liaisons/liaisonstatement/2304/",
+      "time": "2026-11-19T01:38:01Z",
+      "type": "/api/v1/name/liaisonstatementeventtypename/submitted/"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-test-0001",
+  "object": "chat.completion",
+  "created": 1798581600,
+  "model": "fake-model-1",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_a1",
+            "type": "function",
+            "function": {
+              "name": "lookup_rr_article_allocation",
+              "arguments": "{\"freq_start_mhz\": 3400, \"freq_end_mhz\": 3600, \"region\": \"1\"}"
+            }
+          },
+          {
+            "id": "call_a2",
+            "type": "function",
+            "function": {
+              "name": "resolve_rr_footnote",
+              "arguments": "{\"footnote_ids\": [\"5.430A\", \"5.431\"]}"
+            }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ],
+  "usage": {"prompt_tokens": 1830, "completion_tokens": 58, "total_tokens": 1888}
+}

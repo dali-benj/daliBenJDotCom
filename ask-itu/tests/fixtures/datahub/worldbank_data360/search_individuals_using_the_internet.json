@@ -1,0 +1,102 @@
+{
+ "request": {
+  "method": "POST",
+  "url": "https://data360api.worldbank.org/data360/searchv2",
+  "json_body": {
+   "count": true,
+   "select": "series_description/idno, series_description/name, series_description/database_id",
+   "search": "individuals using the internet",
+   "filter": "series_description/database_id eq 'ITU_DH'",
+   "top": 10
+  }
+ },
+ "status": 200,
+ "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
+ "recorded_utc": "2026-12-29T20:06:54Z",
+ "body_json": {
+  "@odata.context": "https://itsda-dataexp-prd.search.windows.net/indexes('data360-metadata-vector')/$metadata#docs(*)",
+  "@odata.count": 40,
+  "value": [
+   {
+    "@search.score": 52.416588,
+    "series_description": {
+     "idno": "IT_NET_USER",
+     "name": "Percentage of individuals using the internet (ITU)",
+     "database_id": "ITU_DH"
+    }
+   },
+   {
+    "@search.score": 39.964214,
+    "series_description": {
+     "idno": "INT_USR_DAY",
+     "name": "Percentage of individuals using the Internet - at least once a day",
+     "database_id": "ITU_DH"
+    }
+   },
+   {
+    "@search.score": 39.60469,
+    "series_description": {
+     "idno": "INT_USR_MON",
+     "name": "Percentage of individuals using the Internet - less than once a week",
+     "database_id": "ITU_DH"
+    }
+   },
+   {
+    "@search.score": 34.0839,
+    "series_description": {
+     "idno": "INT_USR_WKL",
+     "name": "Percentage of individuals using the Internet - at least once a week but not every day",
+     "database_id": "ITU_DH"
+    }
+   },
+   {
+    "@search.score": 29.836061,
+    "series_description": {
+     "idno": "IT_INV_COMP",
+     "name": "Percentage of individuals using a computer (ITU)",
+     "database_id": "ITU_DH"
+    }
+   },
+   {
+    "@search.score": 20.739515,
+    "series_description": {
+     "idno": "IT_COMP_INT_SER",
+     "name": "Competition in Internet Services (ITU)",
+     "database_id": "ITU_DH"
+    }
+   },
+   {
+    "@search.score": 20.693172,
+    "series_description": {
+     "idno": "ICT_SKLS_SFTY",
+     "name": "Individuals with ICT skills in safety",
+     "database_id": "ITU_DH"
+    }
+   },
+   {
+    "@search.score": 19.934677,
+    "series_description": {
+     "idno": "ICT_SKLS_PRB_SOLV",
+     "name": "Individuals with ICT skills in problem solving",
+     "database_id": "ITU_DH"
+    }
+   },
+   {
+    "@search.score": 19.362305,
+    "series_description": {
+     "idno": "INT_BAND_PER_USR",
+     "name": "International bandwidth usage - per internet user",
+     "database_id": "ITU_DH"
+    }
+   },
+   {
+    "@search.score": 19.316181,
+    "series_description": {
+     "idno": "IT_BB_MOB_TRF",
+     "name": "Mobile-broadband internet traffic within the country",
+     "database_id": "ITU_DH"
+    }
+   }
+  ]
+ }
+}

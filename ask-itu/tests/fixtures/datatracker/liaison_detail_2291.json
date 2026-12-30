@@ -1,0 +1,26 @@
+{
+ "action_holder_contacts": "",
+ "attachments": [],
+ "body": "CCAMP Working Groung (WG) would like to inform OIF about the on-going work regarding the control and management of the pluggable optical transceiver modules.\r\n\r\nThis work can be split in 3 areas: \r\n\r\n1. Operator use cases and network scenarios needed for the control and management of the packet over optical networks where the optical transceivers are located inside pluggable modules hosted by packet network devices.\r\n\r\n   These use cases include both coherent and non-coherent optical transceivers.\r\n\r\n   See: https://datatracker.ietf.org/doc/draft-ietf-ccamp-actn-poi-pluggable-usecases-gaps/, which is work in progress within CCAMP WG\r\n\r\n2. YANG data models exposed by host devices (e.g., packet, OTN or optical devices) or network controllers to provide optical module (pluggable and non pluggable) capabilities, configuration, states, and telemetry data.\r\n\r\n   See:\r\n\r\n      - https://datatracker.ietf.org/doc/draft-ietf-ccamp-rfc9093-bis/, which has been recently approved for publication as an RFC\r\n\r\n      - https://datatracker.ietf.org/doc/draft-ietf-ccamp-optical-impairment-topology-yang/, which has been recently approved for publication as an RFC\r\n\r\n      - https://datatracker.ietf.org/doc/draft-ietf-ccamp-wdm-tunnel-yang/, which is work in progress within CCAMP WG\r\n\r\n      - https://datatracker.ietf.org/doc/draft-ietf-ccamp-optical-path-computation-yang/, which is work in progress within CCAMP WG\r\n\r\n      - https://datatracker.ietf.org/doc/draft-ietf-ccamp-dwdm-if-param-yang/, which is getting ready for CCAMP WG Last Call\r\n\r\n3. Gap analysis with respect to existing IETF work (like the YANG data models mentioned above) to identify if there are missing attributes defined in other SDOs/forums (including OIF), addressing the specific aspect of management of transceiver modules.\r\n\r\n   See: https://datatracker.ietf.org/doc/draft-ietf-ccamp-actn-wdm-pluggable-modelling/, which is work in progress within CCAMP WG\r\n\r\nOur understanding is that CMIS, as defined by OIF, and the YANG data models under definition in CCAMP WG are complementary since the CMIS is targeting the interface between the host and the pluggable modules while the YANG data models are targeting the northbound interfaces exposed by hosts or by network controllers. Therefore, we believe that not all the CMIS parameters need to be exposed by the host via YANG, but some of them (e.g., the carrier central frequency) must be exposed.\r\n\r\nCCAMP WG would like to start working on completing the alignment with existing CMIS and C-CMIS specifications (e.g., CMIS 5.4 and C-CMIS 1.5) and on the new features planned in the future versions of these specifications.\r\n\r\nThe CCAMP WG encourages the use of CCAMP WG mailing list (https://www.ietf.org/mailman/listinfo/ccamp/) as the most effective and expedient way of exchanging information, answering questions, and progressing any work.\r\n\r\nGiven the importance of the Common Management Interface Specification (CMIS) developed by OIF, in the context of management and control of pluggable modules, CCAMP WG would ask OIF to share relevant work in progress documents, such as future CMIS and C-CMIS versions, to help CCAMP WG to work in parallel on the required YANG model updates and to allow a host implementing the YANG data models defined by IETF CCAMP WG to support also the future CMIS and C-CMIS features.\r\n\r\nWe are looking forward to an open and fruitful relationship with OIF to facilitate alignment of the YANG data models developed by IETF with the evolution of the CMIS and C-CMIS specifications.",
+ "cc_contacts": "<redacted>",
+ "deadline": "2026-11-16",
+ "from_contact": "<redacted>",
+ "from_groups": [
+  "/api/v1/group/group/1524/"
+ ],
+ "id": 2291,
+ "other_identifiers": "",
+ "purpose": "/api/v1/name/liaisonstatementpurposename/action/",
+ "resource_uri": "/api/v1/liaisons/liaisonstatement/2291/",
+ "response_contacts": "<redacted>",
+ "state": "/api/v1/name/liaisonstatementstate/posted/",
+ "tags": [
+  "/api/v1/name/liaisonstatementtagname/required/"
+ ],
+ "technical_contacts": "<redacted>",
+ "title": "Sharing CCAMP WG work on control and management of the pluggable optical transceiver modules",
+ "to_contacts": "<redacted>",
+ "to_groups": [
+  "/api/v1/group/group/83/"
+ ]
+}

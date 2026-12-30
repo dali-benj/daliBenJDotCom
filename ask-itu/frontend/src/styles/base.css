@@ -1,0 +1,445 @@
+/* Reset, typography and shared controls (REQ-DC-007, REQ-US-004). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--slate);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-feature-settings: "cv05", "cv11", "ss03";
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--navy);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote,
+pre {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--blue-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--blue-strong-hover);
+}
+
+a .icon {
+  margin-left: 3px;
+  vertical-align: -1px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-variant-ligatures: none;
+}
+
+.muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.icon {
+  flex: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 20;
+  padding: 8px 12px;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 8px;
+  color: var(--white);
+}
+
+/* --- Buttons ------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  background: var(--slate-tint);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.btn--primary {
+  background: var(--blue-strong);
+  color: var(--white);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--blue-strong-hover);
+}
+
+.btn--secondary {
+  background: var(--white);
+  border-color: var(--border-control);
+  color: var(--navy);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--canvas);
+  border-color: var(--navy);
+}
+
+.btn--danger {
+  background: var(--white);
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.btn--danger:hover {
+  background: var(--crimson-tint);
+}
+
+/* Text-only button for secondary destinations in the top bar. */
+.btn--plain {
+  padding: 0 10px;
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.btn--plain:hover {
+  background: var(--canvas);
+  color: var(--blue-strong-hover);
+}
+
+.btn--quiet {
+  min-height: 28px;
+  padding: 0 8px;
+  border-color: var(--border);
+  background: var(--white);
+  color: var(--blue-strong);
+  font-size: 12px;
+}
+
+.btn--quiet:hover {
+  border-color: var(--blue-strong);
+  color: var(--blue-strong-hover);
+}
+
+.btn--icon {
+  min-height: 28px;
+  width: 28px;
+  padding: 0;
+  border-color: var(--border);
+  background: var(--white);
+  color: var(--navy);
+}
+
+.btn--icon:hover {
+  border-color: var(--border-control);
+  background: var(--canvas);
+}
+
+.btn--link {
+  min-height: 24px;
+  padding: 0 2px;
+  color: var(--blue-strong);
+  font-size: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn--link:hover {
+  color: var(--blue-strong-hover);
+}
+
+/* --- Pills and chips ------------------------------------------------------------------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 20px;
+  padding: 1px 7px;
+  border: 1px solid;
+  border-radius: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.pill--good {
+  background: var(--emerald-tint);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.pill--info {
+  background: var(--blue-tint);
+  border-color: var(--blue-strong);
+  color: var(--blue-strong-hover);
+}
+
+.pill--neutral {
+  background: var(--slate-tint);
+  border-color: var(--border-control);
+  color: var(--muted);
+}
+
+.pill--warn {
+  background: var(--amber-tint);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.pill--bad {
+  background: var(--crimson-tint);
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.suite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 1px solid var(--navy);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.suite--a {
+  background: var(--blue-tint);
+  color: var(--navy);
+}
+
+.suite--b {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.suite--c {
+  background: var(--white);
+  color: var(--navy);
+}
+
+/* --- Code and JSON --------------------------------------------------------------------- */
+
+.json {
+  max-width: 100%;
+  padding: 8px 10px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-code);
+  color: var(--slate);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.json__key {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.json__string {
+  color: var(--emerald);
+}
+
+.json__number {
+  color: var(--blue-strong);
+}
+
+.json__literal {
+  color: var(--amber);
+}
+
+/* --- Definition lists used for provenance ---------------------------------------------- */
+
+.prov {
+  display: grid;
+  grid-template-columns: minmax(96px, max-content) minmax(0, 1fr);
+  gap: 4px 12px;
+  font-size: 12.5px;
+}
+
+.prov dt {
+  color: var(--muted);
+}
+
+.prov dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.prov--wide {
+  grid-template-columns: minmax(150px, max-content) minmax(0, 1fr);
+  font-size: 13.5px;
+}
+
+/* --- Feedback -------------------------------------------------------------------------- */
+
+.spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 2px solid var(--border);
+  border-top-color: var(--blue-strong);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorbox {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--crimson);
+  border-left-width: 4px;
+  border-radius: var(--radius);
+  background: var(--crimson-tint);
+  color: var(--slate);
+}
+
+.errorbox > .icon {
+  margin-top: 2px;
+  color: var(--crimson);
+}
+
+.errorbox__code {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.empty {
+  padding: 18px 16px;
+  border: 1px dashed var(--border-control);
+  border-radius: var(--radius);
+  background: var(--surface-code);
+  color: var(--slate);
+}
+
+.empty h3 {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.empty ul {
+  margin-top: 8px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.empty li + li {
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

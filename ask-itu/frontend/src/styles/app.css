@@ -1,0 +1,935 @@
+/*
+ * Page shell, question box, examples and the answer (SAD VC-07.1; REQ-UI-001..006).
+ * One column at every width: the page never needs a second layout below 1024 px (REQ-UI-003).
+ */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* --- Top bar (REQ-DC-009) ---------------------------------------------------------------- */
+
+.topbar {
+  border-top: 3px solid var(--blue-accent);
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+
+.topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px var(--gutter);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mark {
+  flex: none;
+}
+
+.topbar__title {
+  font-size: 15.5px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+
+.badge-unofficial {
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.topbar__actions {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+/* --- Degradation banners (REQ-UI-006) ---------------------------------------------------- */
+
+.banners {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.banners:not(:empty) {
+  margin-top: 22px;
+}
+
+.banners:not(:empty) + .result {
+  margin-top: 12px;
+}
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid;
+  border-left-width: 4px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.banner > .icon {
+  margin-top: 5px;
+}
+
+.banner--warning {
+  border-color: var(--amber);
+  background: var(--amber-tint);
+}
+
+.banner--warning > .icon {
+  color: var(--amber);
+}
+
+.banner--error {
+  border-color: var(--crimson);
+  background: var(--crimson-tint);
+}
+
+.banner--error > .icon {
+  color: var(--crimson);
+}
+
+.banner__text {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+
+.banner__source {
+  font-weight: 600;
+}
+
+.banner__code {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.banner__close {
+  flex: none;
+  width: 24px;
+  min-height: 24px;
+  border-color: transparent;
+  background: transparent;
+}
+
+/* --- The column -------------------------------------------------------------------------- */
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--column) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(32px, 9vh, 88px) var(--gutter) 72px;
+}
+
+.page:focus {
+  outline: none;
+}
+
+.page--asked {
+  padding-top: 28px;
+}
+
+/* --- What the page is for ---------------------------------------------------------------- */
+
+.lead__headline {
+  max-width: 17em;
+  font-size: clamp(1.8rem, 1.25rem + 2.3vw, 2.625rem);
+  font-weight: 680;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+.lead__text {
+  max-width: 36em;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* --- Question box ------------------------------------------------------------------------ */
+
+.ask {
+  margin-top: 30px;
+}
+
+.page--asked .ask {
+  margin-top: 0;
+}
+
+.ask__field {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 7px 7px 7px 18px;
+  border: 1.5px solid var(--navy);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow:
+    0 1px 0 rgb(15 41 66 / 4%),
+    0 14px 30px -18px rgb(15 41 66 / 40%);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.ask__field:focus-within {
+  border-color: var(--blue-strong);
+  box-shadow:
+    0 0 0 4px rgb(0 158 219 / 22%),
+    0 14px 30px -18px rgb(15 41 66 / 40%);
+}
+
+.ask__input {
+  flex: 1;
+  min-width: 0;
+  max-height: 11.5em;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--slate);
+  font-size: 17px;
+  line-height: 1.5;
+  resize: none;
+}
+
+/* The field shows the focus ring, so the text area inside it does not need a second one. */
+.ask__input:focus-visible {
+  outline: none;
+}
+
+.ask__input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.ask__input:disabled {
+  color: var(--muted);
+}
+
+.ask__button {
+  flex: none;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 7px;
+  font-size: 15.5px;
+}
+
+.ask__help {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.ask__wait {
+  color: var(--crimson);
+}
+
+.ask__count {
+  color: var(--slate);
+  font-weight: 600;
+}
+
+/* Once a question is asked the long legal sentence moves out of the way; the footer still carries the notice. */
+.page--asked .ask__legal {
+  display: none;
+}
+
+/* --- Examples (REQ-UI-004) --------------------------------------------------------------- */
+
+.examples {
+  margin-top: 30px;
+}
+
+.examples__title {
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.examples__list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.example {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  background: var(--white);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.example:hover:not(:disabled) {
+  border-color: var(--navy);
+}
+
+.example:hover:not(:disabled) .example__question {
+  color: var(--blue-strong-hover);
+}
+
+.example:disabled {
+  cursor: not-allowed;
+  background: var(--slate-tint);
+}
+
+.example__question {
+  display: block;
+  color: var(--navy);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.example__about {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.example--active {
+  border-color: var(--blue-strong);
+  background: var(--blue-tint);
+}
+
+.examples--compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin-top: 12px;
+}
+
+.examples--compact .examples__title {
+  font-size: 13px;
+}
+
+.examples--compact .examples__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0;
+}
+
+.examples--compact .example {
+  width: auto;
+  padding: 5px 10px;
+  border-color: var(--border);
+  border-radius: 6px;
+}
+
+.examples--compact .example--active {
+  border-color: var(--blue-strong);
+}
+
+.examples--compact .example__question {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* --- What you can ask about -------------------------------------------------------------- */
+
+.topics {
+  margin-top: 48px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+}
+
+.topics__title {
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.topics__list {
+  margin-top: 6px;
+}
+
+.topics__list > div {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 2px 24px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.topics__list dt {
+  color: var(--navy);
+  font-size: 15.5px;
+  font-weight: 650;
+}
+
+.topics__list dd {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.topics__limit {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* --- The answer -------------------------------------------------------------------------- */
+
+.result {
+  margin-top: 26px;
+  padding: 28px 32px 26px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  animation: arrive 220ms ease-out;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.result__question {
+  font-size: 22px;
+  font-weight: 660;
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.result__asked {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.replay {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--amber);
+  border-radius: var(--radius);
+  background: var(--amber-tint);
+  font-size: 13.5px;
+}
+
+.replay > .icon {
+  margin-top: 3px;
+  color: var(--amber);
+}
+
+.progress:empty {
+  display: none;
+}
+
+.progress__list {
+  display: grid;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.progress__step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--slate);
+  font-size: 14.5px;
+}
+
+.progress__step > .icon {
+  width: 12px;
+  color: var(--emerald);
+}
+
+.progress__step--done {
+  color: var(--muted);
+}
+
+.markdown {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.markdown > * + * {
+  margin-top: 12px;
+}
+
+.markdown h3 {
+  margin-top: 26px;
+  font-size: 18px;
+}
+
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 24px;
+}
+
+.markdown ul {
+  list-style: disc;
+}
+
+.markdown ol {
+  list-style: decimal;
+}
+
+.markdown li + li,
+.markdown li > ul,
+.markdown li > ol {
+  margin-top: 5px;
+}
+
+.markdown blockquote {
+  padding-left: 14px;
+  border-left: 3px solid var(--border-control);
+}
+
+.markdown code {
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface-code);
+}
+
+.md-code {
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-code);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.md-code code {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.markdown hr {
+  height: 1px;
+  border: 0;
+  background: var(--border);
+}
+
+.md-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.md-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.md-table th,
+.md-table td {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.md-table th {
+  background: var(--canvas);
+  color: var(--navy);
+  font-weight: 650;
+}
+
+/* A citation: the number of its row in the list of sources. */
+.cite,
+.source__n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--blue-strong);
+  border-radius: 12px;
+  background: var(--blue-tint);
+  color: var(--navy);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.cite {
+  margin: 0 1px;
+  vertical-align: 1px;
+  cursor: pointer;
+}
+
+.cite:hover {
+  border-color: var(--navy);
+  background: var(--white);
+}
+
+.cite--selected,
+.cite--selected:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.cite--warn,
+.cite--warn:hover {
+  border-style: dashed;
+  border-color: var(--amber);
+  background: var(--amber-tint);
+  color: var(--amber);
+  cursor: help;
+}
+
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  margin-top: 4px;
+  background: var(--blue-accent);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.check {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.check--ok,
+.check--warn > p:first-child {
+  display: flex;
+  gap: 8px;
+}
+
+.check .icon {
+  flex: none;
+  margin-top: 3px;
+}
+
+.check--ok {
+  color: var(--muted);
+}
+
+.check--ok .icon {
+  color: var(--emerald);
+}
+
+.check--warn {
+  padding: 10px 12px;
+  border: 1px solid var(--amber);
+  border-radius: var(--radius);
+  background: var(--amber-tint);
+}
+
+.check--warn .icon {
+  color: var(--amber);
+}
+
+.check__label {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.check ul {
+  padding-left: 18px;
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
+
+.result > .errorbox {
+  margin-top: 18px;
+}
+
+/* --- Sources ----------------------------------------------------------------------------- */
+
+.cited {
+  margin-top: 22px;
+}
+
+.cited__title {
+  font-size: 15px;
+}
+
+.cited__list {
+  margin-top: 8px;
+}
+
+.source {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 10px 8px;
+  border-top: 1px solid var(--border);
+  border-radius: 2px;
+  scroll-margin: 16px;
+}
+
+.source:focus {
+  outline: none;
+}
+
+.source--selected {
+  background: var(--blue-tint);
+  box-shadow: inset 3px 0 0 var(--blue-strong);
+}
+
+.source--selected .source__n {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.source__label {
+  font-size: 14.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.source__meta {
+  color: var(--muted);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.source__meta:empty {
+  display: none;
+}
+
+.source__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+.source__actions:empty {
+  display: none;
+}
+
+/* --- The switch for the technical view --------------------------------------------------- */
+
+.hoodbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 14px;
+  padding: 0 4px;
+}
+
+.hoodbar__summary {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.switch__track {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  border: 1.5px solid var(--border-control);
+  border-radius: 11px;
+  background: var(--white);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.switch__track::after {
+  position: absolute;
+  top: 2.5px;
+  left: 2.5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--border-control);
+  content: "";
+  transition:
+    transform 140ms ease,
+    background-color 140ms ease;
+}
+
+.switch input:checked + .switch__track {
+  border-color: var(--blue-strong);
+  background: var(--blue-strong);
+}
+
+.switch input:checked + .switch__track::after {
+  background: var(--white);
+  transform: translateX(16px);
+}
+
+.switch input:focus-visible + .switch__track {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.switch__label {
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* --- Start-up states --------------------------------------------------------------------- */
+
+.bootscreen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px var(--gutter);
+  text-align: center;
+}
+
+.bootscreen h2 {
+  font-size: 20px;
+}
+
+.bootscreen p {
+  max-width: 520px;
+}
+
+/* --- Footer (REQ-US-002) ----------------------------------------------------------------- */
+
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--white);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.footer > p {
+  max-width: calc(var(--column) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.footer__statement {
+  padding-top: 14px;
+  color: var(--slate);
+  font-weight: 500;
+}
+
+.footer__scope {
+  padding-top: 4px;
+  padding-bottom: 16px;
+}
+
+/* --- Narrow viewports (REQ-UI-003) ------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .topbar__actions {
+    margin-left: -10px;
+  }
+
+  .ask__field {
+    padding-left: 14px;
+  }
+
+  .ask__button {
+    padding: 0 16px;
+  }
+
+  .topics__list > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .result {
+    padding: 20px 18px;
+  }
+
+  .result__question {
+    font-size: 19.5px;
+  }
+
+  .switch {
+    margin-left: 0;
+  }
+}

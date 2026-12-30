@@ -1,0 +1,137 @@
+[
+ {
+  "type": "meta",
+  "data": {
+   "seq": 0,
+   "t_ms": 0.0,
+   "turn_id": "97951f06e2624426",
+   "mode": "CACHED_REPLAY",
+   "model": null,
+   "prompt": "What is the allocation for 3 500 MHz in Region 3?",
+   "prompt_id": null,
+   "replay": null
+  }
+ },
+ {
+  "type": "status",
+  "data": {
+   "seq": 1,
+   "t_ms": 0.1,
+   "level": "warning",
+   "source": "LLM",
+   "code": "NO_API_KEY",
+   "message": "The hosted language model is not available: no LLM provider is configured on this deployment."
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 2,
+   "t_ms": 0.2,
+   "text": "The hosted language model is not available right "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 3,
+   "t_ms": 8.4,
+   "text": "now (no LLM provider is configured on this "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 4,
+   "t_ms": 16.7,
+   "text": "deployment), so this custom question was not "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 5,
+   "t_ms": 25.1,
+   "text": "sent to it.\n\nWhat still works:\n\n1. The preloaded "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 6,
+   "t_ms": 33.3,
+   "text": "prompts run as cached replays of real MCP tool "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 7,
+   "t_ms": 41.6,
+   "text": "calls, with their recorded results and the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 8,
+   "t_ms": 49.8,
+   "text": "conflict graph.\n2. The MCP endpoint does not "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 9,
+   "t_ms": 58.2,
+   "text": "depend on the hosted model. Connect your own MCP "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 10,
+   "t_ms": 66.5,
+   "text": "client to `https://dalibenj.com/portfolio/ask-it"
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 11,
+   "t_ms": 74.8,
+   "text": "u/mcp` and call the tools directly with your own "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 12,
+   "t_ms": 83.2,
+   "text": "model.\n"
+  }
+ },
+ {
+  "type": "citations",
+  "data": {
+   "seq": 13,
+   "t_ms": 91.6,
+   "validated": true,
+   "anchors": [],
+   "unanchored": [],
+   "removed": []
+  }
+ },
+ {
+  "type": "done",
+  "data": {
+   "seq": 14,
+   "t_ms": 91.7,
+   "turn_id": "97951f06e2624426",
+   "mode": "CACHED_REPLAY",
+   "tool_calls": 0,
+   "total_ms": 91.7,
+   "usage": null
+  }
+ }
+]

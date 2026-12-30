@@ -1,0 +1,68 @@
+{
+ "app": {
+  "name": "One-ITU Intelligence Gateway",
+  "version": "1.0.0",
+  "public_base_url": "https://dalibenj.com/portfolio/ask-itu",
+  "public_mcp_url": "https://dalibenj.com/portfolio/ask-itu/mcp"
+ },
+ "llm": {
+  "available": false,
+  "model": null,
+  "reason": "NO_API_KEY"
+ },
+ "hero_prompts": [
+  {
+   "id": "hero-5g-midband",
+   "title": "Where do Kenya and Morocco stand on 5G?",
+   "subtitle": "Their connectivity statistics, the rules for the 3.5 GHz band and the standards behind it",
+   "prompt": "Compare Kenya and Morocco on internet use, 5G population coverage and active mobile-broadband subscriptions. Then read the Radio Regulations Article 5 allocation for 3 400-3 600 MHz in Region 1 with its footnotes, and audit the IMT Recommendations ITU-R M.2012, ITU-R M.2150, ITU-T Y.3102, ITU-T Y.3112 and ITU-T Y.3151 for superseded references.",
+   "suites": [
+    "A",
+    "B",
+    "C"
+   ],
+   "is_hero": true,
+   "replay_available": true
+  },
+  {
+   "id": "rr-footnote-5430a",
+   "title": "What does footnote 5.430A of the Radio Regulations require?",
+   "subtitle": "The conditions it sets for mobile networks in 3 400 to 3 600 MHz, and how the band differs by world region",
+   "prompt": "Explain Radio Regulations footnote 5.430A: what it applies to, the conditions it sets, and how the 3 400-3 600 MHz allocation differs between Regions 1, 2 and 3.",
+   "suites": [
+    "B"
+   ],
+   "is_hero": false,
+   "replay_available": true
+  },
+  {
+   "id": "itu-ietf-liaisons",
+   "title": "What has ITU asked the IETF to act on since 2024?",
+   "subtitle": "Formal messages between ITU-T Study Group 13 and the IETF, and recent ones about 5G",
+   "prompt": "Which liaison statements between ITU-T Study Group 13 and the IETF since 2024 are marked for action, and which recent statements concern IMT-2020?",
+   "suites": [
+    "A"
+   ],
+   "is_hero": false,
+   "replay_available": true
+  }
+ ],
+ "corpus": {
+  "rr_edition": "2024",
+  "rr_slice": {
+   "start_mhz": 3300.0,
+   "end_mhz": 3800.0
+  },
+  "rr_footnotes": 27,
+  "recommendations": 20,
+  "status_checked_utc": "2026-12-29",
+  "built_utc": "2026-12-29T21:10:30Z"
+ },
+ "limits": {
+  "chat_turns_per_minute": 10,
+  "mcp_requests_per_minute": 30,
+  "max_prompt_chars": 2000,
+  "max_payload_bytes": 16384
+ },
+ "disclaimer": "Independent, unofficial proof of concept. Not affiliated with or endorsed by the ITU. Outputs are informational and are not legal or regulatory advice; only the official ITU publications are authoritative."
+}

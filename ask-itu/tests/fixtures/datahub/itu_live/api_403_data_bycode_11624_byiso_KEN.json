@@ -1,0 +1,27 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://api.datahub.itu.int/v2/data/bycode/11624/byiso/KEN",
+  "headers": {
+   "User-Agent": "one-itu-gateway-research/0.1",
+   "Accept": "application/json"
+  }
+ },
+ "status": 403,
+ "content_type": "application/json",
+ "response_headers": {
+  "content-type": "application/json",
+  "content-length": "24",
+  "date": "Tue, 29 Dec 2026 20:10:51 GMT",
+  "x-amz-apigw-id": "JKgH2FXNFiAEHiQ=",
+  "x-amzn-requestid": "dc4e8c6e-e21b-43c3-bd1a-f7ea83b3fbae",
+  "x-amzn-errortype": "ForbiddenException",
+  "x-cache": "Error from cloudfront",
+  "via": "1.1 e9f20e77ad618b3d7de202fce429c5c4.cloudfront.net (CloudFront)",
+  "x-amz-cf-pop": "YUL62-P1"
+ },
+ "recorded_utc": "2026-12-29T20:10:51Z",
+ "body_json": {
+  "message": "Forbidden"
+ }
+}

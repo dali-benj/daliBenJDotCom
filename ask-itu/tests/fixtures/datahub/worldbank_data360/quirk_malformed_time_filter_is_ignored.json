@@ -1,0 +1,93 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=ITU_DH&INDICATOR=IT_NET_USER&REF_AREA=KEN&timePeriodFrom=notayear",
+  "json_body": null
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "recorded_utc": "2026-12-29T20:08:11Z",
+ "body_json": {
+  "count": 49,
+  "value": [
+   {
+    "AGG_METHOD": "MEAN",
+    "UNIT_TYPE": null,
+    "DECIMALS": "2",
+    "DATABASE_ID": "ITU_DH",
+    "TIME_FORMAT": "602",
+    "COMMENT_TS": null,
+    "COMMENT_OBS": null,
+    "UNIT_MULT": 0,
+    "OBS_STATUS": "A",
+    "DATA_SOURCE": null,
+    "OBS_CONF": "PU",
+    "FREQ": "A",
+    "REF_AREA": "KEN",
+    "INDICATOR": "IT_NET_USER",
+    "SEX": "_T",
+    "AGE": "_T",
+    "URBANISATION": "_T",
+    "UNIT_MEASURE": "PT_POP",
+    "COMP_BREAKDOWN_1": "_Z",
+    "COMP_BREAKDOWN_2": "_Z",
+    "COMP_BREAKDOWN_3": "_Z",
+    "TIME_PERIOD": "2000",
+    "OBS_VALUE": "0.31806"
+   },
+   {
+    "AGG_METHOD": "MEAN",
+    "UNIT_TYPE": null,
+    "DECIMALS": "2",
+    "DATABASE_ID": "ITU_DH",
+    "TIME_FORMAT": "602",
+    "COMMENT_TS": null,
+    "COMMENT_OBS": null,
+    "UNIT_MULT": 0,
+    "OBS_STATUS": "A",
+    "DATA_SOURCE": null,
+    "OBS_CONF": "PU",
+    "FREQ": "A",
+    "REF_AREA": "KEN",
+    "INDICATOR": "IT_NET_USER",
+    "SEX": "_T",
+    "AGE": "_T",
+    "URBANISATION": "_T",
+    "UNIT_MEASURE": "PT_POP",
+    "COMP_BREAKDOWN_1": "_Z",
+    "COMP_BREAKDOWN_2": "_Z",
+    "COMP_BREAKDOWN_3": "_Z",
+    "TIME_PERIOD": "2001",
+    "OBS_VALUE": "0.619782"
+   },
+   {
+    "AGG_METHOD": "MEAN",
+    "UNIT_TYPE": null,
+    "DECIMALS": "2",
+    "DATABASE_ID": "ITU_DH",
+    "TIME_FORMAT": "602",
+    "COMMENT_TS": null,
+    "COMMENT_OBS": null,
+    "UNIT_MULT": 0,
+    "OBS_STATUS": "A",
+    "DATA_SOURCE": null,
+    "OBS_CONF": "PU",
+    "FREQ": "A",
+    "REF_AREA": "KEN",
+    "INDICATOR": "IT_NET_USER",
+    "SEX": "_T",
+    "AGE": "_T",
+    "URBANISATION": "_T",
+    "UNIT_MEASURE": "PT_POP",
+    "COMP_BREAKDOWN_1": "_Z",
+    "COMP_BREAKDOWN_2": "_Z",
+    "COMP_BREAKDOWN_3": "_Z",
+    "TIME_PERIOD": "2002",
+    "OBS_VALUE": "1.207774"
+   }
+  ]
+ },
+ "_trimmed": [
+  "value: kept first 3 of 49 rows returned"
+ ]
+}

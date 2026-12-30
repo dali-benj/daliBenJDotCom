@@ -1,0 +1,45 @@
+/*
+ * Institutional design tokens (SAD VC-07.2, REQ-DC-006, REQ-DC-007).
+ * scripts/contrast.mjs reads this file and checks every text/background pair used in the UI
+ * against WCAG 2.1 AA, so a token change that breaks contrast fails `npm run check:contrast`.
+ */
+:root {
+  /* Primary institutional blues */
+  --blue-accent: #009edb; /* accents, active borders, selection rings: never small text on white */
+  --blue-accent-hover: #007eb0;
+  --blue-strong: #0073a8; /* white text on blue, links, focus rings */
+  --blue-strong-hover: #005a85;
+  --un-blue: #4b92db; /* decorative only */
+
+  /* Typography */
+  --navy: #0f2942; /* headings */
+  --slate: #1e293b; /* body */
+  --muted: #475569; /* metadata */
+
+  /* Surfaces */
+  --white: #ffffff;
+  --canvas: #f4f7fa;
+  --surface-code: #f8fafc;
+  --border: #d8e2ec;
+  --border-control: #64748b; /* outlines of inputs and buttons: 3:1 against white and canvas */
+
+  /* Semantic tones */
+  --emerald: #0f766e;
+  --amber: #b45309;
+  --crimson: #b91c1c;
+  --emerald-tint: #ecf7f5;
+  --amber-tint: #fef6e7;
+  --crimson-tint: #fdeeee;
+  --blue-tint: #e8f5fc;
+  --slate-tint: #f1f5f9;
+
+  --focus: var(--blue-strong);
+
+  --font-sans: "Inter Variable", "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --radius: 4px;
+  --radius-panel: 6px;
+  --gutter: 24px;
+  --column: 46rem; /* width of the one text column */
+}

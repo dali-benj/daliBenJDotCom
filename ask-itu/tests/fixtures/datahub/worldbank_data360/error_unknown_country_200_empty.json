@@ -1,0 +1,14 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=ITU_DH&INDICATOR=IT_NET_USER&REF_AREA=ZZZ",
+  "json_body": null
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "recorded_utc": "2026-12-29T20:08:08Z",
+ "body_json": {
+  "count": 0,
+  "value": []
+ }
+}

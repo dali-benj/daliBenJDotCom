@@ -1,0 +1,55 @@
+{
+ "meta": {
+  "limit": 2,
+  "next": null,
+  "offset": 0,
+  "previous": null,
+  "total_count": 2
+ },
+ "objects": [
+  {
+   "acronym": "oif",
+   "ad": null,
+   "charter": null,
+   "comments": "",
+   "description": "No description available",
+   "id": 83,
+   "list_archive": "",
+   "list_email": "",
+   "list_subscribe": "",
+   "meeting_seen_as_area": false,
+   "name": "OIF",
+   "parent": null,
+   "resource_uri": "/api/v1/group/group/83/",
+   "state": "/api/v1/name/groupstatename/active/",
+   "time": "2012-02-26T08:21:37Z",
+   "type": "/api/v1/name/grouptypename/sdo/",
+   "unused_states": [],
+   "unused_tags": [],
+   "used_roles": "[]",
+   "uses_milestone_dates": false
+  },
+  {
+   "acronym": "bpm",
+   "ad": null,
+   "charter": "/api/v1/doc/document/charter-ietf-bpm/",
+   "comments": "",
+   "description": "## Scope",
+   "id": 2652,
+   "list_archive": "https://mailarchive.ietf.org/arch/browse/bpm/",
+   "list_email": "<redacted>",
+   "list_subscribe": "https://www.ietf.org/mailman/listinfo/bpm",
+   "meeting_seen_as_area": false,
+   "name": "Benchmarking & Performance Measurements",
+   "parent": "/api/v1/group/group/1193/",
+   "resource_uri": "/api/v1/group/group/2652/",
+   "state": "/api/v1/name/groupstatename/active/",
+   "time": "2026-11-05T10:34:59Z",
+   "type": "/api/v1/name/grouptypename/wg/",
+   "unused_states": [],
+   "unused_tags": [],
+   "used_roles": "[]",
+   "uses_milestone_dates": true
+  }
+ ]
+}

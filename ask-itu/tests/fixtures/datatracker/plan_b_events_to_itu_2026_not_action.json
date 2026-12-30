@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "limit": 6,
+  "next": "/api/v1/liaisons/liaisonstatementevent/?statement__purpose__in=comment%2Cinfo%2Cresponse&statement__state=posted&statement__to_groups__in=51%2C52%2C62%2C65%2C72%2C76%2C77%2C78%2C79%2C81%2C82%2C84%2C1846%2C1860%2C1872%2C1874%2C1890%2C1927%2C1937%2C1954%2C1987%2C2000%2C2057%2C2058%2C2059%2C2060%2C2061%2C2062%2C2063%2C2064%2C2065%2C2066%2C2067%2C2068%2C2069%2C2070%2C2071%2C2072%2C2073%2C2074%2C2075%2C2076%2C2077%2C2078%2C2079%2C2080%2C2081%2C2082%2C2083%2C2084%2C2085%2C2086%2C2087%2C2088%2C2089%2C2090%2C2091%2C2092%2C2093%2C2094%2C2095%2C2096%2C2097%2C2098%2C2099%2C2100%2C2101%2C2102%2C2103%2C2157%2C2170%2C2178%2C2179%2C2180%2C2245%2C2294%2C2298%2C2339%2C2388%2C2442%2C2451%2C2571&time__gte=2026-01-01&time__lt=2026-12-01&type=posted&limit=6&offset=6",
+  "offset": 0,
+  "previous": null,
+  "total_count": 12
+ },
+ "objects": [
+  {
+   "by": "/api/v1/person/person/109264/",
+   "desc": "Statement Posted",
+   "id": 4988,
+   "resource_uri": "/api/v1/liaisons/liaisonstatementevent/4988/",
+   "statement": "/api/v1/liaisons/liaisonstatement/2296/",
+   "time": "2026-11-05T08:48:18Z",
+   "type": "/api/v1/name/liaisonstatementeventtypename/posted/"
+  },
+  {
+   "by": "/api/v1/person/person/109264/",
+   "desc": "Statement Posted",
+   "id": 4983,
+   "resource_uri": "/api/v1/liaisons/liaisonstatementevent/4983/",
+   "statement": "/api/v1/liaisons/liaisonstatement/2294/",
+   "time": "2026-11-03T13:32:12Z",
+   "type": "/api/v1/name/liaisonstatementeventtypename/posted/"
+  },
+  {
+   "by": "/api/v1/person/person/109264/",
+   "desc": "Statement Posted",
+   "id": 4983,
+   "resource_uri": "/api/v1/liaisons/liaisonstatementevent/4983/",
+   "statement": "/api/v1/liaisons/liaisonstatement/2294/",
+   "time": "2026-11-03T13:32:12Z",
+   "type": "/api/v1/name/liaisonstatementeventtypename/posted/"
+  },
+  {
+   "by": "/api/v1/person/person/109264/",
+   "desc": "Statement Posted",
+   "id": 4983,
+   "resource_uri": "/api/v1/liaisons/liaisonstatementevent/4983/",
+   "statement": "/api/v1/liaisons/liaisonstatement/2294/",
+   "time": "2026-11-03T13:32:12Z",
+   "type": "/api/v1/name/liaisonstatementeventtypename/posted/"
+  },
+  {
+   "by": "/api/v1/person/person/109264/",
+   "desc": "Statement Posted",
+   "id": 4962,
+   "resource_uri": "/api/v1/liaisons/liaisonstatementevent/4962/",
+   "statement": "/api/v1/liaisons/liaisonstatement/2287/",
+   "time": "2026-10-07T20:11:54Z",
+   "type": "/api/v1/name/liaisonstatementeventtypename/posted/"
+  },
+  {
+   "by": "/api/v1/person/person/109264/",
+   "desc": "Statement Posted",
+   "id": 4951,
+   "resource_uri": "/api/v1/liaisons/liaisonstatementevent/4951/",
+   "statement": "/api/v1/liaisons/liaisonstatement/2282/",
+   "time": "2026-09-04T14:03:43Z",
+   "type": "/api/v1/name/liaisonstatementeventtypename/posted/"
+  }
+ ]
+}

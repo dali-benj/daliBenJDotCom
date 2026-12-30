@@ -1,0 +1,59 @@
+{
+  "community": {
+    "list_endpoint": "/api/v1/community/"
+  },
+  "dbtemplate": {
+    "list_endpoint": "/api/v1/dbtemplate/"
+  },
+  "doc": {
+    "list_endpoint": "/api/v1/doc/"
+  },
+  "group": {
+    "list_endpoint": "/api/v1/group/"
+  },
+  "iesg": {
+    "list_endpoint": "/api/v1/iesg/"
+  },
+  "ipr": {
+    "list_endpoint": "/api/v1/ipr/"
+  },
+  "liaisons": {
+    "list_endpoint": "/api/v1/liaisons/"
+  },
+  "mailinglists": {
+    "list_endpoint": "/api/v1/mailinglists/"
+  },
+  "mailtrigger": {
+    "list_endpoint": "/api/v1/mailtrigger/"
+  },
+  "meeting": {
+    "list_endpoint": "/api/v1/meeting/"
+  },
+  "message": {
+    "list_endpoint": "/api/v1/message/"
+  },
+  "name": {
+    "list_endpoint": "/api/v1/name/"
+  },
+  "nomcom": {
+    "list_endpoint": "/api/v1/nomcom/"
+  },
+  "person": {
+    "list_endpoint": "/api/v1/person/"
+  },
+  "redirects": {
+    "list_endpoint": "/api/v1/redirects/"
+  },
+  "review": {
+    "list_endpoint": "/api/v1/review/"
+  },
+  "stats": {
+    "list_endpoint": "/api/v1/stats/"
+  },
+  "submit": {
+    "list_endpoint": "/api/v1/submit/"
+  },
+  "utils": {
+    "list_endpoint": "/api/v1/utils/"
+  }
+}

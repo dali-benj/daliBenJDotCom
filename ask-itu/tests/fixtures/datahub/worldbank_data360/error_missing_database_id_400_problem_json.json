@@ -1,0 +1,21 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://data360api.worldbank.org/data360/data?INDICATOR=IT_NET_USER&REF_AREA=KEN",
+  "json_body": null
+ },
+ "status": 400,
+ "content_type": "application/problem+json; charset=utf-8",
+ "recorded_utc": "2026-12-29T20:08:10Z",
+ "body_json": {
+  "type": "https://tools.ietf.org/html/rfc7231#section-6.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "traceId": "00-8c39d62e44e3bb2a1c4a37dc8825fd78-24486fecd9b1aefc-00",
+  "errors": {
+   "DATABASE_ID": [
+    "The DATABASE_ID field is required."
+   ]
+  }
+ }
+}

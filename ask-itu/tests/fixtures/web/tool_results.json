@@ -1,0 +1,2261 @@
+[
+ {
+  "tool": "compare_countries_connectivity",
+  "arguments": {
+   "countries": [
+    "Kenya",
+    "Morocco"
+   ],
+   "indicator_codes": [
+    "IT_NET_USER",
+    "MOB_COV_5G",
+    "ACT_MOB_SB"
+   ]
+  },
+  "envelope": {
+   "data": {
+    "countries": [
+     {
+      "iso3": "KEN",
+      "name": "Kenya"
+     },
+     {
+      "iso3": "MAR",
+      "name": "Morocco"
+     }
+    ],
+    "comparisons": [
+     {
+      "indicator": {
+       "code": "IT_NET_USER",
+       "name": "Percentage of individuals using the internet (ITU)",
+       "unit": "Percentage of population",
+       "source_url": "https://datahub.itu.int/data/?i=11624"
+      },
+      "found": true,
+      "rows": [
+       {
+        "iso3": "KEN",
+        "name": "Kenya",
+        "year": 2024,
+        "value": 34.976225,
+        "unit": "Percentage of population",
+        "anchor": "IT_NET_USER:KEN:2024",
+        "missing": false
+       },
+       {
+        "iso3": "MAR",
+        "name": "Morocco",
+        "year": 2024,
+        "value": 91.2,
+        "unit": "Percentage of population",
+        "anchor": "IT_NET_USER:MAR:2024",
+        "missing": false
+       }
+      ],
+      "year_mismatch": false,
+      "missing": [],
+      "latest_common_year": 2024,
+      "latest_common_values": [
+       {
+        "iso3": "KEN",
+        "value": 34.976225,
+        "anchor": "IT_NET_USER:KEN:2024"
+       },
+       {
+        "iso3": "MAR",
+        "value": 91.2,
+        "anchor": "IT_NET_USER:MAR:2024"
+       }
+      ]
+     },
+     {
+      "indicator": {
+       "code": "MOB_COV_5G",
+       "name": "Population coverage, at least 5G",
+       "unit": "Percentage of population",
+       "source_url": "https://datahub.itu.int/data/?i=100095&s=34236"
+      },
+      "found": true,
+      "rows": [
+       {
+        "iso3": "KEN",
+        "name": "Kenya",
+        "year": 2024,
+        "value": 14.0,
+        "unit": "Percentage of population",
+        "anchor": "MOB_COV_5G:KEN:2024",
+        "missing": false
+       },
+       {
+        "iso3": "MAR",
+        "name": "Morocco",
+        "year": 2023,
+        "value": 0.0,
+        "unit": "Percentage of population",
+        "anchor": "MOB_COV_5G:MAR:2023",
+        "missing": false
+       }
+      ],
+      "year_mismatch": true,
+      "missing": [],
+      "latest_common_year": 2023,
+      "latest_common_values": [
+       {
+        "iso3": "KEN",
+        "value": 1.2,
+        "anchor": "MOB_COV_5G:KEN:2023"
+       },
+       {
+        "iso3": "MAR",
+        "value": 0.0,
+        "anchor": "MOB_COV_5G:MAR:2023"
+       }
+      ]
+     },
+     {
+      "indicator": {
+       "code": "ACT_MOB_SB",
+       "name": "Active mobile-broadband subscriptions (ITU)",
+       "unit": "Subscriptions per 100 inhabitants",
+       "source_url": "https://datahub.itu.int/data/?i=11632&u=per+100+people"
+      },
+      "found": true,
+      "rows": [
+       {
+        "iso3": "KEN",
+        "name": "Kenya",
+        "year": 2024,
+        "value": 13.472533,
+        "unit": "Subscriptions per 100 inhabitants",
+        "anchor": "ACT_MOB_SB:KEN:2024",
+        "missing": false
+       },
+       {
+        "iso3": "MAR",
+        "name": "Morocco",
+        "year": 2024,
+        "value": 97.368324,
+        "unit": "Subscriptions per 100 inhabitants",
+        "anchor": "ACT_MOB_SB:MAR:2024",
+        "missing": false
+       }
+      ],
+      "year_mismatch": false,
+      "missing": [],
+      "latest_common_year": 2024,
+      "latest_common_values": [
+       {
+        "iso3": "KEN",
+        "value": 13.472533,
+        "anchor": "ACT_MOB_SB:KEN:2024"
+       },
+       {
+        "iso3": "MAR",
+        "value": 97.368324,
+        "anchor": "ACT_MOB_SB:MAR:2024"
+       }
+      ]
+     }
+    ]
+   },
+   "truncated": false,
+   "total_available": 3,
+   "provenance": {
+    "source_system": "WB_DATA360_ITU_DH",
+    "document_or_endpoint": "GET https://data360api.worldbank.org/data360/data?DATABASE_ID=ITU_DH&INDICATOR=ACT_MOB_SB,IT_NET_USER,MOB_COV_5G&REF_AREA=KEN,MAR",
+    "edition_or_fetched_utc": "2026-12-29T21:45:41Z",
+    "exact_anchors": [
+     "IT_NET_USER",
+     "IT_NET_USER:KEN:2024",
+     "IT_NET_USER:MAR:2024",
+     "MOB_COV_5G",
+     "MOB_COV_5G:KEN:2024",
+     "MOB_COV_5G:MAR:2023",
+     "MOB_COV_5G:KEN:2023",
+     "ACT_MOB_SB",
+     "ACT_MOB_SB:KEN:2024",
+     "ACT_MOB_SB:MAR:2024",
+     "https://data360api.worldbank.org/data360/data?DATABASE_ID=ITU_DH&INDICATOR=ACT_MOB_SB,IT_NET_USER,MOB_COV_5G&REF_AREA=KEN,MAR"
+    ],
+    "cache_status": "CACHE_HIT",
+    "verification_status": "VERIFIED_EXACT"
+   },
+   "notices": [
+    "The ITU DataHub API (api.datahub.itu.int) could not be used at 2026-12-29T22:05:36Z: access was refused (HTTP 403). It is tried again 15 minutes after that failure. The World Bank Data360 mirror of the same ITU dataset was used instead.",
+    "Source: the ITU DataHub dataset as republished by the World Bank Data360 API (dataset ITU_DH, version date 2026-04-03, licence CC BY-NC-SA 3.0 IGO). This is a mirror, not the ITU API itself.",
+    "MOB_COV_5G: the latest years differ (KEN 2024, MAR 2023), so the latest values are not for the same year. The latest year all of them report is 2023.",
+    "ACT_MOB_SB is also published in other units (Subscriptions). Values here are in: Subscriptions per 100 inhabitants."
+   ],
+   "error": null
+  }
+ },
+ {
+  "tool": "lookup_rr_article_allocation",
+  "arguments": {
+   "freq_start_mhz": 3400,
+   "freq_end_mhz": 3600,
+   "region": "1"
+  },
+  "envelope": {
+   "data": {
+    "query": {
+     "freq_start_mhz": 3400.0,
+     "freq_end_mhz": 3600.0,
+     "region": "1",
+     "input_unit": "MHz"
+    },
+    "allocations": [
+     {
+      "anchor": "RR Art.5 3400-3600 MHz R1",
+      "band_label": "3 400-3 600",
+      "freq_start_mhz": 3400.0,
+      "freq_end_mhz": 3600.0,
+      "region": "1",
+      "services": [
+       {
+        "name": "FIXED",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "FIXED-SATELLITE (space-to-Earth)",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "MOBILE except aeronautical mobile",
+        "category": "primary",
+        "footnotes": [
+         "5.430A"
+        ]
+       },
+       {
+        "name": "Radiolocation",
+        "category": "secondary",
+        "footnotes": []
+       }
+      ],
+      "band_footnotes": [
+       "5.431"
+      ],
+      "footnote_ids": [
+       "5.430A",
+       "5.431"
+      ],
+      "source_page": "RR5-91",
+      "pdf_page": 135,
+      "extends_beyond_corpus_slice": false
+     }
+    ],
+    "capitals_convention": "Service names are quoted as printed in the Table of Frequency Allocations: a name in CAPITALS is a primary service, a name in normal characters is a secondary service. `category` states the same thing.",
+    "corpus_boundary": {
+     "edition": "2024",
+     "article": "5",
+     "start_mhz": 3300.0,
+     "end_mhz": 3800.0,
+     "statement": "v1 corpus covers Article 5, 3 300-3 800 MHz, Edition of 2024",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    }
+   },
+   "truncated": false,
+   "total_available": 1,
+   "provenance": {
+    "source_system": "ITU_RR_2024",
+    "document_or_endpoint": "Radio Regulations, Edition of 2024, Volume 1, Article 5",
+    "edition_or_fetched_utc": "2024",
+    "exact_anchors": [
+     "RR Art.5 3400-3600 MHz R1",
+     "RR 5.430A",
+     "RR 5.431",
+     "RR5-91",
+     "https://www.itu.int/pub/R-REG-RR-2024"
+    ],
+    "cache_status": "LOCAL_CORPUS",
+    "verification_status": "VERIFIED_EXACT"
+   },
+   "notices": [],
+   "error": null
+  }
+ },
+ {
+  "tool": "detect_standard_conflicts",
+  "arguments": {
+   "doc_ids": [
+    "ITU-R M.2012",
+    "ITU-R M.2150",
+    "ITU-T Y.3102",
+    "ITU-T Y.3112",
+    "ITU-T Y.3151"
+   ]
+  },
+  "envelope": {
+   "data": {
+    "scope": {
+     "seed_doc_ids": [
+      "ITU-R M.2012",
+      "ITU-R M.2150",
+      "ITU-T Y.3102",
+      "ITU-T Y.3112",
+      "ITU-T Y.3151"
+     ],
+     "rule": "the named documents plus the documents they cite directly",
+     "documents": 66,
+     "citations": 162
+    },
+    "summary": {
+     "conflicts": 9,
+     "by_category": {
+      "SUPERSEDED_REFERENCE": 6,
+      "VERSION_DRIFT": 3,
+      "UNRESOLVED_REFERENCE": 0
+     },
+     "by_severity": {
+      "critical": 5,
+      "warning": 4,
+      "info": 0
+     }
+    },
+    "conflicts": [
+     {
+      "anchor": "ITU-R M.2012 -> ITU-R M.2150 (M.2150-2)",
+      "category": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source": {
+       "doc_id": "ITU-R M.2012",
+       "status": "In Force",
+       "edition": "M.2012-7 (02/2026)",
+       "source_url": "https://www.itu.int/rec/R-REC-M.2012"
+      },
+      "target": {
+       "doc_id": "ITU-R M.2150",
+       "status": "In Force",
+       "in_force_edition": "M.2150-3 (02/2026)",
+       "source_url": "https://www.itu.int/rec/R-REC-M.2150"
+      },
+      "cited_edition": "M.2150-2",
+      "cited_edition_status": "Superseded",
+      "cited_edition_date": "2023-12",
+      "cited_edition_url": "https://www.itu.int/rec/R-REC-M.2150-2-202312-S",
+      "ref_type": "Normative",
+      "source_section": "Annex 1",
+      "source_page": "9",
+      "excerpt": "NR is not part of this Recommendation, and its description is contained in Recommendation ITU-R M.2150-2, Annex 1, § 1.1.",
+      "explanation": "ITU-R M.2012 is In Force and cites edition M.2150-2 of ITU-R M.2150 as a normative reference; that edition is Superseded and the edition in force is M.2150-3 (02/2026)."
+     },
+     {
+      "anchor": "ITU-T Y.3102 -> ITU-T Y.3150 (2018)",
+      "category": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source": {
+       "doc_id": "ITU-T Y.3102",
+       "status": "In Force",
+       "edition": "Y.3102 (05/18)",
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3102"
+      },
+      "target": {
+       "doc_id": "ITU-T Y.3150",
+       "status": "In Force",
+       "in_force_edition": "Y.3150 (09/20)",
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3150"
+      },
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "cited_edition_date": "2018-01",
+      "cited_edition_url": "https://www.itu.int/rec/T-REC-Y.3150-201801-S",
+      "ref_type": "Normative",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020.",
+      "explanation": "ITU-T Y.3102 is In Force and cites edition 2018 of ITU-T Y.3150 as a normative reference; that edition is Superseded and the edition in force is Y.3150 (09/20)."
+     },
+     {
+      "anchor": "ITU-T Y.3112 -> ITU-T Y.3150 (2018)",
+      "category": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source": {
+       "doc_id": "ITU-T Y.3112",
+       "status": "In Force",
+       "edition": "Y.3112 (12/18)",
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3112"
+      },
+      "target": {
+       "doc_id": "ITU-T Y.3150",
+       "status": "In Force",
+       "in_force_edition": "Y.3150 (09/20)",
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3150"
+      },
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "cited_edition_date": "2018-01",
+      "cited_edition_url": "https://www.itu.int/rec/T-REC-Y.3150-201801-S",
+      "ref_type": "Normative",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High level technical characteristics of network softwarization for IMT-2020.",
+      "explanation": "ITU-T Y.3112 is In Force and cites edition 2018 of ITU-T Y.3150 as a normative reference; that edition is Superseded and the edition in force is Y.3150 (09/20)."
+     },
+     {
+      "anchor": "ITU-T Y.3151 -> ITU-T G.7702 (2018)",
+      "category": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source": {
+       "doc_id": "ITU-T Y.3151",
+       "status": "In Force",
+       "edition": "Y.3151 (04/19)",
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3151"
+      },
+      "target": {
+       "doc_id": "ITU-T G.7702",
+       "status": "In Force",
+       "in_force_edition": "G.7702 (04/22)",
+       "source_url": "https://www.itu.int/rec/T-REC-G.7702"
+      },
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "cited_edition_date": "2018-03",
+      "cited_edition_url": "https://www.itu.int/rec/T-REC-G.7702-201803-S",
+      "ref_type": "Normative",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": "[ITU-T G.7702] Recommendation ITU-T G.7702 (2018), Architecture for SDN control of transport networks.",
+      "explanation": "ITU-T Y.3151 is In Force and cites edition 2018 of ITU-T G.7702 as a normative reference; that edition is Superseded and the edition in force is G.7702 (04/22)."
+     },
+     {
+      "anchor": "ITU-T Y.3151 -> ITU-T Y.3150 (2018)",
+      "category": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source": {
+       "doc_id": "ITU-T Y.3151",
+       "status": "In Force",
+       "edition": "Y.3151 (04/19)",
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3151"
+      },
+      "target": {
+       "doc_id": "ITU-T Y.3150",
+       "status": "In Force",
+       "in_force_edition": "Y.3150 (09/20)",
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3150"
+      },
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "cited_edition_date": "2018-01",
+      "cited_edition_url": "https://www.itu.int/rec/T-REC-Y.3150-201801-S",
+      "ref_type": "Normative",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020.",
+      "explanation": "ITU-T Y.3151 is In Force and cites edition 2018 of ITU-T Y.3150 as a normative reference; that edition is Superseded and the edition in force is Y.3150 (09/20)."
+     },
+     {
+      "anchor": "ITU-R M.2150",
+      "category": "VERSION_DRIFT",
+      "severity": "warning",
+      "target": {
+       "doc_id": "ITU-R M.2150",
+       "status": "In Force",
+       "in_force_edition": "M.2150-3 (02/2026)",
+       "source_url": "https://www.itu.int/rec/R-REC-M.2150"
+      },
+      "most_cited_edition": "M.2150-3",
+      "editions_cited": [
+       {
+        "cited_edition": "M.2150-2",
+        "cited_edition_status": "Superseded",
+        "documents": 1,
+        "cited_by": [
+         {
+          "anchor": "ITU-R M.2012 -> ITU-R M.2150 (M.2150-2)",
+          "doc_id": "ITU-R M.2012",
+          "ref_type": "Normative",
+          "source_section": "Annex 1",
+          "source_page": "9"
+         }
+        ]
+       },
+       {
+        "cited_edition": "M.2150-3",
+        "cited_edition_status": "In Force",
+        "documents": 1,
+        "cited_by": [
+         {
+          "anchor": "ITU-R M.2012 -> ITU-R M.2150 (M.2150-3)",
+          "doc_id": "ITU-R M.2012",
+          "ref_type": "Normative",
+          "source_section": "Annex 1",
+          "source_page": "25"
+         }
+        ]
+       }
+      ],
+      "data_quality_notes": [],
+      "explanation": "2 editions of ITU-R M.2150 are cited in the queried scope: M.2150-2 by 1 document; M.2150-3 by 1 document."
+     },
+     {
+      "anchor": "ITU-T Y.3100",
+      "category": "VERSION_DRIFT",
+      "severity": "warning",
+      "target": {
+       "doc_id": "ITU-T Y.3100",
+       "status": "In Force",
+       "in_force_edition": "Y.3100 (09/17)",
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3100"
+      },
+      "most_cited_edition": "2017",
+      "editions_cited": [
+       {
+        "cited_edition": "2017",
+        "cited_edition_status": "In Force",
+        "documents": 6,
+        "cited_by": [
+         {
+          "anchor": "ITU-T Y.3102 -> ITU-T Y.3100 (2017)",
+          "doc_id": "ITU-T Y.3102",
+          "ref_type": "Normative",
+          "source_section": "clause 2",
+          "source_page": "7"
+         },
+         {
+          "anchor": "ITU-T Y.3110 -> ITU-T Y.3100 (2017)",
+          "doc_id": "ITU-T Y.3110",
+          "ref_type": "Normative",
+          "source_section": "clause 2",
+          "source_page": "7"
+         },
+         {
+          "anchor": "ITU-T Y.3112 -> ITU-T Y.3100 (2017)",
+          "doc_id": "ITU-T Y.3112",
+          "ref_type": "Normative",
+          "source_section": "clause 2",
+          "source_page": "7"
+         },
+         {
+          "anchor": "ITU-T Y.3101 -> ITU-T Y.3100 (2017)",
+          "doc_id": "ITU-T Y.3101",
+          "ref_type": "Informative",
+          "source_section": "Bibliography",
+          "source_page": "22"
+         },
+         {
+          "anchor": "ITU-T Y.3111 -> ITU-T Y.3100 (2017)",
+          "doc_id": "ITU-T Y.3111",
+          "ref_type": "Informative",
+          "source_section": "Bibliography",
+          "source_page": "44"
+         },
+         {
+          "anchor": "ITU-T Y.3150 -> ITU-T Y.3100 (2017)",
+          "doc_id": "ITU-T Y.3150",
+          "ref_type": "Informative",
+          "source_section": "Bibliography",
+          "source_page": "36"
+         }
+        ]
+       },
+       {
+        "cited_edition": "2017 Cor.1",
+        "cited_edition_status": "In Force",
+        "documents": 1,
+        "cited_by": [
+         {
+          "anchor": "ITU-T Y.3151 -> ITU-T Y.3100 (2017 Cor.1)",
+          "doc_id": "ITU-T Y.3151",
+          "ref_type": "Normative",
+          "source_section": "clause 2",
+          "source_page": "7"
+         }
+        ]
+       }
+      ],
+      "data_quality_notes": [],
+      "explanation": "2 editions of ITU-T Y.3100 are cited in the queried scope: 2017 by 6 documents; 2017 Cor.1 by 1 document."
+     },
+     {
+      "anchor": "ETSI GS NFV 002",
+      "category": "VERSION_DRIFT",
+      "severity": "warning",
+      "target": {
+       "doc_id": "ETSI GS NFV 002",
+       "status": "External",
+       "in_force_edition": null,
+       "source_url": null
+      },
+      "most_cited_edition": "2014",
+      "editions_cited": [
+       {
+        "cited_edition": "2013",
+        "cited_edition_status": null,
+        "documents": 1,
+        "cited_by": [
+         {
+          "anchor": "ITU-T Y.3102 -> ETSI GS NFV 002 (2013)",
+          "doc_id": "ITU-T Y.3102",
+          "ref_type": "Informative",
+          "source_section": "Bibliography",
+          "source_page": "23"
+         }
+        ]
+       },
+       {
+        "cited_edition": "2014",
+        "cited_edition_status": null,
+        "documents": 1,
+        "cited_by": [
+         {
+          "anchor": "ITU-T Y.3150 -> ETSI GS NFV 002 (2014)",
+          "doc_id": "ITU-T Y.3150",
+          "ref_type": "Informative",
+          "source_section": "Bibliography",
+          "source_page": "36"
+         }
+        ]
+       }
+      ],
+      "data_quality_notes": [],
+      "explanation": "2 editions of ETSI GS NFV 002 are cited in the queried scope: 2013 by 1 document; 2014 by 1 document."
+     },
+     {
+      "anchor": "ITU-T Y.3151 -> ITU-T G.7701 (2016)",
+      "category": "SUPERSEDED_REFERENCE",
+      "severity": "warning",
+      "source": {
+       "doc_id": "ITU-T Y.3151",
+       "status": "In Force",
+       "edition": "Y.3151 (04/19)",
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3151"
+      },
+      "target": {
+       "doc_id": "ITU-T G.7701",
+       "status": "In Force",
+       "in_force_edition": "G.7701 (04/22)",
+       "source_url": "https://www.itu.int/rec/T-REC-G.7701"
+      },
+      "cited_edition": "2016",
+      "cited_edition_status": "Superseded",
+      "cited_edition_date": "2016-11",
+      "cited_edition_url": "https://www.itu.int/rec/T-REC-G.7701-201611-S",
+      "ref_type": "Informative",
+      "source_section": "Bibliography",
+      "source_page": "19",
+      "excerpt": "[b-ITU-T G.7701] Recommendation ITU-T G.7701 (2016), Common control aspects.",
+      "explanation": "ITU-T Y.3151 is In Force and cites edition 2016 of ITU-T G.7701 as an informative reference; that edition is Superseded and the edition in force is G.7701 (04/22)."
+     }
+    ],
+    "notes": []
+   },
+   "truncated": false,
+   "total_available": 9,
+   "provenance": {
+    "source_system": "ITU_STANDARDS_GRAPH",
+    "document_or_endpoint": "ITU-R M.2012, ITU-R M.2150, ITU-T Y.3102, ITU-T Y.3112, ITU-T Y.3151",
+    "edition_or_fetched_utc": "2026-12-29",
+    "exact_anchors": [
+     "ITU-R M.2012",
+     "ITU-R M.2150",
+     "ITU-T Y.3102",
+     "ITU-T Y.3112",
+     "ITU-T Y.3151",
+     "https://www.itu.int/rec/R-REC-M.2012",
+     "https://www.itu.int/rec/R-REC-M.2150",
+     "https://www.itu.int/rec/T-REC-Y.3102",
+     "https://www.itu.int/rec/T-REC-Y.3112",
+     "https://www.itu.int/rec/T-REC-Y.3151",
+     "ITU-R M.2012 -> ITU-R M.2150 (M.2150-2)",
+     "ITU-T Y.3102 -> ITU-T Y.3150 (2018)",
+     "ITU-T Y.3112 -> ITU-T Y.3150 (2018)",
+     "ITU-T Y.3151 -> ITU-T G.7702 (2018)",
+     "ITU-T Y.3151 -> ITU-T Y.3150 (2018)",
+     "ITU-T Y.3100",
+     "ETSI GS NFV 002",
+     "ITU-T Y.3151 -> ITU-T G.7701 (2016)",
+     "https://www.itu.int/rec/T-REC-Y.3150",
+     "https://www.itu.int/rec/T-REC-G.7702",
+     "https://www.itu.int/rec/T-REC-Y.3100",
+     "https://www.itu.int/rec/T-REC-G.7701"
+    ],
+    "cache_status": "LOCAL_CORPUS",
+    "verification_status": "VERIFIED_EXACT"
+   },
+   "notices": [
+    "Publication statuses and editions in force are as printed on the ITU pages on 2026-12-29; later changes are not reflected."
+   ],
+   "error": null
+  }
+ },
+ {
+  "tool": "resolve_rr_footnote",
+  "arguments": {
+   "footnote_ids": [
+    "5.430A",
+    "5.431"
+   ]
+  },
+  "envelope": {
+   "data": {
+    "footnotes": [
+     {
+      "anchor": "RR 5.430A",
+      "footnote_id": "5.430A",
+      "found": true,
+      "verbatim_text": "The allocation of the frequency band 3 400-3 600 MHz to the mobile, except aeronautical mobile, service is subject to agreement obtained under No. 9.21. This frequency band is identified for International Mobile Telecommunications (IMT). This identification does not preclude the use of this frequency band by any application of the services to which it is allocated and does not establish priority in the Radio Regulations. The provisions of Nos. 9.17 and 9.18 shall also apply in the coordination phase. Before an administration brings into use a (base or mobile) station of the mobile service in this frequency band, it shall ensure that the power flux-density (pfd) produced at 3 m above ground does not exceed −154.5 dB(W/(m² · 4 kHz)) for more than 20% of time at the border of the territory of any other administration. This limit may be exceeded on the territory of any country whose administration has so agreed. In order to ensure that the pfd limit at the border of the territory of any other administration is met, the calculations and verification shall be made, taking into account all relevant information, with the mutual agreement of both administrations (the administration responsible for the terrestrial station and the administration responsible for the earth station) and with the assistance of the Bureau if so requested. In case of disagreement, calculation and verification of the pfd shall be made by the Bureau, taking into account the information referred to above. Stations of the mobile service in the frequency band 3 400-3 600 MHz shall not claim more protection from space stations than that provided in Table 21-4 of the Radio Regulations (Edition of 2004). (WRC-15)",
+      "wrc_tag": "WRC-15",
+      "lead_in": null,
+      "countries": [],
+      "cross_references": {
+       "provisions": [
+        {
+         "reference": "No. 9.21",
+         "in_corpus": false,
+         "note": "referenced, text not in the v1 corpus"
+        },
+        {
+         "reference": "No. 9.17",
+         "in_corpus": false,
+         "note": "referenced, text not in the v1 corpus"
+        },
+        {
+         "reference": "No. 9.18",
+         "in_corpus": false,
+         "note": "referenced, text not in the v1 corpus"
+        }
+       ],
+       "tables": [
+        {
+         "reference": "Table 21-4",
+         "in_corpus": false,
+         "note": "referenced, text not in the v1 corpus"
+        }
+       ]
+      },
+      "page_note": null,
+      "source_page": "RR5-93",
+      "pdf_page": 137,
+      "edition": "2024",
+      "appears_in": [
+       {
+        "anchor": "RR Art.5 3400-3600 MHz R1",
+        "region": "1",
+        "attached_to": "service",
+        "service": "MOBILE except aeronautical mobile"
+       }
+      ]
+     },
+     {
+      "anchor": "RR 5.431",
+      "footnote_id": "5.431",
+      "found": true,
+      "verbatim_text": "Additional allocation: in Germany, the frequency band 3 400-3 475 MHz is also allocated to the amateur service on a secondary basis. (WRC-19)",
+      "wrc_tag": "WRC-19",
+      "lead_in": "Additional allocation",
+      "countries": [
+       "Germany"
+      ],
+      "cross_references": {},
+      "page_note": null,
+      "source_page": "RR5-93",
+      "pdf_page": 137,
+      "edition": "2024",
+      "appears_in": [
+       {
+        "anchor": "RR Art.5 3400-3600 MHz R1",
+        "region": "1",
+        "attached_to": "band"
+       }
+      ]
+     }
+    ],
+    "found_count": 2,
+    "requested_count": 2
+   },
+   "truncated": false,
+   "total_available": 2,
+   "provenance": {
+    "source_system": "ITU_RR_2024",
+    "document_or_endpoint": "Radio Regulations, Edition of 2024, Volume 1, Article 5",
+    "edition_or_fetched_utc": "2024",
+    "exact_anchors": [
+     "RR 5.430A",
+     "RR 5.431",
+     "RR Art.5 3400-3600 MHz R1",
+     "RR5-93",
+     "https://www.itu.int/pub/R-REG-RR-2024"
+    ],
+    "cache_status": "LOCAL_CORPUS",
+    "verification_status": "VERIFIED_EXACT"
+   },
+   "notices": [],
+   "error": null
+  }
+ },
+ {
+  "tool": "get_conflict_subgraph",
+  "arguments": {
+   "doc_ids": [
+    "ITU-R M.2012",
+    "ITU-R M.2150",
+    "ITU-T Y.3102",
+    "ITU-T Y.3112",
+    "ITU-T Y.3151"
+   ],
+   "depth": 1
+  },
+  "envelope": {
+   "data": {
+    "nodes": [
+     {
+      "id": "ITU-R M.2012",
+      "label": "M.2012",
+      "sector": "ITU-R",
+      "kind": "recommendation",
+      "title": "Detailed specifications of the terrestrial radio interfaces of International Mo…",
+      "status": "In Force",
+      "edition": "M.2012-7 (02/2026)",
+      "ingested": true,
+      "is_seed": true,
+      "source_url": "https://www.itu.int/rec/R-REC-M.2012",
+      "conflict_count": 2
+     },
+     {
+      "id": "ITU-R M.2150",
+      "label": "M.2150",
+      "sector": "ITU-R",
+      "kind": "recommendation",
+      "title": "Detailed specifications of the terrestrial radio interfaces of International Mo…",
+      "status": "In Force",
+      "edition": "M.2150-3 (02/2026)",
+      "ingested": true,
+      "is_seed": true,
+      "source_url": "https://www.itu.int/rec/R-REC-M.2150",
+      "conflict_count": 1
+     },
+     {
+      "id": "ITU-T Y.3102",
+      "label": "Y.3102",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Framework of the IMT-2020 network",
+      "status": "In Force",
+      "edition": "Y.3102 (05/18)",
+      "ingested": true,
+      "is_seed": true,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3102",
+      "conflict_count": 2
+     },
+     {
+      "id": "ITU-T Y.3112",
+      "label": "Y.3112",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Framework for the support of network slicing in the IMT-2020 network",
+      "status": "In Force",
+      "edition": "Y.3112 (12/18)",
+      "ingested": true,
+      "is_seed": true,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3112",
+      "conflict_count": 2
+     },
+     {
+      "id": "ITU-T Y.3151",
+      "label": "Y.3151",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "High-level technical characteristics of network softwarization for IMT-2020 - P…",
+      "status": "In Force",
+      "edition": "Y.3151 (04/19)",
+      "ingested": true,
+      "is_seed": true,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3151",
+      "conflict_count": 4
+     },
+     {
+      "id": "ITU-T Y.3150",
+      "label": "Y.3150",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "High-level technical characteristics of network softwarization for IMT-2020",
+      "status": "In Force",
+      "edition": "Y.3150 (09/20)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3150",
+      "conflict_count": 5
+     },
+     {
+      "id": "ITU-T G.7702",
+      "label": "G.7702",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Architecture for SDN control of transport networks",
+      "status": "In Force",
+      "edition": "G.7702 (04/22)",
+      "ingested": false,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-G.7702",
+      "conflict_count": 2
+     },
+     {
+      "id": "ITU-T Y.3101",
+      "label": "Y.3101",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Requirements of the IMT-2020 network",
+      "status": "In Force",
+      "edition": "Y.3101 (01/18)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3101",
+      "conflict_count": 3
+     },
+     {
+      "id": "ETSI GS NFV 002",
+      "label": "ETSI GS NFV 002",
+      "sector": "External",
+      "kind": "external",
+      "title": "Network Functions Virtualisation (NFV), Architectural Framework",
+      "status": "External",
+      "edition": null,
+      "ingested": false,
+      "is_seed": false,
+      "source_url": null,
+      "conflict_count": 1
+     },
+     {
+      "id": "3GPP TS 23.501",
+      "label": "3GPP TS 23.501",
+      "sector": "External",
+      "kind": "external",
+      "title": "System architecture for the 5G system; Stage 2 (Release 15)",
+      "status": "External",
+      "edition": null,
+      "ingested": false,
+      "is_seed": false,
+      "source_url": null,
+      "conflict_count": 1
+     },
+     {
+      "id": "ITU-T G.7701",
+      "label": "G.7701",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Common control aspects",
+      "status": "In Force",
+      "edition": "G.7701 (04/22)",
+      "ingested": false,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-G.7701",
+      "conflict_count": 1
+     },
+     {
+      "id": "ITU-T Y.3100",
+      "label": "Y.3100",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Terms and definitions for IMT-2020 network",
+      "status": "In Force",
+      "edition": "Y.3100 (09/17)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3100",
+      "conflict_count": 1
+     },
+     {
+      "id": "ITU-R M.1457",
+      "label": "M.1457",
+      "sector": "ITU-R",
+      "kind": "recommendation",
+      "title": "Detailed specifications of the terrestrial radio interfaces of International Mo…",
+      "status": "In Force",
+      "edition": "M.1457-15 (10/2020)",
+      "ingested": false,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/R-REC-M.1457",
+      "conflict_count": 1
+     },
+     {
+      "id": "ITU-R M.1036",
+      "label": "M.1036",
+      "sector": "ITU-R",
+      "kind": "recommendation",
+      "title": "Frequency arrangements for implementation of the terrestrial component of Inter…",
+      "status": "In Force",
+      "edition": "M.1036-8 (02/2026)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/R-REC-M.1036",
+      "conflict_count": 0
+     },
+     {
+      "id": "ITU-R M.2070",
+      "label": "M.2070",
+      "sector": "ITU-R",
+      "kind": "recommendation",
+      "title": "Unwanted emission characteristics of base stations using the terrestrial radio…",
+      "status": "In Force",
+      "edition": "M.2070-2 (12/2023)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/R-REC-M.2070",
+      "conflict_count": 0
+     },
+     {
+      "id": "ITU-R M.2083",
+      "label": "M.2083",
+      "sector": "ITU-R",
+      "kind": "recommendation",
+      "title": "IMT Vision - Framework and overall objectives of the future development of IMT…",
+      "status": "In Force",
+      "edition": "M.2083-0 (09/2015)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/R-REC-M.2083",
+      "conflict_count": 0
+     },
+     {
+      "id": "ITU-R M.2101",
+      "label": "M.2101",
+      "sector": "ITU-R",
+      "kind": "recommendation",
+      "title": "Modelling and simulation of IMT networks and systems for use in sharing and com…",
+      "status": "In Force",
+      "edition": "M.2101-0 (02/2017)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/R-REC-M.2101",
+      "conflict_count": 0
+     }
+    ],
+    "edges": [
+     {
+      "id": "e85",
+      "source": "ITU-R M.2012",
+      "target": "ITU-R M.2150",
+      "ref_type": "Normative",
+      "cited_edition": "M.2150-2",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source_section": "Annex 1",
+      "source_page": "9",
+      "excerpt": "NR is not part of this Recommendation, and its description is contained in Recommendation ITU-R M.2150-2, Annex 1, § 1.1.",
+      "anchor": "ITU-R M.2012 -> ITU-R M.2150 (M.2150-2)"
+     },
+     {
+      "id": "e204",
+      "source": "ITU-T Y.3102",
+      "target": "ITU-T Y.3150",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020.",
+      "anchor": "ITU-T Y.3102 -> ITU-T Y.3150 (2018)"
+     },
+     {
+      "id": "e283",
+      "source": "ITU-T Y.3112",
+      "target": "ITU-T Y.3150",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High level technical characteristics of network softwarization for IMT-2020.",
+      "anchor": "ITU-T Y.3112 -> ITU-T Y.3150 (2018)"
+     },
+     {
+      "id": "e336",
+      "source": "ITU-T Y.3151",
+      "target": "ITU-T G.7702",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": "[ITU-T G.7702] Recommendation ITU-T G.7702 (2018), Architecture for SDN control of transport networks.",
+      "anchor": "ITU-T Y.3151 -> ITU-T G.7702 (2018)"
+     },
+     {
+      "id": "e338",
+      "source": "ITU-T Y.3151",
+      "target": "ITU-T Y.3150",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020.",
+      "anchor": "ITU-T Y.3151 -> ITU-T Y.3150 (2018)"
+     },
+     {
+      "id": "e190",
+      "source": "ITU-T Y.3101",
+      "target": "ITU-R M.2012",
+      "ref_type": "Informative",
+      "cited_edition": "M.2012-3",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "warning",
+      "source_section": "Bibliography",
+      "source_page": "22",
+      "excerpt": "[b-ITU-R M.2012] Recommendation ITU-R M.2012-3 (2018), Detailed specifications of the terrestrial radio interfaces of International Mobile Telecommunications A…",
+      "anchor": "ITU-T Y.3101 -> ITU-R M.2012 (M.2012-3)"
+     },
+     {
+      "id": "e213",
+      "source": "ITU-T Y.3102",
+      "target": "ETSI GS NFV 002",
+      "ref_type": "Informative",
+      "cited_edition": "2013",
+      "cited_edition_status": null,
+      "conflict": "VERSION_DRIFT",
+      "severity": "warning",
+      "source_section": "Bibliography",
+      "source_page": "23",
+      "excerpt": "[b-ETSI GS NFV 002] ETSI GS NFV 002 (2013), Network Functions Virtualisation (NFV), Architectural Framework.",
+      "anchor": "ITU-T Y.3102 -> ETSI GS NFV 002 (2013)"
+     },
+     {
+      "id": "e287",
+      "source": "ITU-T Y.3112",
+      "target": "3GPP TS 23.501",
+      "ref_type": "Informative",
+      "cited_edition": "2017",
+      "cited_edition_status": null,
+      "conflict": "VERSION_DRIFT",
+      "severity": "warning",
+      "source_section": "Bibliography",
+      "source_page": "18",
+      "excerpt": "[b-3GPP TS 23.501] 3GPP TS 23.501 (2017), System Architecture for the 5G System.",
+      "anchor": "ITU-T Y.3112 -> 3GPP TS 23.501 (2017)"
+     },
+     {
+      "id": "e340",
+      "source": "ITU-T Y.3151",
+      "target": "ITU-T G.7701",
+      "ref_type": "Informative",
+      "cited_edition": "2016",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "warning",
+      "source_section": "Bibliography",
+      "source_page": "19",
+      "excerpt": "[b-ITU-T G.7701] Recommendation ITU-T G.7701 (2016), Common control aspects.",
+      "anchor": "ITU-T Y.3151 -> ITU-T G.7701 (2016)"
+     },
+     {
+      "id": "e337",
+      "source": "ITU-T Y.3151",
+      "target": "ITU-T Y.3100",
+      "ref_type": "Normative",
+      "cited_edition": "2017 Cor.1",
+      "cited_edition_status": "In Force",
+      "conflict": "VERSION_DRIFT",
+      "severity": "warning",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": "[ITU-T Y.3100 C1] Recommendation ITU-T Y.3100 (2017) Corrigendum 1 (2018), Terms and definitions for IMT-2020 network.",
+      "anchor": "ITU-T Y.3151 -> ITU-T Y.3100 (2017 Cor.1)"
+     },
+     {
+      "id": "e188",
+      "source": "ITU-T Y.3101",
+      "target": "ITU-R M.1457",
+      "ref_type": "Informative",
+      "cited_edition": "M.1457-13",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "warning",
+      "source_section": "Bibliography",
+      "source_page": "22",
+      "excerpt": "[b-ITU-R M.1457] Recommendation ITU-R M.1457-13 (2017), Detailed specifications of the terrestrial radio interfaces of International Mobile Telecommunications-…",
+      "anchor": "ITU-T Y.3101 -> ITU-R M.1457 (M.1457-13)"
+     },
+     {
+      "id": "e181",
+      "source": "ITU-T Y.3101",
+      "target": "ITU-T Y.3150",
+      "ref_type": "Informative",
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "warning",
+      "source_section": "Bibliography",
+      "source_page": "22",
+      "excerpt": "[b-ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020.",
+      "anchor": "ITU-T Y.3101 -> ITU-T Y.3150 (2018)"
+     },
+     {
+      "id": "e317",
+      "source": "ITU-T Y.3150",
+      "target": "ITU-T G.7702",
+      "ref_type": "Informative",
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "warning",
+      "source_section": "Bibliography",
+      "source_page": "36",
+      "excerpt": "[b-ITU-T G.7702] Recommendation ITU-T G.7702 (2018), Architecture for SDN control of transport networks.",
+      "anchor": "ITU-T Y.3150 -> ITU-T G.7702 (2018)"
+     },
+     {
+      "id": "e2",
+      "source": "ITU-R M.1036",
+      "target": "ITU-R M.2012",
+      "ref_type": "Informative",
+      "cited_edition": null,
+      "cited_edition_status": null,
+      "conflict": null,
+      "severity": "none",
+      "source_section": "considering further",
+      "source_page": "4",
+      "excerpt": null,
+      "anchor": "ITU-R M.1036 -> ITU-R M.2012"
+     },
+     {
+      "id": "e69",
+      "source": "ITU-R M.2012",
+      "target": "ITU-R M.2070",
+      "ref_type": "Informative",
+      "cited_edition": null,
+      "cited_edition_status": null,
+      "conflict": null,
+      "severity": "none",
+      "source_section": "Related documents",
+      "source_page": "3",
+      "excerpt": null,
+      "anchor": "ITU-R M.2012 -> ITU-R M.2070"
+     },
+     {
+      "id": "e107",
+      "source": "ITU-R M.2083",
+      "target": "ITU-R M.2012",
+      "ref_type": "Normative",
+      "cited_edition": null,
+      "cited_edition_status": null,
+      "conflict": null,
+      "severity": "none",
+      "source_section": "Annex",
+      "source_page": "12",
+      "excerpt": null,
+      "anchor": "ITU-R M.2083 -> ITU-R M.2012"
+     },
+     {
+      "id": "e109",
+      "source": "ITU-R M.2101",
+      "target": "ITU-R M.2012",
+      "ref_type": "Informative",
+      "cited_edition": null,
+      "cited_edition_status": null,
+      "conflict": null,
+      "severity": "none",
+      "source_section": "Related documents",
+      "source_page": "3",
+      "excerpt": null,
+      "anchor": "ITU-R M.2101 -> ITU-R M.2012"
+     }
+    ],
+    "seed_doc_ids": [
+     "ITU-R M.2012",
+     "ITU-R M.2150",
+     "ITU-T Y.3102",
+     "ITU-T Y.3112",
+     "ITU-T Y.3151"
+    ],
+    "depth": 1,
+    "summary": {
+     "nodes": 17,
+     "edges": 17,
+     "superseded_references": 10,
+     "version_drifts": 3,
+     "unresolved_references": 0,
+     "omitted_nodes": 52,
+     "omitted_edges": 175
+    }
+   },
+   "truncated": true,
+   "total_available": 261,
+   "provenance": {
+    "source_system": "ITU_STANDARDS_GRAPH",
+    "document_or_endpoint": "ITU-R M.2012, ITU-R M.2150, ITU-T Y.3102, ITU-T Y.3112, ITU-T Y.3151",
+    "edition_or_fetched_utc": "2026-12-29",
+    "exact_anchors": [
+     "ITU-R M.2012",
+     "ITU-R M.2150",
+     "ITU-T Y.3102",
+     "ITU-T Y.3112",
+     "ITU-T Y.3151",
+     "https://www.itu.int/rec/R-REC-M.2012",
+     "https://www.itu.int/rec/R-REC-M.2150",
+     "https://www.itu.int/rec/T-REC-Y.3102",
+     "https://www.itu.int/rec/T-REC-Y.3112",
+     "https://www.itu.int/rec/T-REC-Y.3151",
+     "ITU-R M.2012 -> ITU-R M.2150 (M.2150-2)",
+     "ITU-T Y.3102 -> ITU-T Y.3150 (2018)",
+     "ITU-T Y.3112 -> ITU-T Y.3150 (2018)",
+     "ITU-T Y.3151 -> ITU-T G.7702 (2018)",
+     "ITU-T Y.3151 -> ITU-T Y.3150 (2018)",
+     "ITU-T Y.3101 -> ITU-R M.2012 (M.2012-3)",
+     "ITU-T Y.3102 -> ETSI GS NFV 002 (2013)",
+     "ITU-T Y.3112 -> 3GPP TS 23.501 (2017)",
+     "ITU-T Y.3151 -> ITU-T G.7701 (2016)",
+     "ITU-T Y.3151 -> ITU-T Y.3100 (2017 Cor.1)",
+     "ITU-T Y.3101 -> ITU-R M.1457 (M.1457-13)",
+     "ITU-T Y.3101 -> ITU-T Y.3150 (2018)",
+     "ITU-T Y.3150 -> ITU-T G.7702 (2018)",
+     "ITU-T Y.3150",
+     "ITU-T G.7702",
+     "ITU-T Y.3101",
+     "ETSI GS NFV 002",
+     "3GPP TS 23.501",
+     "ITU-T G.7701",
+     "ITU-T Y.3100",
+     "ITU-R M.1457",
+     "ITU-R M.1036",
+     "ITU-R M.2070",
+     "ITU-R M.2083",
+     "ITU-R M.2101"
+    ],
+    "cache_status": "LOCAL_CORPUS",
+    "verification_status": "VERIFIED_EXACT"
+   },
+   "notices": [
+    "Publication statuses and editions in force are as printed on the ITU pages on 2026-12-29; later changes are not reflected.",
+    "Excerpts are given for conflict edges only, so that more of the graph fits the payload limit.",
+    "The neighbourhood holds 69 documents and 192 citations; 52 documents and 175 citations were left out to stay under the payload limit. Kept in this order: seed documents, conflict edges, parsed documents, normative citations, informative citations, each with the citations that link it to a seed. Use fewer documents or depth 1 for a complete graph."
+   ],
+   "error": null
+  }
+ },
+ {
+  "tool": "search_itu_liaison_statements",
+  "arguments": {
+   "study_group": "SG13",
+   "action_required": true,
+   "since_date": "2024-01-01",
+   "limit": 10
+  },
+  "envelope": {
+   "data": {
+    "filters": {
+     "title_words": [],
+     "groups": "ITU-T SG13 and its sub-groups",
+     "action_required": true,
+     "since_date": "2024-01-01",
+     "until_date": null
+    },
+    "statements": [
+     {
+      "anchor": "IETF-LS-2204",
+      "id": 2204,
+      "title": "LS on deterministic networking work of draft Recommendation ITU-T Y.qos-sre-rf in Q6/WP4 of ITU-T SG13",
+      "from": [
+       "ITU-T SG 13"
+      ],
+      "to": [
+       "Deterministic Networking"
+      ],
+      "posted_date": "2026-07-21",
+      "deadline": "2026-09-30",
+      "purpose": "For action",
+      "action_required": true,
+      "tags": [
+       "Action Taken"
+      ],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/2204/"
+     },
+     {
+      "anchor": "IETF-LS-2141",
+      "id": 2141,
+      "title": "LS on the work item related to QKD and TLS integration framework in SG13",
+      "from": [
+       "ITU-T SG 13"
+      ],
+      "to": [
+       "Transport Layer Security"
+      ],
+      "posted_date": "2026-03-19",
+      "deadline": "2026-05-29",
+      "purpose": "For action",
+      "action_required": true,
+      "tags": [
+       "Action Taken"
+      ],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/2141/"
+     },
+     {
+      "anchor": "IETF-LS-2012",
+      "id": 2012,
+      "title": "Title: LS on the work item related to QKD and IPSec integration framework in SG13",
+      "from": [
+       "ITU-T SG 13"
+      ],
+      "to": [
+       "IP Security Maintenance and Extensions"
+      ],
+      "posted_date": "2025-07-11",
+      "deadline": "2025-09-30",
+      "purpose": "For action",
+      "action_required": true,
+      "tags": [
+       "Action Taken"
+      ],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/2012/"
+     },
+     {
+      "anchor": "IETF-LS-1989",
+      "id": 1989,
+      "title": "LS/r on work items related to deterministic networking in SG13 (reply to IETF DETNET-LS1)",
+      "from": [
+       "ITU-T SG 13"
+      ],
+      "to": [
+       "Deterministic Networking"
+      ],
+      "posted_date": "2025-04-16",
+      "deadline": "2025-07-31",
+      "purpose": "For action",
+      "action_required": true,
+      "tags": [
+       "Action Required"
+      ],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/1989/"
+     },
+     {
+      "anchor": "IETF-LS-1977",
+      "id": 1977,
+      "title": "Liaison from detnet to ITU-T-SG-13 Question 6",
+      "from": [
+       "Deterministic Networking"
+      ],
+      "to": [
+       "ITU-T SG 13"
+      ],
+      "posted_date": "2025-02-19",
+      "deadline": "2025-03-31",
+      "purpose": "For action",
+      "action_required": true,
+      "tags": [
+       "Action Taken"
+      ],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/1977/"
+     },
+     {
+      "anchor": "IETF-LS-1951",
+      "id": 1951,
+      "title": "LS on request for feedback on work items related to deterministic networking in SG13",
+      "from": [
+       "ITU-T SG 13"
+      ],
+      "to": [
+       "Deterministic Networking"
+      ],
+      "posted_date": "2024-08-27",
+      "deadline": "2025-02-14",
+      "purpose": "For action",
+      "action_required": true,
+      "tags": [
+       "Action Required"
+      ],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/1951/"
+     }
+    ]
+   },
+   "truncated": false,
+   "total_available": 6,
+   "provenance": {
+    "source_system": "IETF_DATATRACKER_V1",
+    "document_or_endpoint": "GET https://datatracker.ietf.org/api/v1/liaisons/liaisonstatement/ joined with GET https://datatracker.ietf.org/api/v1/liaisons/liaisonstatementevent/ (posted dates)",
+    "edition_or_fetched_utc": "2026-12-29T22:05:37Z",
+    "exact_anchors": [
+     "IETF-LS-2204",
+     "IETF-LS-2141",
+     "IETF-LS-2012",
+     "IETF-LS-1989",
+     "IETF-LS-1977",
+     "IETF-LS-1951",
+     "https://datatracker.ietf.org/liaison/2204/",
+     "https://datatracker.ietf.org/liaison/2141/",
+     "https://datatracker.ietf.org/liaison/2012/",
+     "https://datatracker.ietf.org/liaison/1989/",
+     "https://datatracker.ietf.org/liaison/1977/",
+     "https://datatracker.ietf.org/liaison/1951/"
+    ],
+    "cache_status": "CACHE_HIT",
+    "verification_status": "VERIFIED_EXACT"
+   },
+   "notices": [],
+   "error": null
+  }
+ },
+ {
+  "tool": "search_itu_liaison_statements",
+  "arguments": {
+   "query": "IMT-2020",
+   "since_date": "2024-01-01",
+   "limit": 6
+  },
+  "envelope": {
+   "data": {
+    "filters": {
+     "title_words": [
+      "IMT-2020"
+     ],
+     "groups": "all ITU groups",
+     "action_required": null,
+     "since_date": "2024-01-01",
+     "until_date": null
+    },
+    "statements": [
+     {
+      "anchor": "IETF-LS-2160",
+      "id": 2160,
+      "title": "LS on Invitation to update the information in the IMT-2020 and IMT-2030 roadmap",
+      "from": [
+       "ITU-T"
+      ],
+      "to": [
+       "Traffic Engineering Architecture and Signaling",
+       "Deterministic Networking",
+       "Common Control and Measurement Plane"
+      ],
+      "posted_date": "2026-05-21",
+      "deadline": "2026-06-15",
+      "purpose": "For action",
+      "action_required": true,
+      "tags": [
+       "Action Required"
+      ],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/2160/"
+     },
+     {
+      "anchor": "IETF-LS-2093",
+      "id": 2093,
+      "title": "LS on initiation of new work item ITU-T Y.IMT2020-COMO “Framework and Requirements for cross-domain observability M&O of IMT-2020 networks and beyond”",
+      "from": [
+       "ITU-T SG 13"
+      ],
+      "to": [
+       "Operations and Management Area Working Group"
+      ],
+      "posted_date": "2025-12-18",
+      "deadline": null,
+      "purpose": "For information",
+      "action_required": false,
+      "tags": [],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/2093/"
+     },
+     {
+      "anchor": "IETF-LS-2091",
+      "id": 2091,
+      "title": "LS on initiation of new Technical Report ITU-T YSTR.UC-CNB “Use cases of Converged IMT-2020 and beyond networks and broadcasting network technologies for developing countries”",
+      "from": [
+       "ITU-T SG 13"
+      ],
+      "to": [
+       "Media OPerationS"
+      ],
+      "posted_date": "2025-12-18",
+      "deadline": null,
+      "purpose": "For information",
+      "action_required": false,
+      "tags": [],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/2091/"
+     },
+     {
+      "anchor": "IETF-LS-2023",
+      "id": 2023,
+      "title": "LS on consent of draft new Recommendation ITU-T Y.3165 (ex Y.CCO-req) “Requirements of orchestration supporting confidential computing for network slices in IMT-2020 networks and beyond”",
+      "from": [
+       "ITU-T SG 13"
+      ],
+      "to": [
+       "Trusted Execution Environment Provisioning"
+      ],
+      "posted_date": "2025-08-14",
+      "deadline": null,
+      "purpose": "For information",
+      "action_required": false,
+      "tags": [],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/2023/"
+     },
+     {
+      "anchor": "IETF-LS-2019",
+      "id": 2019,
+      "title": "LS on Invitation to update the information in the IMT-2020 and beyond roadmap",
+      "from": [
+       "ITU-T JCA-IMT2020"
+      ],
+      "to": [
+       "Traffic Engineering Architecture and Signaling",
+       "Deterministic Networking",
+       "Common Control and Measurement Plane",
+       "Distributed Mobility Management"
+      ],
+      "posted_date": "2025-07-22",
+      "deadline": "2025-10-16",
+      "purpose": "For action",
+      "action_required": true,
+      "tags": [
+       "Action Required"
+      ],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/2019/"
+     },
+     {
+      "anchor": "IETF-LS-1981",
+      "id": 1981,
+      "title": "LS on Invitation to update the information in the IMT-2020 and beyond roadmap",
+      "from": [
+       "ITU-T JCA-IMT2020"
+      ],
+      "to": [
+       "Traffic Engineering Architecture and Signaling",
+       "Deterministic Networking",
+       "Common Control and Measurement Plane",
+       "Distributed Mobility Management"
+      ],
+      "posted_date": "2025-03-07",
+      "deadline": "2025-07-04",
+      "purpose": "For action",
+      "action_required": true,
+      "tags": [
+       "Action Required"
+      ],
+      "state": "posted",
+      "source_url": "https://datatracker.ietf.org/liaison/1981/"
+     }
+    ]
+   },
+   "truncated": false,
+   "total_available": 14,
+   "provenance": {
+    "source_system": "IETF_DATATRACKER_V1",
+    "document_or_endpoint": "GET https://datatracker.ietf.org/api/v1/liaisons/liaisonstatement/ joined with GET https://datatracker.ietf.org/api/v1/liaisons/liaisonstatementevent/ (posted dates)",
+    "edition_or_fetched_utc": "2026-12-29T22:05:37Z",
+    "exact_anchors": [
+     "IETF-LS-2160",
+     "IETF-LS-2093",
+     "IETF-LS-2091",
+     "IETF-LS-2023",
+     "IETF-LS-2019",
+     "IETF-LS-1981",
+     "https://datatracker.ietf.org/liaison/2160/",
+     "https://datatracker.ietf.org/liaison/2093/",
+     "https://datatracker.ietf.org/liaison/2091/",
+     "https://datatracker.ietf.org/liaison/2023/",
+     "https://datatracker.ietf.org/liaison/2019/",
+     "https://datatracker.ietf.org/liaison/1981/"
+    ],
+    "cache_status": "CACHE_HIT",
+    "verification_status": "VERIFIED_EXACT"
+   },
+   "notices": [],
+   "error": null
+  }
+ },
+ {
+  "tool": "explain_clause_with_anchors",
+  "arguments": {
+   "footnote_id": "5.430A"
+  },
+  "envelope": {
+   "data": {
+    "found": true,
+    "anchor": "RR 5.430A",
+    "footnote_id": "5.430A",
+    "verbatim_text": "The allocation of the frequency band 3 400-3 600 MHz to the mobile, except aeronautical mobile, service is subject to agreement obtained under No. 9.21. This frequency band is identified for International Mobile Telecommunications (IMT). This identification does not preclude the use of this frequency band by any application of the services to which it is allocated and does not establish priority in the Radio Regulations. The provisions of Nos. 9.17 and 9.18 shall also apply in the coordination phase. Before an administration brings into use a (base or mobile) station of the mobile service in this frequency band, it shall ensure that the power flux-density (pfd) produced at 3 m above ground does not exceed −154.5 dB(W/(m² · 4 kHz)) for more than 20% of time at the border of the territory of any other administration. This limit may be exceeded on the territory of any country whose administration has so agreed. In order to ensure that the pfd limit at the border of the territory of any other administration is met, the calculations and verification shall be made, taking into account all relevant information, with the mutual agreement of both administrations (the administration responsible for the terrestrial station and the administration responsible for the earth station) and with the assistance of the Bureau if so requested. In case of disagreement, calculation and verification of the pfd shall be made by the Bureau, taking into account the information referred to above. Stations of the mobile service in the frequency band 3 400-3 600 MHz shall not claim more protection from space stations than that provided in Table 21-4 of the Radio Regulations (Edition of 2004). (WRC-15)",
+    "wrc_tag": "WRC-15",
+    "source_page": "RR5-93",
+    "pdf_page": 137,
+    "edition": "2024",
+    "binding_scope": {
+     "clause_type": "IMT identification",
+     "clause_types": [
+      {
+       "value": "IMT identification",
+       "excerpt": "This frequency band is identified for International Mobile Telecommunications (IMT)"
+      },
+      {
+       "value": "Technical condition / coordination",
+       "excerpt": "is subject to agreement obtained under No. 9.21"
+      },
+      {
+       "value": "Use restriction",
+       "excerpt": "Stations of the mobile service in the frequency band 3 400-3 600 MHz shall not claim more protection from space stations than that provided in Table 21-4 of the Radio Regulations (Edition of 2004)"
+      }
+     ],
+     "frequency_bands": [
+      {
+       "excerpt": "3 400-3 600 MHz",
+       "start_mhz": 3400.0,
+       "end_mhz": 3600.0,
+       "in_corpus_slice": true
+      }
+     ],
+     "statements": [
+      {
+       "type": "allocation_reference",
+       "refers_to": "allocation",
+       "services": "mobile, except aeronautical mobile, service",
+       "band": "3 400-3 600 MHz",
+       "excerpt": "The allocation of the frequency band 3 400-3 600 MHz to the mobile, except aeronautical mobile, service"
+      },
+      {
+       "type": "imt_identification",
+       "identified_for": "International Mobile Telecommunications (IMT)",
+       "excerpt": "This frequency band is identified for International Mobile Telecommunications (IMT)"
+      },
+      {
+       "type": "identification_effect",
+       "precludes_other_use": false,
+       "establishes_priority": false,
+       "excerpt": "This identification does not preclude the use of this frequency band by any application of the services to which it is allocated and does not establish priority in the Radio Regulations"
+      }
+     ],
+     "binding_terms": [
+      {
+       "term": "shall not",
+       "occurrences": 1
+      },
+      {
+       "term": "shall",
+       "occurrences": 4
+      },
+      {
+       "term": "may",
+       "occurrences": 1
+      },
+      {
+       "term": "subject to",
+       "occurrences": 1
+      }
+     ]
+    },
+    "affected_services": [
+     {
+      "service": "mobile, except aeronautical mobile",
+      "role": "allocation_referenced",
+      "category": null,
+      "excerpt": "The allocation of the frequency band 3 400-3 600 MHz to the mobile, except aeronautical mobile, service"
+     },
+     {
+      "service": "mobile",
+      "role": "constrained",
+      "category": null,
+      "excerpt": "an administration brings into use a (base or mobile) station of the mobile service in this frequency band"
+     }
+    ],
+    "geographic_applicability": {
+     "regions": [],
+     "countries": [],
+     "countries_excerpt": null,
+     "page_note": null,
+     "table_rows": [
+      {
+       "anchor": "RR Art.5 3400-3600 MHz R1",
+       "region": "1",
+       "attached_to": "service",
+       "service": "MOBILE except aeronautical mobile"
+      }
+     ],
+     "note": "The footnote text names no country and no Region. Its geographic reach follows from the Table rows it is attached to (`table_rows`), which come from the Table of Frequency Allocations, not from this text."
+    },
+    "technical_conditions": [
+     {
+      "type": "agreement",
+      "provision": "9.21",
+      "excerpt": "is subject to agreement obtained under No. 9.21"
+     },
+     {
+      "type": "coordination_provisions",
+      "provisions": [
+       "9.17",
+       "9.18"
+      ],
+      "excerpt": "The provisions of Nos. 9.17 and 9.18 shall also apply in the coordination phase"
+     },
+     {
+      "type": "pfd_limit",
+      "applies_before": "an administration brings into use a (base or mobile) station of the mobile service in this frequency band",
+      "height_above_ground_m": 3,
+      "limit_value": -154.5,
+      "limit_unit": "dB(W/(m² · 4 kHz))",
+      "reference_bandwidth": "4 kHz",
+      "max_percent_of_time": 20,
+      "location": "at the border of the territory of any other administration",
+      "excerpt": "Before an administration brings into use a (base or mobile) station of the mobile service in this frequency band, it shall ensure that the power flux-density (pfd) produced at 3 m above ground does not exceed −154.5 dB(W/(m² · 4 kHz)) for more than 20% of time at the border of the territory of any other administration"
+     },
+     {
+      "type": "limit_exception",
+      "where": "on the territory of any country whose administration has so agreed",
+      "excerpt": "This limit may be exceeded on the territory of any country whose administration has so agreed"
+     },
+     {
+      "type": "verification_procedure",
+      "by": "mutual agreement of both administrations",
+      "parties": "the administration responsible for the terrestrial station and the administration responsible for the earth station",
+      "bureau_assistance": "if so requested",
+      "excerpt": "In order to ensure that the pfd limit at the border of the territory of any other administration is met, the calculations and verification shall be made, taking into account all relevant information, with the mutual agreement of both administrations (the administration responsible for the terrestrial station and the administration responsible for the earth station) and with the assistance of the Bureau if so requested"
+     },
+     {
+      "type": "verification_on_disagreement",
+      "by": "the Bureau",
+      "excerpt": "In case of disagreement, calculation and verification of the pfd shall be made by the Bureau, taking into account the information referred to above"
+     },
+     {
+      "type": "protection_ceiling",
+      "subject": "Stations of the mobile service in the frequency band 3 400-3 600 MHz",
+      "protection_from": "space stations",
+      "reference": "Table 21-4 of the Radio Regulations (Edition of 2004)",
+      "table": "21-4",
+      "table_edition": "2004",
+      "excerpt": "Stations of the mobile service in the frequency band 3 400-3 600 MHz shall not claim more protection from space stations than that provided in Table 21-4 of the Radio Regulations (Edition of 2004)"
+     }
+    ],
+    "cited_anchors": [
+     {
+      "anchor": "RR 5.430A",
+      "kind": "this_footnote",
+      "in_corpus": true,
+      "source_page": "RR5-93"
+     },
+     {
+      "anchor": "RR Art.5 3400-3600 MHz R1",
+      "kind": "allocation_row",
+      "in_corpus": true
+     },
+     {
+      "anchor": "RR 9.21",
+      "kind": "provision",
+      "in_corpus": false,
+      "note": "referenced, text not in the v1 corpus",
+      "excerpt": "No. 9.21"
+     },
+     {
+      "anchor": "RR 9.17",
+      "kind": "provision",
+      "in_corpus": false,
+      "note": "referenced, text not in the v1 corpus",
+      "excerpt": "Nos. 9.17 and 9.18"
+     },
+     {
+      "anchor": "RR 9.18",
+      "kind": "provision",
+      "in_corpus": false,
+      "note": "referenced, text not in the v1 corpus",
+      "excerpt": "Nos. 9.17 and 9.18"
+     },
+     {
+      "anchor": "RR Table 21-4",
+      "kind": "table",
+      "in_corpus": false,
+      "note": "referenced, text not in the v1 corpus",
+      "edition_cited": "2004",
+      "excerpt": "Table 21-4 of the Radio Regulations (Edition of 2004)"
+     }
+    ],
+    "plain_language": [
+     {
+      "text": "Type of clause: IMT identification.",
+      "derived_from": [
+       "This frequency band is identified for International Mobile Telecommunications (IMT)"
+      ]
+     },
+     {
+      "text": "Frequency bands named: 3 400-3 600 MHz.",
+      "derived_from": [
+       "3 400-3 600 MHz"
+      ]
+     },
+     {
+      "text": "Concerns the allocation of the band 3 400-3 600 MHz to the mobile, except aeronautical mobile, service.",
+      "derived_from": [
+       "The allocation of the frequency band 3 400-3 600 MHz to the mobile, except aeronautical mobile, service"
+      ]
+     },
+     {
+      "text": "Agreement obtained under No. 9.21 is required.",
+      "derived_from": [
+       "is subject to agreement obtained under No. 9.21"
+      ]
+     },
+     {
+      "text": "The band is identified for International Mobile Telecommunications (IMT).",
+      "derived_from": [
+       "This frequency band is identified for International Mobile Telecommunications (IMT)"
+      ]
+     },
+     {
+      "text": "The identification does not preclude use of the band by any application of the services to which it is allocated, and it does not establish priority in the Radio Regulations.",
+      "derived_from": [
+       "This identification does not preclude the use of this frequency band by any application of the services to which it is allocated and does not establish priority in the Radio Regulations"
+      ]
+     },
+     {
+      "text": "Nos. 9.17 and 9.18 also apply at the coordination stage.",
+      "derived_from": [
+       "The provisions of Nos. 9.17 and 9.18 shall also apply in the coordination phase"
+      ]
+     },
+     {
+      "text": "Before an administration brings into use a (base or mobile) station of the mobile service in this frequency band, it must ensure that the power flux-density produced at 3 m above ground does not exceed −154.5 dB(W/(m² · 4 kHz)) for more than 20% of the time at the border of the territory of any other administration.",
+      "derived_from": [
+       "Before an administration brings into use a (base or mobile) station of the mobile service in this frequency band, it shall ensure that the power flux-density (pfd) produced at 3 m above ground does not exceed −154.5 dB(W/(m² · 4 kHz)) for more than 20% of time at the border of the territory of any other administration"
+      ]
+     },
+     {
+      "text": "The limit may be exceeded on the territory of any country whose administration has so agreed.",
+      "derived_from": [
+       "This limit may be exceeded on the territory of any country whose administration has so agreed"
+      ]
+     },
+     {
+      "text": "The calculations and verification of the pfd limit are made with the mutual agreement of both administrations (the administration responsible for the terrestrial station and the administration responsible for the earth station), with the assistance of the Bureau if so requested.",
+      "derived_from": [
+       "In order to ensure that the pfd limit at the border of the territory of any other administration is met, the calculations and verification shall be made, taking into account all relevant information, with the mutual agreement of both administrations (the administration responsible for the terrestrial station and the administration responsible for the earth station) and with the assistance of the Bureau if so requested"
+      ]
+     },
+     {
+      "text": "In case of disagreement, the calculation and verification of the pfd are made by the Bureau.",
+      "derived_from": [
+       "In case of disagreement, calculation and verification of the pfd shall be made by the Bureau, taking into account the information referred to above"
+      ]
+     },
+     {
+      "text": "Stations of the mobile service in the frequency band 3 400-3 600 MHz cannot claim more protection from space stations than Table 21-4 of the Radio Regulations (Edition of 2004) provides.",
+      "derived_from": [
+       "Stations of the mobile service in the frequency band 3 400-3 600 MHz shall not claim more protection from space stations than that provided in Table 21-4 of the Radio Regulations (Edition of 2004)"
+      ]
+     }
+    ],
+    "unparsed_text": [],
+    "not_legal_advice": "Assistive, rule-based reading of the footnote, produced without a language model. It is not legal or regulatory advice. Only the verbatim text of the Radio Regulations published by the ITU is authoritative."
+   },
+   "truncated": false,
+   "total_available": 1,
+   "provenance": {
+    "source_system": "ITU_RR_2024",
+    "document_or_endpoint": "Radio Regulations, Edition of 2024, Volume 1, Article 5",
+    "edition_or_fetched_utc": "2024",
+    "exact_anchors": [
+     "RR 5.430A",
+     "RR Art.5 3400-3600 MHz R1",
+     "RR5-93",
+     "https://www.itu.int/pub/R-REG-RR-2024"
+    ],
+    "cache_status": "LOCAL_CORPUS",
+    "verification_status": "VERIFIED_EXACT"
+   },
+   "notices": [
+    "Assistive, rule-based reading of the footnote, produced without a language model. It is not legal or regulatory advice. Only the verbatim text of the Radio Regulations published by the ITU is authoritative."
+   ],
+   "error": null
+  }
+ },
+ {
+  "tool": "lookup_rr_article_allocation",
+  "arguments": {
+   "freq_start_mhz": 3400,
+   "freq_end_mhz": 3600,
+   "region": "All"
+  },
+  "envelope": {
+   "data": {
+    "query": {
+     "freq_start_mhz": 3400.0,
+     "freq_end_mhz": 3600.0,
+     "region": "All",
+     "input_unit": "MHz"
+    },
+    "allocations": [
+     {
+      "anchor": "RR Art.5 3400-3500 MHz R2",
+      "band_label": "3 400-3 500",
+      "freq_start_mhz": 3400.0,
+      "freq_end_mhz": 3500.0,
+      "region": "2",
+      "services": [
+       {
+        "name": "FIXED",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "FIXED-SATELLITE (space-to-Earth)",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "MOBILE except aeronautical mobile",
+        "category": "primary",
+        "footnotes": [
+         "5.431A",
+         "5.431B"
+        ]
+       },
+       {
+        "name": "Amateur",
+        "category": "secondary",
+        "footnotes": []
+       },
+       {
+        "name": "Radiolocation",
+        "category": "secondary",
+        "footnotes": [
+         "5.433"
+        ]
+       }
+      ],
+      "band_footnotes": [
+       "5.282"
+      ],
+      "footnote_ids": [
+       "5.431A",
+       "5.431B",
+       "5.433",
+       "5.282"
+      ],
+      "source_page": "RR5-91",
+      "pdf_page": 135,
+      "extends_beyond_corpus_slice": false
+     },
+     {
+      "anchor": "RR Art.5 3400-3500 MHz R3",
+      "band_label": "3 400-3 500",
+      "freq_start_mhz": 3400.0,
+      "freq_end_mhz": 3500.0,
+      "region": "3",
+      "services": [
+       {
+        "name": "FIXED",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "FIXED-SATELLITE (space-to-Earth)",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "Amateur",
+        "category": "secondary",
+        "footnotes": []
+       },
+       {
+        "name": "Mobile",
+        "category": "secondary",
+        "footnotes": [
+         "5.432",
+         "5.432B"
+        ]
+       },
+       {
+        "name": "Radiolocation",
+        "category": "secondary",
+        "footnotes": [
+         "5.433"
+        ]
+       }
+      ],
+      "band_footnotes": [
+       "5.282",
+       "5.432A"
+      ],
+      "footnote_ids": [
+       "5.432",
+       "5.432B",
+       "5.433",
+       "5.282",
+       "5.432A"
+      ],
+      "source_page": "RR5-91",
+      "pdf_page": 135,
+      "extends_beyond_corpus_slice": false
+     },
+     {
+      "anchor": "RR Art.5 3400-3600 MHz R1",
+      "band_label": "3 400-3 600",
+      "freq_start_mhz": 3400.0,
+      "freq_end_mhz": 3600.0,
+      "region": "1",
+      "services": [
+       {
+        "name": "FIXED",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "FIXED-SATELLITE (space-to-Earth)",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "MOBILE except aeronautical mobile",
+        "category": "primary",
+        "footnotes": [
+         "5.430A"
+        ]
+       },
+       {
+        "name": "Radiolocation",
+        "category": "secondary",
+        "footnotes": []
+       }
+      ],
+      "band_footnotes": [
+       "5.431"
+      ],
+      "footnote_ids": [
+       "5.430A",
+       "5.431"
+      ],
+      "source_page": "RR5-91",
+      "pdf_page": 135,
+      "extends_beyond_corpus_slice": false
+     },
+     {
+      "anchor": "RR Art.5 3500-3600 MHz R2",
+      "band_label": "3 500-3 600",
+      "freq_start_mhz": 3500.0,
+      "freq_end_mhz": 3600.0,
+      "region": "2",
+      "services": [
+       {
+        "name": "FIXED",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "FIXED-SATELLITE (space-to-Earth)",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "MOBILE except aeronautical mobile",
+        "category": "primary",
+        "footnotes": [
+         "5.431B"
+        ]
+       },
+       {
+        "name": "Radiolocation",
+        "category": "secondary",
+        "footnotes": [
+         "5.433"
+        ]
+       }
+      ],
+      "band_footnotes": [],
+      "footnote_ids": [
+       "5.431B",
+       "5.433"
+      ],
+      "source_page": "RR5-91",
+      "pdf_page": 135,
+      "extends_beyond_corpus_slice": false
+     },
+     {
+      "anchor": "RR Art.5 3500-3600 MHz R3",
+      "band_label": "3 500-3 600",
+      "freq_start_mhz": 3500.0,
+      "freq_end_mhz": 3600.0,
+      "region": "3",
+      "services": [
+       {
+        "name": "FIXED",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "FIXED-SATELLITE (space-to-Earth)",
+        "category": "primary",
+        "footnotes": []
+       },
+       {
+        "name": "MOBILE except aeronautical mobile",
+        "category": "primary",
+        "footnotes": [
+         "5.433A"
+        ]
+       },
+       {
+        "name": "Radiolocation",
+        "category": "secondary",
+        "footnotes": [
+         "5.433"
+        ]
+       }
+      ],
+      "band_footnotes": [],
+      "footnote_ids": [
+       "5.433A",
+       "5.433"
+      ],
+      "source_page": "RR5-91",
+      "pdf_page": 135,
+      "extends_beyond_corpus_slice": false
+     }
+    ],
+    "capitals_convention": "Service names are quoted as printed in the Table of Frequency Allocations: a name in CAPITALS is a primary service, a name in normal characters is a secondary service. `category` states the same thing.",
+    "corpus_boundary": {
+     "edition": "2024",
+     "article": "5",
+     "start_mhz": 3300.0,
+     "end_mhz": 3800.0,
+     "statement": "v1 corpus covers Article 5, 3 300-3 800 MHz, Edition of 2024",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    }
+   },
+   "truncated": false,
+   "total_available": 5,
+   "provenance": {
+    "source_system": "ITU_RR_2024",
+    "document_or_endpoint": "Radio Regulations, Edition of 2024, Volume 1, Article 5",
+    "edition_or_fetched_utc": "2024",
+    "exact_anchors": [
+     "RR Art.5 3400-3500 MHz R2",
+     "RR Art.5 3400-3500 MHz R3",
+     "RR Art.5 3400-3600 MHz R1",
+     "RR Art.5 3500-3600 MHz R2",
+     "RR Art.5 3500-3600 MHz R3",
+     "RR 5.431A",
+     "RR 5.431B",
+     "RR 5.433",
+     "RR 5.282",
+     "RR 5.432",
+     "RR 5.432B",
+     "RR 5.432A",
+     "RR 5.430A",
+     "RR 5.431",
+     "RR 5.433A",
+     "RR5-91",
+     "https://www.itu.int/pub/R-REG-RR-2024"
+    ],
+    "cache_status": "LOCAL_CORPUS",
+    "verification_status": "VERIFIED_EXACT"
+   },
+   "notices": [],
+   "error": null
+  }
+ }
+]

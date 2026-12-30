@@ -1,0 +1,1644 @@
+[
+ {
+  "type": "meta",
+  "data": {
+   "seq": 0,
+   "t_ms": 0.1,
+   "turn_id": "0dea0655dfe34add",
+   "mode": "LIVE",
+   "model": "stub-model",
+   "prompt": "SCENARIO=invent Which footnotes apply to 3 400-3 600 MHz in Region 1?",
+   "prompt_id": null,
+   "replay": null
+  }
+ },
+ {
+  "type": "status",
+  "data": {
+   "seq": 1,
+   "t_ms": 5.8,
+   "level": "info",
+   "source": "LLM",
+   "code": "LLM_ROUND",
+   "message": "The model is reading the question and choosing tools."
+  }
+ },
+ {
+  "type": "tool_start",
+  "data": {
+   "seq": 2,
+   "t_ms": 8.2,
+   "call_id": "c1",
+   "tool": "lookup_rr_article_allocation",
+   "suite": "B",
+   "arguments": {
+    "freq_start_mhz": 3400,
+    "freq_end_mhz": 3600,
+    "region": "1"
+   },
+   "initiated_by": "llm"
+  }
+ },
+ {
+  "type": "tool_start",
+  "data": {
+   "seq": 3,
+   "t_ms": 8.2,
+   "call_id": "c2",
+   "tool": "detect_standard_conflicts",
+   "suite": "C",
+   "arguments": {
+    "doc_ids": [
+     "ITU-T Y.3102"
+    ]
+   },
+   "initiated_by": "llm"
+  }
+ },
+ {
+  "type": "tool_result",
+  "data": {
+   "seq": 4,
+   "t_ms": 44.9,
+   "call_id": "c1",
+   "tool": "lookup_rr_article_allocation",
+   "suite": "B",
+   "latency_ms": 36.35,
+   "is_error": false,
+   "cache_status": "LOCAL_CORPUS",
+   "verification_status": "VERIFIED_EXACT",
+   "truncated": false,
+   "envelope_bytes": 1522,
+   "envelope": {
+    "data": {
+     "query": {
+      "freq_start_mhz": 3400.0,
+      "freq_end_mhz": 3600.0,
+      "region": "1",
+      "input_unit": "MHz"
+     },
+     "allocations": [
+      {
+       "anchor": "RR Art.5 3400-3600 MHz R1",
+       "band_label": "3 400-3 600",
+       "freq_start_mhz": 3400.0,
+       "freq_end_mhz": 3600.0,
+       "region": "1",
+       "services": [
+        {
+         "name": "FIXED",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "FIXED-SATELLITE (space-to-Earth)",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "MOBILE except aeronautical mobile",
+         "category": "primary",
+         "footnotes": [
+          "5.430A"
+         ]
+        },
+        {
+         "name": "Radiolocation",
+         "category": "secondary",
+         "footnotes": []
+        }
+       ],
+       "band_footnotes": [
+        "5.431"
+       ],
+       "footnote_ids": [
+        "5.430A",
+        "5.431"
+       ],
+       "source_page": "RR5-91",
+       "pdf_page": 135,
+       "extends_beyond_corpus_slice": false
+      }
+     ],
+     "capitals_convention": "Service names are quoted as printed in the Table of Frequency Allocations: a name in CAPITALS is a primary service, a name in normal characters is a secondary service. `category` states the same thing.",
+     "corpus_boundary": {
+      "edition": "2024",
+      "article": "5",
+      "start_mhz": 3300.0,
+      "end_mhz": 3800.0,
+      "statement": "v1 corpus covers Article 5, 3 300-3 800 MHz, Edition of 2024",
+      "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+     }
+    },
+    "truncated": false,
+    "total_available": 1,
+    "provenance": {
+     "source_system": "ITU_RR_2024",
+     "document_or_endpoint": "Radio Regulations, Edition of 2024, Volume 1, Article 5",
+     "edition_or_fetched_utc": "2024",
+     "exact_anchors": [
+      "RR Art.5 3400-3600 MHz R1",
+      "RR 5.430A",
+      "RR 5.431",
+      "RR5-91",
+      "https://www.itu.int/pub/R-REG-RR-2024"
+     ],
+     "cache_status": "LOCAL_CORPUS",
+     "verification_status": "VERIFIED_EXACT"
+    },
+    "notices": [],
+    "error": null
+   }
+  }
+ },
+ {
+  "type": "tool_result",
+  "data": {
+   "seq": 5,
+   "t_ms": 51.6,
+   "call_id": "c2",
+   "tool": "detect_standard_conflicts",
+   "suite": "C",
+   "latency_ms": 43.09,
+   "is_error": false,
+   "cache_status": "LOCAL_CORPUS",
+   "verification_status": "VERIFIED_EXACT",
+   "truncated": false,
+   "envelope_bytes": 2643,
+   "envelope": {
+    "data": {
+     "scope": {
+      "seed_doc_ids": [
+       "ITU-T Y.3102"
+      ],
+      "rule": "the named documents plus the documents they cite directly",
+      "documents": 16,
+      "citations": 41
+     },
+     "summary": {
+      "conflicts": 2,
+      "by_category": {
+       "SUPERSEDED_REFERENCE": 1,
+       "VERSION_DRIFT": 1,
+       "UNRESOLVED_REFERENCE": 0
+      },
+      "by_severity": {
+       "critical": 1,
+       "warning": 1,
+       "info": 0
+      }
+     },
+     "conflicts": [
+      {
+       "anchor": "ITU-T Y.3102 -> ITU-T Y.3150 (2018)",
+       "category": "SUPERSEDED_REFERENCE",
+       "severity": "critical",
+       "source": {
+        "doc_id": "ITU-T Y.3102",
+        "status": "In Force",
+        "edition": "Y.3102 (05/18)",
+        "source_url": "https://www.itu.int/rec/T-REC-Y.3102"
+       },
+       "target": {
+        "doc_id": "ITU-T Y.3150",
+        "status": "In Force",
+        "in_force_edition": "Y.3150 (09/20)",
+        "source_url": "https://www.itu.int/rec/T-REC-Y.3150"
+       },
+       "cited_edition": "2018",
+       "cited_edition_status": "Superseded",
+       "cited_edition_date": "2018-01",
+       "cited_edition_url": "https://www.itu.int/rec/T-REC-Y.3150-201801-S",
+       "ref_type": "Normative",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020.",
+       "explanation": "ITU-T Y.3102 is In Force and cites edition 2018 of ITU-T Y.3150 as a normative reference; that edition is Superseded and the edition in force is Y.3150 (09/20)."
+      },
+      {
+       "anchor": "ETSI GS NFV 002",
+       "category": "VERSION_DRIFT",
+       "severity": "warning",
+       "target": {
+        "doc_id": "ETSI GS NFV 002",
+        "status": "External",
+        "in_force_edition": null,
+        "source_url": null
+       },
+       "most_cited_edition": "2014",
+       "editions_cited": [
+        {
+         "cited_edition": "2013",
+         "cited_edition_status": null,
+         "documents": 1,
+         "cited_by": [
+          {
+           "anchor": "ITU-T Y.3102 -> ETSI GS NFV 002 (2013)",
+           "doc_id": "ITU-T Y.3102",
+           "ref_type": "Informative",
+           "source_section": "Bibliography",
+           "source_page": "23"
+          }
+         ]
+        },
+        {
+         "cited_edition": "2014",
+         "cited_edition_status": null,
+         "documents": 1,
+         "cited_by": [
+          {
+           "anchor": "ITU-T Y.3150 -> ETSI GS NFV 002 (2014)",
+           "doc_id": "ITU-T Y.3150",
+           "ref_type": "Informative",
+           "source_section": "Bibliography",
+           "source_page": "36"
+          }
+         ]
+        }
+       ],
+       "data_quality_notes": [],
+       "explanation": "2 editions of ETSI GS NFV 002 are cited in the queried scope: 2013 by 1 document; 2014 by 1 document."
+      }
+     ],
+     "notes": []
+    },
+    "truncated": false,
+    "total_available": 2,
+    "provenance": {
+     "source_system": "ITU_STANDARDS_GRAPH",
+     "document_or_endpoint": "ITU-T Y.3102",
+     "edition_or_fetched_utc": "2026-12-29",
+     "exact_anchors": [
+      "ITU-T Y.3102",
+      "https://www.itu.int/rec/T-REC-Y.3102",
+      "ITU-T Y.3102 -> ITU-T Y.3150 (2018)",
+      "ETSI GS NFV 002",
+      "https://www.itu.int/rec/T-REC-Y.3150"
+     ],
+     "cache_status": "LOCAL_CORPUS",
+     "verification_status": "VERIFIED_EXACT"
+    },
+    "notices": [
+     "Publication statuses and editions in force are as printed on the ITU pages on 2026-12-29; later changes are not reflected."
+    ],
+    "error": null
+   }
+  }
+ },
+ {
+  "type": "status",
+  "data": {
+   "seq": 6,
+   "t_ms": 52.0,
+   "level": "info",
+   "source": "LLM",
+   "code": "LLM_ROUND",
+   "message": "The model is reading 2 tool result(s)."
+  }
+ },
+ {
+  "type": "tool_start",
+  "data": {
+   "seq": 7,
+   "t_ms": 54.2,
+   "call_id": "c3",
+   "tool": "get_conflict_subgraph",
+   "suite": "C",
+   "arguments": {
+    "doc_ids": [
+     "ITU-T Y.3102"
+    ],
+    "depth": 1
+   },
+   "initiated_by": "orchestrator"
+  }
+ },
+ {
+  "type": "tool_result",
+  "data": {
+   "seq": 8,
+   "t_ms": 66.8,
+   "call_id": "c3",
+   "tool": "get_conflict_subgraph",
+   "suite": "C",
+   "latency_ms": 11.24,
+   "is_error": false,
+   "cache_status": "LOCAL_CORPUS",
+   "verification_status": "VERIFIED_EXACT",
+   "truncated": true,
+   "envelope_bytes": 14060,
+   "envelope": {
+    "data": {
+     "nodes": [
+      {
+       "id": "ITU-T Y.3102",
+       "label": "Y.3102",
+       "sector": "ITU-T",
+       "kind": "recommendation",
+       "title": "Framework of the IMT-2020 network",
+       "status": "In Force",
+       "edition": "Y.3102 (05/18)",
+       "ingested": true,
+       "is_seed": true,
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3102",
+       "conflict_count": 2
+      },
+      {
+       "id": "ITU-T Y.3150",
+       "label": "Y.3150",
+       "sector": "ITU-T",
+       "kind": "recommendation",
+       "title": "High-level technical characteristics of network softwarization for IMT-2020",
+       "status": "In Force",
+       "edition": "Y.3150 (09/20)",
+       "ingested": true,
+       "is_seed": false,
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3150",
+       "conflict_count": 3
+      },
+      {
+       "id": "ITU-T Y.3112",
+       "label": "Y.3112",
+       "sector": "ITU-T",
+       "kind": "recommendation",
+       "title": "Framework for the support of network slicing in the IMT-2020 network",
+       "status": "In Force",
+       "edition": "Y.3112 (12/18)",
+       "ingested": true,
+       "is_seed": false,
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3112",
+       "conflict_count": 1
+      },
+      {
+       "id": "ETSI GS NFV 002",
+       "label": "ETSI GS NFV 002",
+       "sector": "External",
+       "kind": "external",
+       "title": "Network Functions Virtualisation (NFV), Architectural Framework",
+       "status": "External",
+       "edition": null,
+       "ingested": false,
+       "is_seed": false,
+       "source_url": null,
+       "conflict_count": 1
+      },
+      {
+       "id": "ITU-T Y.3101",
+       "label": "Y.3101",
+       "sector": "ITU-T",
+       "kind": "recommendation",
+       "title": "Requirements of the IMT-2020 network",
+       "status": "In Force",
+       "edition": "Y.3101 (01/18)",
+       "ingested": true,
+       "is_seed": false,
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3101",
+       "conflict_count": 1
+      },
+      {
+       "id": "ITU-T Y.3100",
+       "label": "Y.3100",
+       "sector": "ITU-T",
+       "kind": "recommendation",
+       "title": "Terms and definitions for IMT-2020 network",
+       "status": "In Force",
+       "edition": "Y.3100 (09/17)",
+       "ingested": true,
+       "is_seed": false,
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3100",
+       "conflict_count": 0
+      },
+      {
+       "id": "ITU-T Y.3104",
+       "label": "Y.3104",
+       "sector": "ITU-T",
+       "kind": "recommendation",
+       "title": "Architecture of the IMT-2020 network",
+       "status": "In Force",
+       "edition": "Y.3104 (12/18)",
+       "ingested": true,
+       "is_seed": false,
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3104",
+       "conflict_count": 0
+      },
+      {
+       "id": "ITU-T Y.3110",
+       "label": "Y.3110",
+       "sector": "ITU-T",
+       "kind": "recommendation",
+       "title": "IMT-2020 network management and orchestration requirements",
+       "status": "In Force",
+       "edition": "Y.3110 (09/17)",
+       "ingested": true,
+       "is_seed": false,
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3110",
+       "conflict_count": 0
+      },
+      {
+       "id": "ITU-T Y.3111",
+       "label": "Y.3111",
+       "sector": "ITU-T",
+       "kind": "recommendation",
+       "title": "IMT-2020 network management and orchestration framework",
+       "status": "In Force",
+       "edition": "Y.3111 (09/17)",
+       "ingested": true,
+       "is_seed": false,
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3111",
+       "conflict_count": 0
+      },
+      {
+       "id": "ITU-T Y.2011",
+       "label": "Y.2011",
+       "sector": "ITU-T",
+       "kind": "recommendation",
+       "title": "General principles and general reference model for Next Generation Networks",
+       "status": "In Force",
+       "edition": "Y.2011 (10/04)",
+       "ingested": false,
+       "is_seed": false,
+       "source_url": "https://www.itu.int/rec/T-REC-Y.2011",
+       "conflict_count": 0
+      },
+      {
+       "id": "ITU-T Y.3011",
+       "label": "Y.3011",
+       "sector": "ITU-T",
+       "kind": "recommendation",
+       "title": "Framework of network virtualization for future networks",
+       "status": "In Force",
+       "edition": "Y.3011 (01/12)",
+       "ingested": false,
+       "is_seed": false,
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3011",
+       "conflict_count": 0
+      },
+      {
+       "id": "ITU-T Y.3300",
+       "label": "Y.3300",
+       "sector": "ITU-T",
+       "kind": "recommendation",
+       "title": "Framework of software-defined networking",
+       "status": "In Force",
+       "edition": "Y.3300 (06/14)",
+       "ingested": false,
+       "is_seed": false,
+       "source_url": "https://www.itu.int/rec/T-REC-Y.3300",
+       "conflict_count": 0
+      },
+      {
+       "id": "3GPP TS 23.228",
+       "label": "3GPP TS 23.228",
+       "sector": "External",
+       "kind": "external",
+       "title": "IP Multimedia Subsystem (IMS), Stage 2 (Release 15)",
+       "status": "External",
+       "edition": null,
+       "ingested": false,
+       "is_seed": false,
+       "source_url": null,
+       "conflict_count": 0
+      },
+      {
+       "id": "3GPP TS 24.501",
+       "label": "3GPP TS 24.501",
+       "sector": "External",
+       "kind": "external",
+       "title": "Non-Access-Stratum (NAS) protocol for 5G system, Stage 3 (Release 15)",
+       "status": "External",
+       "edition": null,
+       "ingested": false,
+       "is_seed": false,
+       "source_url": null,
+       "conflict_count": 0
+      },
+      {
+       "id": "3GPP TS 29.274",
+       "label": "3GPP TS 29.274",
+       "sector": "External",
+       "kind": "external",
+       "title": "Evolved General Packet Radio Service (GPRS), Tunnelling Protocol for Control pl…",
+       "status": "External",
+       "edition": null,
+       "ingested": false,
+       "is_seed": false,
+       "source_url": null,
+       "conflict_count": 0
+      }
+     ],
+     "edges": [
+      {
+       "id": "e204",
+       "source": "ITU-T Y.3102",
+       "target": "ITU-T Y.3150",
+       "ref_type": "Normative",
+       "cited_edition": "2018",
+       "cited_edition_status": "Superseded",
+       "conflict": "SUPERSEDED_REFERENCE",
+       "severity": "critical",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020.",
+       "anchor": "ITU-T Y.3102 -> ITU-T Y.3150 (2018)"
+      },
+      {
+       "id": "e283",
+       "source": "ITU-T Y.3112",
+       "target": "ITU-T Y.3150",
+       "ref_type": "Normative",
+       "cited_edition": "2018",
+       "cited_edition_status": "Superseded",
+       "conflict": "SUPERSEDED_REFERENCE",
+       "severity": "critical",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High level technical characteristics of network softwarization for IMT-2020.",
+       "anchor": "ITU-T Y.3112 -> ITU-T Y.3150 (2018)"
+      },
+      {
+       "id": "e213",
+       "source": "ITU-T Y.3102",
+       "target": "ETSI GS NFV 002",
+       "ref_type": "Informative",
+       "cited_edition": "2013",
+       "cited_edition_status": null,
+       "conflict": "VERSION_DRIFT",
+       "severity": "warning",
+       "source_section": "Bibliography",
+       "source_page": "23",
+       "excerpt": "[b-ETSI GS NFV 002] ETSI GS NFV 002 (2013), Network Functions Virtualisation (NFV), Architectural Framework.",
+       "anchor": "ITU-T Y.3102 -> ETSI GS NFV 002 (2013)"
+      },
+      {
+       "id": "e181",
+       "source": "ITU-T Y.3101",
+       "target": "ITU-T Y.3150",
+       "ref_type": "Informative",
+       "cited_edition": "2018",
+       "cited_edition_status": "Superseded",
+       "conflict": "SUPERSEDED_REFERENCE",
+       "severity": "warning",
+       "source_section": "Bibliography",
+       "source_page": "22",
+       "excerpt": "[b-ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020.",
+       "anchor": "ITU-T Y.3101 -> ITU-T Y.3150 (2018)"
+      },
+      {
+       "id": "e200",
+       "source": "ITU-T Y.3102",
+       "target": "ITU-T Y.3100",
+       "ref_type": "Normative",
+       "cited_edition": "2017",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3102 -> ITU-T Y.3100 (2017)"
+      },
+      {
+       "id": "e215",
+       "source": "ITU-T Y.3104",
+       "target": "ITU-T Y.3102",
+       "ref_type": "Normative",
+       "cited_edition": "2018",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3104 -> ITU-T Y.3102 (2018)"
+      },
+      {
+       "id": "e202",
+       "source": "ITU-T Y.3102",
+       "target": "ITU-T Y.3110",
+       "ref_type": "Normative",
+       "cited_edition": "2017",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3102 -> ITU-T Y.3110 (2017)"
+      },
+      {
+       "id": "e203",
+       "source": "ITU-T Y.3102",
+       "target": "ITU-T Y.3111",
+       "ref_type": "Normative",
+       "cited_edition": "2017",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3102 -> ITU-T Y.3111 (2017)"
+      },
+      {
+       "id": "e201",
+       "source": "ITU-T Y.3102",
+       "target": "ITU-T Y.3101",
+       "ref_type": "Normative",
+       "cited_edition": "2018",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3102 -> ITU-T Y.3101 (2018)"
+      },
+      {
+       "id": "e281",
+       "source": "ITU-T Y.3112",
+       "target": "ITU-T Y.3102",
+       "ref_type": "Normative",
+       "cited_edition": "2018",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3112 -> ITU-T Y.3102 (2018)"
+      },
+      {
+       "id": "e305",
+       "source": "ITU-T Y.3150",
+       "target": "ITU-T Y.3102",
+       "ref_type": "Normative",
+       "cited_edition": "2018",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3150 -> ITU-T Y.3102 (2018)"
+      },
+      {
+       "id": "e164",
+       "source": "ITU-T Y.3100",
+       "target": "ITU-T Y.2011",
+       "ref_type": "Normative",
+       "cited_edition": "2004",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3100 -> ITU-T Y.2011 (2004)"
+      },
+      {
+       "id": "e166",
+       "source": "ITU-T Y.3100",
+       "target": "ITU-T Y.3011",
+       "ref_type": "Normative",
+       "cited_edition": "2012",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3100 -> ITU-T Y.3011 (2012)"
+      },
+      {
+       "id": "e167",
+       "source": "ITU-T Y.3100",
+       "target": "ITU-T Y.3300",
+       "ref_type": "Normative",
+       "cited_edition": "2014",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3100 -> ITU-T Y.3300 (2014)"
+      },
+      {
+       "id": "e173",
+       "source": "ITU-T Y.3101",
+       "target": "ITU-T Y.3110",
+       "ref_type": "Normative",
+       "cited_edition": "2017",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3101 -> ITU-T Y.3110 (2017)"
+      },
+      {
+       "id": "e264",
+       "source": "ITU-T Y.3110",
+       "target": "ITU-T Y.3100",
+       "ref_type": "Normative",
+       "cited_edition": "2017",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3110 -> ITU-T Y.3100 (2017)"
+      },
+      {
+       "id": "e268",
+       "source": "ITU-T Y.3111",
+       "target": "ITU-T Y.3110",
+       "ref_type": "Normative",
+       "cited_edition": "2017",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3111 -> ITU-T Y.3110 (2017)"
+      },
+      {
+       "id": "e279",
+       "source": "ITU-T Y.3112",
+       "target": "ITU-T Y.3100",
+       "ref_type": "Normative",
+       "cited_edition": "2017",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3112 -> ITU-T Y.3100 (2017)"
+      },
+      {
+       "id": "e280",
+       "source": "ITU-T Y.3112",
+       "target": "ITU-T Y.3101",
+       "ref_type": "Normative",
+       "cited_edition": "2018",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3112 -> ITU-T Y.3101 (2018)"
+      },
+      {
+       "id": "e282",
+       "source": "ITU-T Y.3112",
+       "target": "ITU-T Y.3111",
+       "ref_type": "Normative",
+       "cited_edition": "2017",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3112 -> ITU-T Y.3111 (2017)"
+      },
+      {
+       "id": "e304",
+       "source": "ITU-T Y.3150",
+       "target": "ITU-T Y.3101",
+       "ref_type": "Normative",
+       "cited_edition": "2018",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3150 -> ITU-T Y.3101 (2018)"
+      },
+      {
+       "id": "e308",
+       "source": "ITU-T Y.3150",
+       "target": "ITU-T Y.3111",
+       "ref_type": "Normative",
+       "cited_edition": "2017",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3150 -> ITU-T Y.3111 (2017)"
+      },
+      {
+       "id": "e309",
+       "source": "ITU-T Y.3150",
+       "target": "ITU-T Y.3112",
+       "ref_type": "Normative",
+       "cited_edition": "2018",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "7",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3150 -> ITU-T Y.3112 (2018)"
+      },
+      {
+       "id": "e314",
+       "source": "ITU-T Y.3150",
+       "target": "ITU-T Y.3300",
+       "ref_type": "Normative",
+       "cited_edition": "2014",
+       "cited_edition_status": "In Force",
+       "conflict": null,
+       "severity": "none",
+       "source_section": "clause 2",
+       "source_page": "8",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3150 -> ITU-T Y.3300 (2014)"
+      },
+      {
+       "id": "e209",
+       "source": "ITU-T Y.3102",
+       "target": "3GPP TS 23.228",
+       "ref_type": "Informative",
+       "cited_edition": "2017",
+       "cited_edition_status": null,
+       "conflict": null,
+       "severity": "none",
+       "source_section": "Bibliography",
+       "source_page": "23",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3102 -> 3GPP TS 23.228 (2017)"
+      },
+      {
+       "id": "e210",
+       "source": "ITU-T Y.3102",
+       "target": "3GPP TS 24.501",
+       "ref_type": "Informative",
+       "cited_edition": "2018",
+       "cited_edition_status": null,
+       "conflict": null,
+       "severity": "none",
+       "source_section": "Bibliography",
+       "source_page": "23",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3102 -> 3GPP TS 24.501 (2018)"
+      },
+      {
+       "id": "e211",
+       "source": "ITU-T Y.3102",
+       "target": "3GPP TS 29.274",
+       "ref_type": "Informative",
+       "cited_edition": "2017",
+       "cited_edition_status": null,
+       "conflict": null,
+       "severity": "none",
+       "source_section": "Bibliography",
+       "source_page": "23",
+       "excerpt": null,
+       "anchor": "ITU-T Y.3102 -> 3GPP TS 29.274 (2017)"
+      }
+     ],
+     "seed_doc_ids": [
+      "ITU-T Y.3102"
+     ],
+     "depth": 1,
+     "summary": {
+      "nodes": 15,
+      "edges": 27,
+      "superseded_references": 3,
+      "version_drifts": 1,
+      "unresolved_references": 0,
+      "omitted_nodes": 3,
+      "omitted_edges": 28
+     }
+    },
+    "truncated": true,
+    "total_available": 73,
+    "provenance": {
+     "source_system": "ITU_STANDARDS_GRAPH",
+     "document_or_endpoint": "ITU-T Y.3102",
+     "edition_or_fetched_utc": "2026-12-29",
+     "exact_anchors": [
+      "ITU-T Y.3102",
+      "https://www.itu.int/rec/T-REC-Y.3102",
+      "ITU-T Y.3102 -> ITU-T Y.3150 (2018)",
+      "ITU-T Y.3112 -> ITU-T Y.3150 (2018)",
+      "ITU-T Y.3102 -> ETSI GS NFV 002 (2013)",
+      "ITU-T Y.3101 -> ITU-T Y.3150 (2018)",
+      "ITU-T Y.3150",
+      "ITU-T Y.3112",
+      "ETSI GS NFV 002",
+      "ITU-T Y.3101",
+      "ITU-T Y.3100",
+      "ITU-T Y.3104",
+      "ITU-T Y.3110",
+      "ITU-T Y.3111",
+      "ITU-T Y.2011",
+      "ITU-T Y.3011",
+      "ITU-T Y.3300",
+      "3GPP TS 23.228",
+      "3GPP TS 24.501",
+      "3GPP TS 29.274"
+     ],
+     "cache_status": "LOCAL_CORPUS",
+     "verification_status": "VERIFIED_EXACT"
+    },
+    "notices": [
+     "Publication statuses and editions in force are as printed on the ITU pages on 2026-12-29; later changes are not reflected.",
+     "Excerpts are given for conflict edges only, so that more of the graph fits the payload limit.",
+     "The neighbourhood holds 18 documents and 55 citations; 3 documents and 28 citations were left out to stay under the payload limit. Kept in this order: seed documents, conflict edges, parsed documents, normative citations, informative citations, each with the citations that link it to a seed. Use fewer documents or depth 1 for a complete graph."
+    ],
+    "error": null
+   }
+  }
+ },
+ {
+  "type": "graph_update",
+  "data": {
+   "seq": 9,
+   "t_ms": 66.9,
+   "call_id": "c3",
+   "graph": {
+    "nodes": [
+     {
+      "id": "ITU-T Y.3102",
+      "label": "Y.3102",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Framework of the IMT-2020 network",
+      "status": "In Force",
+      "edition": "Y.3102 (05/18)",
+      "ingested": true,
+      "is_seed": true,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3102",
+      "conflict_count": 2
+     },
+     {
+      "id": "ITU-T Y.3150",
+      "label": "Y.3150",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "High-level technical characteristics of network softwarization for IMT-2020",
+      "status": "In Force",
+      "edition": "Y.3150 (09/20)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3150",
+      "conflict_count": 3
+     },
+     {
+      "id": "ITU-T Y.3112",
+      "label": "Y.3112",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Framework for the support of network slicing in the IMT-2020 network",
+      "status": "In Force",
+      "edition": "Y.3112 (12/18)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3112",
+      "conflict_count": 1
+     },
+     {
+      "id": "ETSI GS NFV 002",
+      "label": "ETSI GS NFV 002",
+      "sector": "External",
+      "kind": "external",
+      "title": "Network Functions Virtualisation (NFV), Architectural Framework",
+      "status": "External",
+      "edition": null,
+      "ingested": false,
+      "is_seed": false,
+      "source_url": null,
+      "conflict_count": 1
+     },
+     {
+      "id": "ITU-T Y.3101",
+      "label": "Y.3101",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Requirements of the IMT-2020 network",
+      "status": "In Force",
+      "edition": "Y.3101 (01/18)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3101",
+      "conflict_count": 1
+     },
+     {
+      "id": "ITU-T Y.3100",
+      "label": "Y.3100",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Terms and definitions for IMT-2020 network",
+      "status": "In Force",
+      "edition": "Y.3100 (09/17)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3100",
+      "conflict_count": 0
+     },
+     {
+      "id": "ITU-T Y.3104",
+      "label": "Y.3104",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Architecture of the IMT-2020 network",
+      "status": "In Force",
+      "edition": "Y.3104 (12/18)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3104",
+      "conflict_count": 0
+     },
+     {
+      "id": "ITU-T Y.3110",
+      "label": "Y.3110",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "IMT-2020 network management and orchestration requirements",
+      "status": "In Force",
+      "edition": "Y.3110 (09/17)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3110",
+      "conflict_count": 0
+     },
+     {
+      "id": "ITU-T Y.3111",
+      "label": "Y.3111",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "IMT-2020 network management and orchestration framework",
+      "status": "In Force",
+      "edition": "Y.3111 (09/17)",
+      "ingested": true,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3111",
+      "conflict_count": 0
+     },
+     {
+      "id": "ITU-T Y.2011",
+      "label": "Y.2011",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "General principles and general reference model for Next Generation Networks",
+      "status": "In Force",
+      "edition": "Y.2011 (10/04)",
+      "ingested": false,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.2011",
+      "conflict_count": 0
+     },
+     {
+      "id": "ITU-T Y.3011",
+      "label": "Y.3011",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Framework of network virtualization for future networks",
+      "status": "In Force",
+      "edition": "Y.3011 (01/12)",
+      "ingested": false,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3011",
+      "conflict_count": 0
+     },
+     {
+      "id": "ITU-T Y.3300",
+      "label": "Y.3300",
+      "sector": "ITU-T",
+      "kind": "recommendation",
+      "title": "Framework of software-defined networking",
+      "status": "In Force",
+      "edition": "Y.3300 (06/14)",
+      "ingested": false,
+      "is_seed": false,
+      "source_url": "https://www.itu.int/rec/T-REC-Y.3300",
+      "conflict_count": 0
+     },
+     {
+      "id": "3GPP TS 23.228",
+      "label": "3GPP TS 23.228",
+      "sector": "External",
+      "kind": "external",
+      "title": "IP Multimedia Subsystem (IMS), Stage 2 (Release 15)",
+      "status": "External",
+      "edition": null,
+      "ingested": false,
+      "is_seed": false,
+      "source_url": null,
+      "conflict_count": 0
+     },
+     {
+      "id": "3GPP TS 24.501",
+      "label": "3GPP TS 24.501",
+      "sector": "External",
+      "kind": "external",
+      "title": "Non-Access-Stratum (NAS) protocol for 5G system, Stage 3 (Release 15)",
+      "status": "External",
+      "edition": null,
+      "ingested": false,
+      "is_seed": false,
+      "source_url": null,
+      "conflict_count": 0
+     },
+     {
+      "id": "3GPP TS 29.274",
+      "label": "3GPP TS 29.274",
+      "sector": "External",
+      "kind": "external",
+      "title": "Evolved General Packet Radio Service (GPRS), Tunnelling Protocol for Control pl…",
+      "status": "External",
+      "edition": null,
+      "ingested": false,
+      "is_seed": false,
+      "source_url": null,
+      "conflict_count": 0
+     }
+    ],
+    "edges": [
+     {
+      "id": "e204",
+      "source": "ITU-T Y.3102",
+      "target": "ITU-T Y.3150",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020.",
+      "anchor": "ITU-T Y.3102 -> ITU-T Y.3150 (2018)"
+     },
+     {
+      "id": "e283",
+      "source": "ITU-T Y.3112",
+      "target": "ITU-T Y.3150",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "critical",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High level technical characteristics of network softwarization for IMT-2020.",
+      "anchor": "ITU-T Y.3112 -> ITU-T Y.3150 (2018)"
+     },
+     {
+      "id": "e213",
+      "source": "ITU-T Y.3102",
+      "target": "ETSI GS NFV 002",
+      "ref_type": "Informative",
+      "cited_edition": "2013",
+      "cited_edition_status": null,
+      "conflict": "VERSION_DRIFT",
+      "severity": "warning",
+      "source_section": "Bibliography",
+      "source_page": "23",
+      "excerpt": "[b-ETSI GS NFV 002] ETSI GS NFV 002 (2013), Network Functions Virtualisation (NFV), Architectural Framework.",
+      "anchor": "ITU-T Y.3102 -> ETSI GS NFV 002 (2013)"
+     },
+     {
+      "id": "e181",
+      "source": "ITU-T Y.3101",
+      "target": "ITU-T Y.3150",
+      "ref_type": "Informative",
+      "cited_edition": "2018",
+      "cited_edition_status": "Superseded",
+      "conflict": "SUPERSEDED_REFERENCE",
+      "severity": "warning",
+      "source_section": "Bibliography",
+      "source_page": "22",
+      "excerpt": "[b-ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020.",
+      "anchor": "ITU-T Y.3101 -> ITU-T Y.3150 (2018)"
+     },
+     {
+      "id": "e200",
+      "source": "ITU-T Y.3102",
+      "target": "ITU-T Y.3100",
+      "ref_type": "Normative",
+      "cited_edition": "2017",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3102 -> ITU-T Y.3100 (2017)"
+     },
+     {
+      "id": "e215",
+      "source": "ITU-T Y.3104",
+      "target": "ITU-T Y.3102",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3104 -> ITU-T Y.3102 (2018)"
+     },
+     {
+      "id": "e202",
+      "source": "ITU-T Y.3102",
+      "target": "ITU-T Y.3110",
+      "ref_type": "Normative",
+      "cited_edition": "2017",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3102 -> ITU-T Y.3110 (2017)"
+     },
+     {
+      "id": "e203",
+      "source": "ITU-T Y.3102",
+      "target": "ITU-T Y.3111",
+      "ref_type": "Normative",
+      "cited_edition": "2017",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3102 -> ITU-T Y.3111 (2017)"
+     },
+     {
+      "id": "e201",
+      "source": "ITU-T Y.3102",
+      "target": "ITU-T Y.3101",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3102 -> ITU-T Y.3101 (2018)"
+     },
+     {
+      "id": "e281",
+      "source": "ITU-T Y.3112",
+      "target": "ITU-T Y.3102",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3112 -> ITU-T Y.3102 (2018)"
+     },
+     {
+      "id": "e305",
+      "source": "ITU-T Y.3150",
+      "target": "ITU-T Y.3102",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3150 -> ITU-T Y.3102 (2018)"
+     },
+     {
+      "id": "e164",
+      "source": "ITU-T Y.3100",
+      "target": "ITU-T Y.2011",
+      "ref_type": "Normative",
+      "cited_edition": "2004",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3100 -> ITU-T Y.2011 (2004)"
+     },
+     {
+      "id": "e166",
+      "source": "ITU-T Y.3100",
+      "target": "ITU-T Y.3011",
+      "ref_type": "Normative",
+      "cited_edition": "2012",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3100 -> ITU-T Y.3011 (2012)"
+     },
+     {
+      "id": "e167",
+      "source": "ITU-T Y.3100",
+      "target": "ITU-T Y.3300",
+      "ref_type": "Normative",
+      "cited_edition": "2014",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3100 -> ITU-T Y.3300 (2014)"
+     },
+     {
+      "id": "e173",
+      "source": "ITU-T Y.3101",
+      "target": "ITU-T Y.3110",
+      "ref_type": "Normative",
+      "cited_edition": "2017",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3101 -> ITU-T Y.3110 (2017)"
+     },
+     {
+      "id": "e264",
+      "source": "ITU-T Y.3110",
+      "target": "ITU-T Y.3100",
+      "ref_type": "Normative",
+      "cited_edition": "2017",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3110 -> ITU-T Y.3100 (2017)"
+     },
+     {
+      "id": "e268",
+      "source": "ITU-T Y.3111",
+      "target": "ITU-T Y.3110",
+      "ref_type": "Normative",
+      "cited_edition": "2017",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3111 -> ITU-T Y.3110 (2017)"
+     },
+     {
+      "id": "e279",
+      "source": "ITU-T Y.3112",
+      "target": "ITU-T Y.3100",
+      "ref_type": "Normative",
+      "cited_edition": "2017",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3112 -> ITU-T Y.3100 (2017)"
+     },
+     {
+      "id": "e280",
+      "source": "ITU-T Y.3112",
+      "target": "ITU-T Y.3101",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3112 -> ITU-T Y.3101 (2018)"
+     },
+     {
+      "id": "e282",
+      "source": "ITU-T Y.3112",
+      "target": "ITU-T Y.3111",
+      "ref_type": "Normative",
+      "cited_edition": "2017",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3112 -> ITU-T Y.3111 (2017)"
+     },
+     {
+      "id": "e304",
+      "source": "ITU-T Y.3150",
+      "target": "ITU-T Y.3101",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3150 -> ITU-T Y.3101 (2018)"
+     },
+     {
+      "id": "e308",
+      "source": "ITU-T Y.3150",
+      "target": "ITU-T Y.3111",
+      "ref_type": "Normative",
+      "cited_edition": "2017",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3150 -> ITU-T Y.3111 (2017)"
+     },
+     {
+      "id": "e309",
+      "source": "ITU-T Y.3150",
+      "target": "ITU-T Y.3112",
+      "ref_type": "Normative",
+      "cited_edition": "2018",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "7",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3150 -> ITU-T Y.3112 (2018)"
+     },
+     {
+      "id": "e314",
+      "source": "ITU-T Y.3150",
+      "target": "ITU-T Y.3300",
+      "ref_type": "Normative",
+      "cited_edition": "2014",
+      "cited_edition_status": "In Force",
+      "conflict": null,
+      "severity": "none",
+      "source_section": "clause 2",
+      "source_page": "8",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3150 -> ITU-T Y.3300 (2014)"
+     },
+     {
+      "id": "e209",
+      "source": "ITU-T Y.3102",
+      "target": "3GPP TS 23.228",
+      "ref_type": "Informative",
+      "cited_edition": "2017",
+      "cited_edition_status": null,
+      "conflict": null,
+      "severity": "none",
+      "source_section": "Bibliography",
+      "source_page": "23",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3102 -> 3GPP TS 23.228 (2017)"
+     },
+     {
+      "id": "e210",
+      "source": "ITU-T Y.3102",
+      "target": "3GPP TS 24.501",
+      "ref_type": "Informative",
+      "cited_edition": "2018",
+      "cited_edition_status": null,
+      "conflict": null,
+      "severity": "none",
+      "source_section": "Bibliography",
+      "source_page": "23",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3102 -> 3GPP TS 24.501 (2018)"
+     },
+     {
+      "id": "e211",
+      "source": "ITU-T Y.3102",
+      "target": "3GPP TS 29.274",
+      "ref_type": "Informative",
+      "cited_edition": "2017",
+      "cited_edition_status": null,
+      "conflict": null,
+      "severity": "none",
+      "source_section": "Bibliography",
+      "source_page": "23",
+      "excerpt": null,
+      "anchor": "ITU-T Y.3102 -> 3GPP TS 29.274 (2017)"
+     }
+    ],
+    "seed_doc_ids": [
+     "ITU-T Y.3102"
+    ],
+    "depth": 1,
+    "summary": {
+     "nodes": 15,
+     "edges": 27,
+     "superseded_references": 3,
+     "version_drifts": 1,
+     "unresolved_references": 0,
+     "omitted_nodes": 3,
+     "omitted_edges": 28
+    }
+   }
+  }
+ },
+ {
+  "type": "status",
+  "data": {
+   "seq": 10,
+   "t_ms": 67.4,
+   "level": "info",
+   "source": "GATEWAY",
+   "code": "CITATION_REPAIR",
+   "message": "The citation check found problems; asking the model to correct the answer."
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 11,
+   "t_ms": 70.0,
+   "text": "### Stub answer with problems\n\n_[Statement "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 12,
+   "t_ms": 78.1,
+   "text": "removed by the citation validator: no matching "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 13,
+   "t_ms": 86.3,
+   "text": "tool result.]_\n\n- Footnote 5.430A applies in "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 14,
+   "t_ms": 94.6,
+   "text": "Region 1 [[RR Art.5 3400-3600 MHz R1]].\n"
+  }
+ },
+ {
+  "type": "citations",
+  "data": {
+   "seq": 15,
+   "t_ms": 102.8,
+   "validated": false,
+   "anchors": [
+    {
+     "anchor": "RR Art.5 3400-3600 MHz R1",
+     "call_id": "c1",
+     "tool": "lookup_rr_article_allocation",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    }
+   ],
+   "unanchored": [
+    "RR 9.999Z"
+   ],
+   "removed": [
+    "The band is identified for IMT in Region 1.",
+    "Kenya reached 55.5 % internet use in 2031."
+   ]
+  }
+ },
+ {
+  "type": "done",
+  "data": {
+   "seq": 16,
+   "t_ms": 102.9,
+   "turn_id": "0dea0655dfe34add",
+   "mode": "LIVE",
+   "tool_calls": 3,
+   "total_ms": 102.9,
+   "usage": {
+    "input_tokens": 3600,
+    "output_tokens": 900
+   }
+  }
+ }
+]

@@ -1,0 +1,1715 @@
+[
+ {
+  "type": "meta",
+  "data": {
+   "seq": 0,
+   "t_ms": 0.3,
+   "turn_id": "7d8856e994ab42d0",
+   "mode": "CACHED_REPLAY",
+   "model": null,
+   "prompt": "Explain Radio Regulations footnote 5.430A: what it applies to, the conditions it sets, and how the 3 400-3 600 MHz allocation differs between Regions 1, 2 and 3.",
+   "prompt_id": "rr-footnote-5430a",
+   "replay": {
+    "captured_at_utc": "2026-12-29T22:07:18Z",
+    "synthesis": "scripted",
+    "reason": "NO_API_KEY"
+   }
+  }
+ },
+ {
+  "type": "status",
+  "data": {
+   "seq": 1,
+   "t_ms": 0.4,
+   "level": "warning",
+   "source": "LLM",
+   "code": "NO_API_KEY",
+   "message": "The hosted language model is not available: no LLM provider is configured on this deployment. This is a cached replay of recorded MCP tool calls."
+  }
+ },
+ {
+  "type": "tool_start",
+  "data": {
+   "seq": 2,
+   "t_ms": 120.8,
+   "call_id": "c1",
+   "tool": "explain_clause_with_anchors",
+   "suite": "B",
+   "arguments": {
+    "footnote_id": "5.430A"
+   },
+   "initiated_by": "script"
+  }
+ },
+ {
+  "type": "tool_start",
+  "data": {
+   "seq": 3,
+   "t_ms": 241.4,
+   "call_id": "c2",
+   "tool": "lookup_rr_article_allocation",
+   "suite": "B",
+   "arguments": {
+    "freq_start_mhz": 3400,
+    "freq_end_mhz": 3600,
+    "region": "All"
+   },
+   "initiated_by": "script"
+  }
+ },
+ {
+  "type": "tool_result",
+  "data": {
+   "seq": 4,
+   "t_ms": 391.9,
+   "call_id": "c1",
+   "tool": "explain_clause_with_anchors",
+   "suite": "B",
+   "latency_ms": 7.94,
+   "is_error": false,
+   "cache_status": "LOCAL_CORPUS",
+   "verification_status": "VERIFIED_EXACT",
+   "truncated": false,
+   "envelope_bytes": 12130,
+   "envelope": {
+    "data": {
+     "found": true,
+     "anchor": "RR 5.430A",
+     "footnote_id": "5.430A",
+     "verbatim_text": "The allocation of the frequency band 3 400-3 600 MHz to the mobile, except aeronautical mobile, service is subject to agreement obtained under No. 9.21. This frequency band is identified for International Mobile Telecommunications (IMT). This identification does not preclude the use of this frequency band by any application of the services to which it is allocated and does not establish priority in the Radio Regulations. The provisions of Nos. 9.17 and 9.18 shall also apply in the coordination phase. Before an administration brings into use a (base or mobile) station of the mobile service in this frequency band, it shall ensure that the power flux-density (pfd) produced at 3 m above ground does not exceed −154.5 dB(W/(m² · 4 kHz)) for more than 20% of time at the border of the territory of any other administration. This limit may be exceeded on the territory of any country whose administration has so agreed. In order to ensure that the pfd limit at the border of the territory of any other administration is met, the calculations and verification shall be made, taking into account all relevant information, with the mutual agreement of both administrations (the administration responsible for the terrestrial station and the administration responsible for the earth station) and with the assistance of the Bureau if so requested. In case of disagreement, calculation and verification of the pfd shall be made by the Bureau, taking into account the information referred to above. Stations of the mobile service in the frequency band 3 400-3 600 MHz shall not claim more protection from space stations than that provided in Table 21-4 of the Radio Regulations (Edition of 2004). (WRC-15)",
+     "wrc_tag": "WRC-15",
+     "source_page": "RR5-93",
+     "pdf_page": 137,
+     "edition": "2024",
+     "binding_scope": {
+      "clause_type": "IMT identification",
+      "clause_types": [
+       {
+        "value": "IMT identification",
+        "excerpt": "This frequency band is identified for International Mobile Telecommunications (IMT)"
+       },
+       {
+        "value": "Technical condition / coordination",
+        "excerpt": "is subject to agreement obtained under No. 9.21"
+       },
+       {
+        "value": "Use restriction",
+        "excerpt": "Stations of the mobile service in the frequency band 3 400-3 600 MHz shall not claim more protection from space stations than that provided in Table 21-4 of the Radio Regulations (Edition of 2004)"
+       }
+      ],
+      "frequency_bands": [
+       {
+        "excerpt": "3 400-3 600 MHz",
+        "start_mhz": 3400.0,
+        "end_mhz": 3600.0,
+        "in_corpus_slice": true
+       }
+      ],
+      "statements": [
+       {
+        "type": "allocation_reference",
+        "refers_to": "allocation",
+        "services": "mobile, except aeronautical mobile, service",
+        "band": "3 400-3 600 MHz",
+        "excerpt": "The allocation of the frequency band 3 400-3 600 MHz to the mobile, except aeronautical mobile, service"
+       },
+       {
+        "type": "imt_identification",
+        "identified_for": "International Mobile Telecommunications (IMT)",
+        "excerpt": "This frequency band is identified for International Mobile Telecommunications (IMT)"
+       },
+       {
+        "type": "identification_effect",
+        "precludes_other_use": false,
+        "establishes_priority": false,
+        "excerpt": "This identification does not preclude the use of this frequency band by any application of the services to which it is allocated and does not establish priority in the Radio Regulations"
+       }
+      ],
+      "binding_terms": [
+       {
+        "term": "shall not",
+        "occurrences": 1
+       },
+       {
+        "term": "shall",
+        "occurrences": 4
+       },
+       {
+        "term": "may",
+        "occurrences": 1
+       },
+       {
+        "term": "subject to",
+        "occurrences": 1
+       }
+      ]
+     },
+     "affected_services": [
+      {
+       "service": "mobile, except aeronautical mobile",
+       "role": "allocation_referenced",
+       "category": null,
+       "excerpt": "The allocation of the frequency band 3 400-3 600 MHz to the mobile, except aeronautical mobile, service"
+      },
+      {
+       "service": "mobile",
+       "role": "constrained",
+       "category": null,
+       "excerpt": "an administration brings into use a (base or mobile) station of the mobile service in this frequency band"
+      }
+     ],
+     "geographic_applicability": {
+      "regions": [],
+      "countries": [],
+      "countries_excerpt": null,
+      "page_note": null,
+      "table_rows": [
+       {
+        "anchor": "RR Art.5 3400-3600 MHz R1",
+        "region": "1",
+        "attached_to": "service",
+        "service": "MOBILE except aeronautical mobile"
+       }
+      ],
+      "note": "The footnote text names no country and no Region. Its geographic reach follows from the Table rows it is attached to (`table_rows`), which come from the Table of Frequency Allocations, not from this text."
+     },
+     "technical_conditions": [
+      {
+       "type": "agreement",
+       "provision": "9.21",
+       "excerpt": "is subject to agreement obtained under No. 9.21"
+      },
+      {
+       "type": "coordination_provisions",
+       "provisions": [
+        "9.17",
+        "9.18"
+       ],
+       "excerpt": "The provisions of Nos. 9.17 and 9.18 shall also apply in the coordination phase"
+      },
+      {
+       "type": "pfd_limit",
+       "applies_before": "an administration brings into use a (base or mobile) station of the mobile service in this frequency band",
+       "height_above_ground_m": 3,
+       "limit_value": -154.5,
+       "limit_unit": "dB(W/(m² · 4 kHz))",
+       "reference_bandwidth": "4 kHz",
+       "max_percent_of_time": 20,
+       "location": "at the border of the territory of any other administration",
+       "excerpt": "Before an administration brings into use a (base or mobile) station of the mobile service in this frequency band, it shall ensure that the power flux-density (pfd) produced at 3 m above ground does not exceed −154.5 dB(W/(m² · 4 kHz)) for more than 20% of time at the border of the territory of any other administration"
+      },
+      {
+       "type": "limit_exception",
+       "where": "on the territory of any country whose administration has so agreed",
+       "excerpt": "This limit may be exceeded on the territory of any country whose administration has so agreed"
+      },
+      {
+       "type": "verification_procedure",
+       "by": "mutual agreement of both administrations",
+       "parties": "the administration responsible for the terrestrial station and the administration responsible for the earth station",
+       "bureau_assistance": "if so requested",
+       "excerpt": "In order to ensure that the pfd limit at the border of the territory of any other administration is met, the calculations and verification shall be made, taking into account all relevant information, with the mutual agreement of both administrations (the administration responsible for the terrestrial station and the administration responsible for the earth station) and with the assistance of the Bureau if so requested"
+      },
+      {
+       "type": "verification_on_disagreement",
+       "by": "the Bureau",
+       "excerpt": "In case of disagreement, calculation and verification of the pfd shall be made by the Bureau, taking into account the information referred to above"
+      },
+      {
+       "type": "protection_ceiling",
+       "subject": "Stations of the mobile service in the frequency band 3 400-3 600 MHz",
+       "protection_from": "space stations",
+       "reference": "Table 21-4 of the Radio Regulations (Edition of 2004)",
+       "table": "21-4",
+       "table_edition": "2004",
+       "excerpt": "Stations of the mobile service in the frequency band 3 400-3 600 MHz shall not claim more protection from space stations than that provided in Table 21-4 of the Radio Regulations (Edition of 2004)"
+      }
+     ],
+     "cited_anchors": [
+      {
+       "anchor": "RR 5.430A",
+       "kind": "this_footnote",
+       "in_corpus": true,
+       "source_page": "RR5-93"
+      },
+      {
+       "anchor": "RR Art.5 3400-3600 MHz R1",
+       "kind": "allocation_row",
+       "in_corpus": true
+      },
+      {
+       "anchor": "RR 9.21",
+       "kind": "provision",
+       "in_corpus": false,
+       "note": "referenced, text not in the v1 corpus",
+       "excerpt": "No. 9.21"
+      },
+      {
+       "anchor": "RR 9.17",
+       "kind": "provision",
+       "in_corpus": false,
+       "note": "referenced, text not in the v1 corpus",
+       "excerpt": "Nos. 9.17 and 9.18"
+      },
+      {
+       "anchor": "RR 9.18",
+       "kind": "provision",
+       "in_corpus": false,
+       "note": "referenced, text not in the v1 corpus",
+       "excerpt": "Nos. 9.17 and 9.18"
+      },
+      {
+       "anchor": "RR Table 21-4",
+       "kind": "table",
+       "in_corpus": false,
+       "note": "referenced, text not in the v1 corpus",
+       "edition_cited": "2004",
+       "excerpt": "Table 21-4 of the Radio Regulations (Edition of 2004)"
+      }
+     ],
+     "plain_language": [
+      {
+       "text": "Type of clause: IMT identification.",
+       "derived_from": [
+        "This frequency band is identified for International Mobile Telecommunications (IMT)"
+       ]
+      },
+      {
+       "text": "Frequency bands named: 3 400-3 600 MHz.",
+       "derived_from": [
+        "3 400-3 600 MHz"
+       ]
+      },
+      {
+       "text": "Concerns the allocation of the band 3 400-3 600 MHz to the mobile, except aeronautical mobile, service.",
+       "derived_from": [
+        "The allocation of the frequency band 3 400-3 600 MHz to the mobile, except aeronautical mobile, service"
+       ]
+      },
+      {
+       "text": "Agreement obtained under No. 9.21 is required.",
+       "derived_from": [
+        "is subject to agreement obtained under No. 9.21"
+       ]
+      },
+      {
+       "text": "The band is identified for International Mobile Telecommunications (IMT).",
+       "derived_from": [
+        "This frequency band is identified for International Mobile Telecommunications (IMT)"
+       ]
+      },
+      {
+       "text": "The identification does not preclude use of the band by any application of the services to which it is allocated, and it does not establish priority in the Radio Regulations.",
+       "derived_from": [
+        "This identification does not preclude the use of this frequency band by any application of the services to which it is allocated and does not establish priority in the Radio Regulations"
+       ]
+      },
+      {
+       "text": "Nos. 9.17 and 9.18 also apply at the coordination stage.",
+       "derived_from": [
+        "The provisions of Nos. 9.17 and 9.18 shall also apply in the coordination phase"
+       ]
+      },
+      {
+       "text": "Before an administration brings into use a (base or mobile) station of the mobile service in this frequency band, it must ensure that the power flux-density produced at 3 m above ground does not exceed −154.5 dB(W/(m² · 4 kHz)) for more than 20% of the time at the border of the territory of any other administration.",
+       "derived_from": [
+        "Before an administration brings into use a (base or mobile) station of the mobile service in this frequency band, it shall ensure that the power flux-density (pfd) produced at 3 m above ground does not exceed −154.5 dB(W/(m² · 4 kHz)) for more than 20% of time at the border of the territory of any other administration"
+       ]
+      },
+      {
+       "text": "The limit may be exceeded on the territory of any country whose administration has so agreed.",
+       "derived_from": [
+        "This limit may be exceeded on the territory of any country whose administration has so agreed"
+       ]
+      },
+      {
+       "text": "The calculations and verification of the pfd limit are made with the mutual agreement of both administrations (the administration responsible for the terrestrial station and the administration responsible for the earth station), with the assistance of the Bureau if so requested.",
+       "derived_from": [
+        "In order to ensure that the pfd limit at the border of the territory of any other administration is met, the calculations and verification shall be made, taking into account all relevant information, with the mutual agreement of both administrations (the administration responsible for the terrestrial station and the administration responsible for the earth station) and with the assistance of the Bureau if so requested"
+       ]
+      },
+      {
+       "text": "In case of disagreement, the calculation and verification of the pfd are made by the Bureau.",
+       "derived_from": [
+        "In case of disagreement, calculation and verification of the pfd shall be made by the Bureau, taking into account the information referred to above"
+       ]
+      },
+      {
+       "text": "Stations of the mobile service in the frequency band 3 400-3 600 MHz cannot claim more protection from space stations than Table 21-4 of the Radio Regulations (Edition of 2004) provides.",
+       "derived_from": [
+        "Stations of the mobile service in the frequency band 3 400-3 600 MHz shall not claim more protection from space stations than that provided in Table 21-4 of the Radio Regulations (Edition of 2004)"
+       ]
+      }
+     ],
+     "unparsed_text": [],
+     "not_legal_advice": "Assistive, rule-based reading of the footnote, produced without a language model. It is not legal or regulatory advice. Only the verbatim text of the Radio Regulations published by the ITU is authoritative."
+    },
+    "truncated": false,
+    "total_available": 1,
+    "provenance": {
+     "source_system": "ITU_RR_2024",
+     "document_or_endpoint": "Radio Regulations, Edition of 2024, Volume 1, Article 5",
+     "edition_or_fetched_utc": "2024",
+     "exact_anchors": [
+      "RR 5.430A",
+      "RR Art.5 3400-3600 MHz R1",
+      "RR5-93",
+      "https://www.itu.int/pub/R-REG-RR-2024"
+     ],
+     "cache_status": "LOCAL_CORPUS",
+     "verification_status": "VERIFIED_EXACT"
+    },
+    "notices": [
+     "Assistive, rule-based reading of the footnote, produced without a language model. It is not legal or regulatory advice. Only the verbatim text of the Radio Regulations published by the ITU is authoritative."
+    ],
+    "error": null
+   }
+  }
+ },
+ {
+  "type": "tool_result",
+  "data": {
+   "seq": 5,
+   "t_ms": 542.7,
+   "call_id": "c2",
+   "tool": "lookup_rr_article_allocation",
+   "suite": "B",
+   "latency_ms": 8.63,
+   "is_error": false,
+   "cache_status": "LOCAL_CORPUS",
+   "verification_status": "VERIFIED_EXACT",
+   "truncated": false,
+   "envelope_bytes": 4132,
+   "envelope": {
+    "data": {
+     "query": {
+      "freq_start_mhz": 3400.0,
+      "freq_end_mhz": 3600.0,
+      "region": "All",
+      "input_unit": "MHz"
+     },
+     "allocations": [
+      {
+       "anchor": "RR Art.5 3400-3500 MHz R2",
+       "band_label": "3 400-3 500",
+       "freq_start_mhz": 3400.0,
+       "freq_end_mhz": 3500.0,
+       "region": "2",
+       "services": [
+        {
+         "name": "FIXED",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "FIXED-SATELLITE (space-to-Earth)",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "MOBILE except aeronautical mobile",
+         "category": "primary",
+         "footnotes": [
+          "5.431A",
+          "5.431B"
+         ]
+        },
+        {
+         "name": "Amateur",
+         "category": "secondary",
+         "footnotes": []
+        },
+        {
+         "name": "Radiolocation",
+         "category": "secondary",
+         "footnotes": [
+          "5.433"
+         ]
+        }
+       ],
+       "band_footnotes": [
+        "5.282"
+       ],
+       "footnote_ids": [
+        "5.431A",
+        "5.431B",
+        "5.433",
+        "5.282"
+       ],
+       "source_page": "RR5-91",
+       "pdf_page": 135,
+       "extends_beyond_corpus_slice": false
+      },
+      {
+       "anchor": "RR Art.5 3400-3500 MHz R3",
+       "band_label": "3 400-3 500",
+       "freq_start_mhz": 3400.0,
+       "freq_end_mhz": 3500.0,
+       "region": "3",
+       "services": [
+        {
+         "name": "FIXED",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "FIXED-SATELLITE (space-to-Earth)",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "Amateur",
+         "category": "secondary",
+         "footnotes": []
+        },
+        {
+         "name": "Mobile",
+         "category": "secondary",
+         "footnotes": [
+          "5.432",
+          "5.432B"
+         ]
+        },
+        {
+         "name": "Radiolocation",
+         "category": "secondary",
+         "footnotes": [
+          "5.433"
+         ]
+        }
+       ],
+       "band_footnotes": [
+        "5.282",
+        "5.432A"
+       ],
+       "footnote_ids": [
+        "5.432",
+        "5.432B",
+        "5.433",
+        "5.282",
+        "5.432A"
+       ],
+       "source_page": "RR5-91",
+       "pdf_page": 135,
+       "extends_beyond_corpus_slice": false
+      },
+      {
+       "anchor": "RR Art.5 3400-3600 MHz R1",
+       "band_label": "3 400-3 600",
+       "freq_start_mhz": 3400.0,
+       "freq_end_mhz": 3600.0,
+       "region": "1",
+       "services": [
+        {
+         "name": "FIXED",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "FIXED-SATELLITE (space-to-Earth)",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "MOBILE except aeronautical mobile",
+         "category": "primary",
+         "footnotes": [
+          "5.430A"
+         ]
+        },
+        {
+         "name": "Radiolocation",
+         "category": "secondary",
+         "footnotes": []
+        }
+       ],
+       "band_footnotes": [
+        "5.431"
+       ],
+       "footnote_ids": [
+        "5.430A",
+        "5.431"
+       ],
+       "source_page": "RR5-91",
+       "pdf_page": 135,
+       "extends_beyond_corpus_slice": false
+      },
+      {
+       "anchor": "RR Art.5 3500-3600 MHz R2",
+       "band_label": "3 500-3 600",
+       "freq_start_mhz": 3500.0,
+       "freq_end_mhz": 3600.0,
+       "region": "2",
+       "services": [
+        {
+         "name": "FIXED",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "FIXED-SATELLITE (space-to-Earth)",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "MOBILE except aeronautical mobile",
+         "category": "primary",
+         "footnotes": [
+          "5.431B"
+         ]
+        },
+        {
+         "name": "Radiolocation",
+         "category": "secondary",
+         "footnotes": [
+          "5.433"
+         ]
+        }
+       ],
+       "band_footnotes": [],
+       "footnote_ids": [
+        "5.431B",
+        "5.433"
+       ],
+       "source_page": "RR5-91",
+       "pdf_page": 135,
+       "extends_beyond_corpus_slice": false
+      },
+      {
+       "anchor": "RR Art.5 3500-3600 MHz R3",
+       "band_label": "3 500-3 600",
+       "freq_start_mhz": 3500.0,
+       "freq_end_mhz": 3600.0,
+       "region": "3",
+       "services": [
+        {
+         "name": "FIXED",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "FIXED-SATELLITE (space-to-Earth)",
+         "category": "primary",
+         "footnotes": []
+        },
+        {
+         "name": "MOBILE except aeronautical mobile",
+         "category": "primary",
+         "footnotes": [
+          "5.433A"
+         ]
+        },
+        {
+         "name": "Radiolocation",
+         "category": "secondary",
+         "footnotes": [
+          "5.433"
+         ]
+        }
+       ],
+       "band_footnotes": [],
+       "footnote_ids": [
+        "5.433A",
+        "5.433"
+       ],
+       "source_page": "RR5-91",
+       "pdf_page": 135,
+       "extends_beyond_corpus_slice": false
+      }
+     ],
+     "capitals_convention": "Service names are quoted as printed in the Table of Frequency Allocations: a name in CAPITALS is a primary service, a name in normal characters is a secondary service. `category` states the same thing.",
+     "corpus_boundary": {
+      "edition": "2024",
+      "article": "5",
+      "start_mhz": 3300.0,
+      "end_mhz": 3800.0,
+      "statement": "v1 corpus covers Article 5, 3 300-3 800 MHz, Edition of 2024",
+      "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+     }
+    },
+    "truncated": false,
+    "total_available": 5,
+    "provenance": {
+     "source_system": "ITU_RR_2024",
+     "document_or_endpoint": "Radio Regulations, Edition of 2024, Volume 1, Article 5",
+     "edition_or_fetched_utc": "2024",
+     "exact_anchors": [
+      "RR Art.5 3400-3500 MHz R2",
+      "RR Art.5 3400-3500 MHz R3",
+      "RR Art.5 3400-3600 MHz R1",
+      "RR Art.5 3500-3600 MHz R2",
+      "RR Art.5 3500-3600 MHz R3",
+      "RR 5.431A",
+      "RR 5.431B",
+      "RR 5.433",
+      "RR 5.282",
+      "RR 5.432",
+      "RR 5.432B",
+      "RR 5.432A",
+      "RR 5.430A",
+      "RR 5.431",
+      "RR 5.433A",
+      "RR5-91",
+      "https://www.itu.int/pub/R-REG-RR-2024"
+     ],
+     "cache_status": "LOCAL_CORPUS",
+     "verification_status": "VERIFIED_EXACT"
+    },
+    "notices": [],
+    "error": null
+   }
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 6,
+   "t_ms": 593.2,
+   "text": "### Footnote 5.430A\n\n**No. 5.430A** (WRC-15, "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 7,
+   "t_ms": 605.6,
+   "text": "printed page RR5-93, Edition of 2024) [[RR "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 8,
+   "t_ms": 617.9,
+   "text": "5.430A]]\n\nRule-based reading, each line derived "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 9,
+   "t_ms": 630.2,
+   "text": "from a verbatim excerpt of the footnote:\n\n- Type "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 10,
+   "t_ms": 642.5,
+   "text": "of clause: IMT identification. [[RR 5.430A]]\n- "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 11,
+   "t_ms": 654.9,
+   "text": "Frequency bands named: 3 400-3 600 MHz. [[RR "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 12,
+   "t_ms": 667.2,
+   "text": "5.430A]]\n- Concerns the allocation of the band 3 "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 13,
+   "t_ms": 679.6,
+   "text": "400-3 600 MHz to the mobile, except aeronautical "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 14,
+   "t_ms": 691.9,
+   "text": "mobile, service. [[RR 5.430A]]\n- Agreement "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 15,
+   "t_ms": 704.3,
+   "text": "obtained under No. 9.21 is required. [[RR "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 16,
+   "t_ms": 716.6,
+   "text": "5.430A]]\n- The band is identified for "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 17,
+   "t_ms": 728.9,
+   "text": "International Mobile Telecommunications (IMT). "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 18,
+   "t_ms": 741.2,
+   "text": "[[RR 5.430A]]\n- The identification does not "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 19,
+   "t_ms": 753.5,
+   "text": "preclude use of the band by any application of "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 20,
+   "t_ms": 765.8,
+   "text": "the services to which it is allocated, and it "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 21,
+   "t_ms": 778.3,
+   "text": "does not establish priority in the Radio "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 22,
+   "t_ms": 790.5,
+   "text": "Regulations. [[RR 5.430A]]\n- Nos. 9.17 and 9.18 "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 23,
+   "t_ms": 802.8,
+   "text": "also apply at the coordination stage. [[RR "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 24,
+   "t_ms": 815.2,
+   "text": "5.430A]]\n- Before an administration brings into "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 25,
+   "t_ms": 827.5,
+   "text": "use a (base or mobile) station of the mobile "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 26,
+   "t_ms": 839.7,
+   "text": "service in this frequency band, it must ensure "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 27,
+   "t_ms": 852.0,
+   "text": "that the power flux-density produced at 3 m "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 28,
+   "t_ms": 864.3,
+   "text": "above ground does not exceed −154.5 dB(W/(m² · 4 "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 29,
+   "t_ms": 876.6,
+   "text": "kHz)) for more than 20% of the time at the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 30,
+   "t_ms": 889.0,
+   "text": "border of the territory of any other "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 31,
+   "t_ms": 901.4,
+   "text": "administration. [[RR 5.430A]]\n- The limit may be "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 32,
+   "t_ms": 913.8,
+   "text": "exceeded on the territory of any country whose "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 33,
+   "t_ms": 926.2,
+   "text": "administration has so agreed. [[RR 5.430A]]\n- "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 34,
+   "t_ms": 938.6,
+   "text": "The calculations and verification of the pfd "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 35,
+   "t_ms": 950.9,
+   "text": "limit are made with the mutual agreement of both "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 36,
+   "t_ms": 963.2,
+   "text": "administrations (the administration responsible "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 37,
+   "t_ms": 975.5,
+   "text": "for the terrestrial station and the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 38,
+   "t_ms": 987.8,
+   "text": "administration responsible for the earth "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 39,
+   "t_ms": 1000.3,
+   "text": "station), with the assistance of the Bureau if "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 40,
+   "t_ms": 1012.6,
+   "text": "so requested. [[RR 5.430A]]\n- In case of "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 41,
+   "t_ms": 1024.8,
+   "text": "disagreement, the calculation and verification "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 42,
+   "t_ms": 1037.1,
+   "text": "of the pfd are made by the Bureau. [[RR "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 43,
+   "t_ms": 1049.4,
+   "text": "5.430A]]\n- Stations of the mobile service in the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 44,
+   "t_ms": 1061.8,
+   "text": "frequency band 3 400-3 600 MHz cannot claim more "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 45,
+   "t_ms": 1074.0,
+   "text": "protection from space stations than Table 21-4 "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 46,
+   "t_ms": 1086.4,
+   "text": "of the Radio Regulations (Edition of 2004) "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 47,
+   "t_ms": 1098.7,
+   "text": "provides. [[RR 5.430A]]\n- In the Table of "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 48,
+   "t_ms": 1111.0,
+   "text": "Frequency Allocations it is attached to the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 49,
+   "t_ms": 1123.2,
+   "text": "service MOBILE except aeronautical mobile, "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 50,
+   "t_ms": 1135.5,
+   "text": "Region 1. [[RR Art.5 3400-3600 MHz R1]]\n- It "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 51,
+   "t_ms": 1147.8,
+   "text": "refers to No. 9.21, No. 9.17, No. 9.18, Table "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 52,
+   "t_ms": 1160.1,
+   "text": "21-4; their text is outside the v1 corpus and is "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 53,
+   "t_ms": 1172.4,
+   "text": "not reproduced. [[RR 5.430A]]\n\nVerbatim text:\n\n> "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 54,
+   "t_ms": 1184.6,
+   "text": "The allocation of the frequency band 3 400-3 600 "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 55,
+   "t_ms": 1196.9,
+   "text": "MHz to the mobile, except aeronautical mobile, "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 56,
+   "t_ms": 1209.3,
+   "text": "service is subject to agreement obtained under "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 57,
+   "t_ms": 1221.7,
+   "text": "No. 9.21. This frequency band is identified for "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 58,
+   "t_ms": 1234.0,
+   "text": "International Mobile Telecommunications (IMT). "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 59,
+   "t_ms": 1246.4,
+   "text": "This identification does not preclude the use of "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 60,
+   "t_ms": 1258.6,
+   "text": "this frequency band by any application of the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 61,
+   "t_ms": 1270.9,
+   "text": "services to which it is allocated and does not "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 62,
+   "t_ms": 1283.1,
+   "text": "establish priority in the Radio Regulations. The "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 63,
+   "t_ms": 1295.4,
+   "text": "provisions of Nos. 9.17 and 9.18 shall also "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 64,
+   "t_ms": 1307.7,
+   "text": "apply in the coordination phase. Before an "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 65,
+   "t_ms": 1320.0,
+   "text": "administration brings into use a (base or "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 66,
+   "t_ms": 1332.4,
+   "text": "mobile) station of the mobile service in this "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 67,
+   "t_ms": 1344.7,
+   "text": "frequency band, it shall ensure that the power "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 68,
+   "t_ms": 1356.9,
+   "text": "flux-density (pfd) produced at 3 m above ground "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 69,
+   "t_ms": 1369.2,
+   "text": "does not exceed −154.5 dB(W/(m² · 4 kHz)) for "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 70,
+   "t_ms": 1381.5,
+   "text": "more than 20% of time at the border of the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 71,
+   "t_ms": 1393.8,
+   "text": "territory of any other administration. This "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 72,
+   "t_ms": 1406.1,
+   "text": "limit may be exceeded on the territory of any "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 73,
+   "t_ms": 1418.5,
+   "text": "country whose administration has so agreed. In "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 74,
+   "t_ms": 1430.8,
+   "text": "order to ensure that the pfd limit at the border "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 75,
+   "t_ms": 1443.3,
+   "text": "of the territory of any other administration is "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 76,
+   "t_ms": 1455.7,
+   "text": "met, the calculations and verification shall be "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 77,
+   "t_ms": 1468.0,
+   "text": "made, taking into account all relevant "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 78,
+   "t_ms": 1480.3,
+   "text": "information, with the mutual agreement of both "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 79,
+   "t_ms": 1492.6,
+   "text": "administrations (the administration responsible "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 80,
+   "t_ms": 1504.9,
+   "text": "for the terrestrial station and the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 81,
+   "t_ms": 1517.4,
+   "text": "administration responsible for the earth "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 82,
+   "t_ms": 1529.7,
+   "text": "station) and with the assistance of the Bureau "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 83,
+   "t_ms": 1541.9,
+   "text": "if so requested. In case of disagreement, "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 84,
+   "t_ms": 1554.2,
+   "text": "calculation and verification of the pfd shall be "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 85,
+   "t_ms": 1566.5,
+   "text": "made by the Bureau, taking into account the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 86,
+   "t_ms": 1578.8,
+   "text": "information referred to above. Stations of the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 87,
+   "t_ms": 1591.0,
+   "text": "mobile service in the frequency band 3 400-3 600 "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 88,
+   "t_ms": 1603.2,
+   "text": "MHz shall not claim more protection from space "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 89,
+   "t_ms": 1615.6,
+   "text": "stations than that provided in Table 21-4 of the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 90,
+   "t_ms": 1627.8,
+   "text": "Radio Regulations (Edition of 2004). (WRC-15) "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 91,
+   "t_ms": 1640.1,
+   "text": "[[RR 5.430A]]\n\n_Assistive, rule-based reading of "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 92,
+   "t_ms": 1652.3,
+   "text": "the footnote, produced without a language model. "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 93,
+   "t_ms": 1664.5,
+   "text": "It is not legal or regulatory advice. Only the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 94,
+   "t_ms": 1676.8,
+   "text": "verbatim text of the Radio Regulations published "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 95,
+   "t_ms": 1689.0,
+   "text": "by the ITU is authoritative._\n\n### The 3 400-3 "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 96,
+   "t_ms": 1701.1,
+   "text": "600 MHz allocation in the three Regions\n\n- **3 "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 97,
+   "t_ms": 1713.5,
+   "text": "400-3 600 MHz, Region 1** (printed page RR5-91) "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 98,
+   "t_ms": 1725.8,
+   "text": "[[RR Art.5 3400-3600 MHz R1]]: primary FIXED, "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 99,
+   "t_ms": 1738.1,
+   "text": "FIXED-SATELLITE (space-to-Earth), MOBILE except "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 100,
+   "t_ms": 1750.4,
+   "text": "aeronautical mobile (fn. 5.430A); secondary "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 101,
+   "t_ms": 1762.7,
+   "text": "Radiolocation. Band footnotes: 5.431.\n- **3 "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 102,
+   "t_ms": 1774.9,
+   "text": "400-3 500 MHz, Region 2** (printed page RR5-91) "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 103,
+   "t_ms": 1787.3,
+   "text": "[[RR Art.5 3400-3500 MHz R2]]: primary FIXED, "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 104,
+   "t_ms": 1799.6,
+   "text": "FIXED-SATELLITE (space-to-Earth), MOBILE except "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 105,
+   "t_ms": 1811.9,
+   "text": "aeronautical mobile (fn. 5.431A, 5.431B); "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 106,
+   "t_ms": 1824.1,
+   "text": "secondary Amateur, Radiolocation (fn. 5.433). "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 107,
+   "t_ms": 1836.5,
+   "text": "Band footnotes: 5.282.\n- **3 500-3 600 MHz, "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 108,
+   "t_ms": 1848.8,
+   "text": "Region 2** (printed page RR5-91) [[RR Art.5 "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 109,
+   "t_ms": 1861.1,
+   "text": "3500-3600 MHz R2]]: primary FIXED, "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 110,
+   "t_ms": 1873.6,
+   "text": "FIXED-SATELLITE (space-to-Earth), MOBILE except "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 111,
+   "t_ms": 1886.0,
+   "text": "aeronautical mobile (fn. 5.431B); secondary "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 112,
+   "t_ms": 1898.3,
+   "text": "Radiolocation (fn. 5.433).\n- **3 400-3 500 MHz, "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 113,
+   "t_ms": 1910.6,
+   "text": "Region 3** (printed page RR5-91) [[RR Art.5 "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 114,
+   "t_ms": 1923.0,
+   "text": "3400-3500 MHz R3]]: primary FIXED, "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 115,
+   "t_ms": 1935.2,
+   "text": "FIXED-SATELLITE (space-to-Earth); secondary "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 116,
+   "t_ms": 1947.6,
+   "text": "Amateur, Mobile (fn. 5.432, 5.432B), "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 117,
+   "t_ms": 1960.0,
+   "text": "Radiolocation (fn. 5.433). Band footnotes: "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 118,
+   "t_ms": 1972.3,
+   "text": "5.282, 5.432A.\n- **3 500-3 600 MHz, Region 3** "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 119,
+   "t_ms": 1984.6,
+   "text": "(printed page RR5-91) [[RR Art.5 3500-3600 MHz "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 120,
+   "t_ms": 1997.0,
+   "text": "R3]]: primary FIXED, FIXED-SATELLITE "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 121,
+   "t_ms": 2009.3,
+   "text": "(space-to-Earth), MOBILE except aeronautical "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 122,
+   "t_ms": 2021.7,
+   "text": "mobile (fn. 5.433A); secondary Radiolocation "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 123,
+   "t_ms": 2034.0,
+   "text": "(fn. 5.433).\n\n_Service names are quoted as "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 124,
+   "t_ms": 2046.2,
+   "text": "printed: CAPITALS mark a primary service, normal "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 125,
+   "t_ms": 2058.5,
+   "text": "characters a secondary one._\n\n_Composed from the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 126,
+   "t_ms": 2070.8,
+   "text": "tool results of this turn by fixed templates, "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 127,
+   "t_ms": 2083.0,
+   "text": "without a language model. Unofficial reading: "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 128,
+   "t_ms": 2095.3,
+   "text": "only the official ITU and IETF publications are "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 129,
+   "t_ms": 2107.6,
+   "text": "authoritative._"
+  }
+ },
+ {
+  "type": "citations",
+  "data": {
+   "seq": 130,
+   "t_ms": 2170.1,
+   "validated": true,
+   "anchors": [
+    {
+     "anchor": "RR 5.430A",
+     "call_id": "c1",
+     "tool": "explain_clause_with_anchors",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    },
+    {
+     "anchor": "RR Art.5 3400-3600 MHz R1",
+     "call_id": "c1",
+     "tool": "explain_clause_with_anchors",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    },
+    {
+     "anchor": "RR Art.5 3400-3500 MHz R2",
+     "call_id": "c2",
+     "tool": "lookup_rr_article_allocation",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    },
+    {
+     "anchor": "RR Art.5 3500-3600 MHz R2",
+     "call_id": "c2",
+     "tool": "lookup_rr_article_allocation",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    },
+    {
+     "anchor": "RR Art.5 3400-3500 MHz R3",
+     "call_id": "c2",
+     "tool": "lookup_rr_article_allocation",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    },
+    {
+     "anchor": "RR Art.5 3500-3600 MHz R3",
+     "call_id": "c2",
+     "tool": "lookup_rr_article_allocation",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    }
+   ],
+   "unanchored": [],
+   "removed": []
+  }
+ },
+ {
+  "type": "done",
+  "data": {
+   "seq": 131,
+   "t_ms": 2170.2,
+   "turn_id": "7d8856e994ab42d0",
+   "mode": "CACHED_REPLAY",
+   "tool_calls": 2,
+   "total_ms": 2170.2,
+   "usage": null
+  }
+ }
+]

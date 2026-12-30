@@ -1,0 +1,11 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://data360api.worldbank.org/data360/nope",
+  "json_body": null
+ },
+ "status": 404,
+ "content_type": null,
+ "recorded_utc": "2026-12-29T20:08:17Z",
+ "body_text": ""
+}

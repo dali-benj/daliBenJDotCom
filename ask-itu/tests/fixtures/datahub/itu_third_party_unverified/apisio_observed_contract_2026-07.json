@@ -1,0 +1,763 @@
+{
+ "_provenance": {
+  "status": "UNVERIFIED - third-party description, NOT recorded by this project",
+  "what": "Paths, parameters and example payloads copied from API Evangelist's observed-behaviour OpenAPI files for the ITU DataHub API. Their files state the calls were made anonymously on 2026-07-25/26.",
+  "source_urls": [
+   "https://artifacts.apis.io/itu/openapi/itu-data-api-openapi.yml",
+   "https://artifacts.apis.io/itu/openapi/itu-indicators-api-openapi.yml",
+   "https://artifacts.apis.io/itu/openapi/itu-reference-api-openapi.yml",
+   "https://artifacts.apis.io/itu/openapi/itu-methodology-api-openapi.yml",
+   "https://artifacts.apis.io/itu/openapi/itu-idi-api-openapi.yml"
+  ],
+  "downloaded_utc": "2026-12-29T19:58:00Z",
+  "why_unverified": "On 2026-12-29 every request from this project to https://api.datahub.itu.int/v2/* returned HTTP 403 {\"message\":\"Forbidden\"}, so none of this could be reproduced. See ../itu_live/.",
+  "base_url": "https://api.datahub.itu.int/v2"
+ },
+ "operations": [
+  {
+   "method": "GET",
+   "path": "/data/bycode/{codeID}",
+   "operationId": "getDataByCode",
+   "summary": "Get an indicator time series for every country",
+   "description": "Returns the full observed time series for one indicator across every country — one record per country-year, each with the value, the reporting source, and any data note. Responses are large (the Internet-users series returns roughly 1.1 MB).",
+   "responses": {
+    "200": {
+     "description": "The time series. An unknown `codeID` returns HTTP 200 with an empty array rather than a 404 — observed on `codeID=999999999`.",
+     "content_type": "application/json",
+     "examples": {
+      "internetUsersAruba": [
+       {
+        "codeID": 11624,
+        "shortName": "Aruba",
+        "dataID": 4790044,
+        "dataNote": "",
+        "dataYear": 2000,
+        "code": "i99H",
+        "dataSource": "Servicio di Telecomunicacion di Aruba (SETAR).",
+        "answer": [
+         {
+          "value": "15.4428229480349",
+          "id": 4790044
+         }
+        ],
+        "countryID": 4,
+        "isoCode": "ABW"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/data/bycode/{codeID}/byiso/{iso}",
+   "operationId": "getDataByCodeAndIso",
+   "summary": "Get an indicator time series for one country",
+   "description": "Returns the observed time series for one indicator filtered to a single country by its ISO 3166-1 alpha-3 code. The country-scoped form of `getDataByCode`, and the practical way to use this API without downloading the whole series.",
+   "responses": {
+    "200": {
+     "description": "The country time series. An unrecognised ISO code returns HTTP 200 with an empty array — observed on `iso=ZZZ`.",
+     "content_type": "application/json",
+     "examples": {
+      "internetUsersUSA": [
+       {
+        "codeID": 11624,
+        "shortName": "United States",
+        "answer": [
+         {
+          "value": "43.0791626375201",
+          "id": 4792974
+         }
+        ],
+        "dataID": 4792974,
+        "code": "i99H",
+        "isoCode": "USA",
+        "dataNote": "",
+        "dataYear": 2000,
+        "countryID": 244,
+        "dataSource": "ITU estimate."
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/aggregation/bycodeid/{codeID}/byregionid/{regionID}",
+   "operationId": "getRegionalAggregate",
+   "summary": "Get a regional aggregate series for an indicator",
+   "description": "Returns the ITU-computed regional aggregate for one indicator and one region — one record per year with the aggregate value and, where applicable, the percentage form.",
+   "responses": {
+    "200": {
+     "description": "The regional aggregate series.",
+     "content_type": "application/json",
+     "examples": {
+      "arabStates2005": [
+       {
+        "codeID": 11624,
+        "code": "i99H",
+        "regionID": 647,
+        "regionName": "Arab States",
+        "classID": 177,
+        "dataYear": 2005,
+        "dataID": 71287,
+        "databaseID": 1,
+        "answer": [
+         {
+          "value": 8.6
+         }
+        ],
+        "answersPercentage": [
+         {
+          "value": 8.6
+         }
+        ],
+        "createDate": "2024-04-24T18:20:23.000Z",
+        "updateDate": "2025-11-17T13:13:18.000Z",
+        "numberOfAnswer": null,
+        "internalNote": null
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/dictionaries/getcategories",
+   "operationId": "getIndicatorCategories",
+   "summary": "Get the indicator dictionary",
+   "description": "Returns the complete DataHub indicator dictionary as a category / sub-category / item tree. Each leaf item carries the `codeID` used by the data endpoints, its label, the owning `databaseID`, and whether it is a collection indicator.",
+   "responses": {
+    "200": {
+     "description": "The indicator dictionary tree.",
+     "content_type": "application/json"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/dictionaries/getbyid/{codeID}",
+   "operationId": "getIndicatorById",
+   "summary": "Get one indicator definition",
+   "description": "Returns the full metadata record for a single indicator — label, description, units, answer type, start and end year, category placement, the list of countries with data (`availableCountries`), sibling and disaggregation series, and the landing page.",
+   "responses": {
+    "200": {
+     "description": "The indicator definition.",
+     "content_type": "application/json"
+    },
+    "500": {
+     "description": "Observed on an unknown identifier. The body is a plain-text runtime error string, not JSON and not RFC 9457 problem+json — e.g. `Cannot set properties of undefined (setting 'availableCountries')`.",
+     "content_type": "text/plain"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/country/all",
+   "operationId": "listCountries",
+   "summary": "List all countries",
+   "description": "Returns the full ITU country reference list — 200-plus economies with their ITU CountryID, ISO 3166-1 alpha-3 code, short and long names, and every regional grouping the country belongs to (ITU/BDT classification, UN M49, World Bank income group).",
+   "responses": {
+    "200": {
+     "description": "The full country list.",
+     "content_type": "application/json",
+     "examples": {
+      "aruba": [
+       {
+        "CountryID": 4,
+        "IsoCode": "ABW",
+        "ShortName": "Aruba",
+        "LongName": "Aruba",
+        "Regions": [
+         {
+          "id": 330,
+          "regionCode": "DEV",
+          "class": "UN M49 Developed-developing",
+          "classID": 92,
+          "region": "Developing"
+         },
+         {
+          "id": 650,
+          "regionCode": "OE",
+          "class": "ITU/BDT & Other Classification",
+          "classID": 177,
+          "region": "Other Economies"
+         },
+         {
+          "id": 701,
+          "regionCode": "World",
+          "class": "World",
+          "no regions": null,
+          "classID": 187,
+          "region": "World"
+         },
+         {
+          "id": 2115,
+          "regionCode": "HI2023",
+          "class": "WB_Income2023",
+          "classID": 1310,
+          "region": "High Income"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/region/all",
+   "operationId": "listRegions",
+   "summary": "List all regions",
+   "description": "Returns every regional grouping used across DataHub — the ITU/BDT classification (Africa, Americas, Arab States, Asia & Pacific, CIS, Europe), UN M49 groupings including LDC/LLDC/SIDS, and World Bank income classes by year.",
+   "responses": {
+    "200": {
+     "description": "The region list.",
+     "content_type": "application/json",
+     "examples": {
+      "arabStates": [
+       {
+        "className": "ITU/BDT Classification",
+        "regionCode": "ARB",
+        "regionName": "Arab States",
+        "regionID": 3
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/methodology/dataset",
+   "operationId": "listDatasets",
+   "summary": "List the source datasets behind DataHub",
+   "description": "Returns the ITU datasets that feed DataHub — short name, type (quantitative or qualitative), the owning ITU division and its contact email, whether the dataset is publicly visible, and whether it has frozen public data.",
+   "responses": {
+    "200": {
+     "description": "The dataset inventory.",
+     "content_type": "application/json",
+     "examples": {
+      "wti": [
+       {
+        "datasetID": 1,
+        "datasetShortName": "WTI",
+        "datasetType": "Quantitative",
+        "teamShortName": "IDA",
+        "teamName": "ICT DATA & ANALYTICS DIVISION",
+        "email": "indicators@itu.int",
+        "publiclyVisible": true,
+        "hasFrozenPublicData": true
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/idi/dashboard/all",
+   "operationId": "getIdiStructure",
+   "summary": "Get the ICT Development Index structure",
+   "description": "Returns the IDI composite tree — the index, its Universal connectivity and Meaningful connectivity pillars, and the underlying indicators each pillar scores.",
+   "responses": {
+    "200": {
+     "description": "The IDI structure.",
+     "content_type": "application/json"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/idi/dashboard/version",
+   "operationId": "listIdiVersions",
+   "summary": "List available IDI editions",
+   "description": "Returns the list of IDI edition years available in DataHub.",
+   "responses": {
+    "200": {
+     "description": "The edition years.",
+     "content_type": "application/json",
+     "examples": {
+      "editions": [
+       2023,
+       2024,
+       2025,
+       2026
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/idi/data/bycountryid/{countryID}",
+   "operationId": "getIdiByCountry",
+   "summary": "Get IDI scores for one country",
+   "description": "Returns the IDI pillar and indicator scores for a single country, keyed by the ITU `CountryID` from `listCountries` (not the ISO code).",
+   "responses": {
+    "200": {
+     "description": "The country's IDI scores. Returns HTTP 200 with an empty array where no scores exist for the supplied identifier.",
+     "content_type": "application/json"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/idi/region/byregionid/{regionID}",
+   "operationId": "getIdiByRegion",
+   "summary": "Get IDI scores for one region",
+   "description": "Returns the IDI pillar and indicator scores aggregated for a single region.",
+   "responses": {
+    "200": {
+     "description": "The region's IDI scores.",
+     "content_type": "application/json",
+     "examples": {
+      "arabStates": [
+       {
+        "regionID": 3,
+        "dataID": 2026003005,
+        "codeID": 5,
+        "score": 56.355555555555554,
+        "dataYear": 2026
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "schemas": {
+  "DataPoint": {
+   "type": "object",
+   "description": "One country-year observation of an indicator.",
+   "properties": {
+    "dataID": {
+     "type": "integer"
+    },
+    "codeID": {
+     "type": "integer"
+    },
+    "code": {
+     "type": "string"
+    },
+    "countryID": {
+     "type": "integer"
+    },
+    "isoCode": {
+     "type": "string"
+    },
+    "shortName": {
+     "type": "string"
+    },
+    "dataYear": {
+     "type": "integer"
+    },
+    "dataSource": {
+     "type": "string",
+     "description": "The reporting source",
+     "e.g. a national regulator or \"ITU estimate.\".": null
+    },
+    "dataNote": {
+     "type": "string"
+    },
+    "answer": {
+     "type": "array",
+     "description": "The observed value. Values are returned as strings on this endpoint.",
+     "items": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": "string"
+       },
+       "id": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  },
+  "AggregatePoint": {
+   "type": "object",
+   "description": "One region-year aggregate of an indicator, computed by ITU.",
+   "properties": {
+    "dataID": {
+     "type": "integer"
+    },
+    "codeID": {
+     "type": "integer"
+    },
+    "code": {
+     "type": "string"
+    },
+    "regionID": {
+     "type": "integer"
+    },
+    "regionName": {
+     "type": "string"
+    },
+    "classID": {
+     "type": "integer"
+    },
+    "databaseID": {
+     "type": "integer"
+    },
+    "dataYear": {
+     "type": "integer"
+    },
+    "answer": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "answersPercentage": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "numberOfAnswer": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "internalNote": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "createDate": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updateDate": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "IndicatorCategory": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string"
+    },
+    "categorySort": {
+     "type": "integer"
+    },
+    "subCategory": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/IndicatorSubCategory"
+     }
+    }
+   }
+  },
+  "IndicatorSubCategory": {
+   "type": "object",
+   "properties": {
+    "subCategory": {
+     "type": "string"
+    },
+    "subCategorySort": {
+     "type": "integer"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/IndicatorItem"
+     }
+    }
+   }
+  },
+  "IndicatorItem": {
+   "type": "object",
+   "properties": {
+    "codeID": {
+     "type": "integer"
+    },
+    "label": {
+     "type": "string"
+    },
+    "databaseID": {
+     "type": "integer"
+    },
+    "seriesType": {
+     "type": "string"
+    },
+    "indicatorSort": {
+     "type": "integer"
+    },
+    "external": {
+     "type": "boolean"
+    },
+    "isCollection": {
+     "type": "boolean"
+    }
+   }
+  },
+  "IndicatorDefinition": {
+   "type": "object",
+   "description": "The full metadata record for one indicator.",
+   "properties": {
+    "codeID": {
+     "type": "integer"
+    },
+    "code": {
+     "type": "string",
+     "description": "The ITU short indicator code",
+     "e.g. \"i99H\".": null
+    },
+    "label": {
+     "type": "string"
+    },
+    "codeDesc": {
+     "type": "string"
+    },
+    "units": {
+     "type": "string"
+    },
+    "unitsType": {
+     "type": "string"
+    },
+    "alternativeUnits": {},
+    "answerType": {
+     "type": "string"
+    },
+    "startYear": {
+     "type": "integer"
+    },
+    "endYear": {
+     "type": "integer"
+    },
+    "category": {
+     "type": "string"
+    },
+    "categorySort": {
+     "type": "integer"
+    },
+    "indicatorCategory": {
+     "type": "string"
+    },
+    "indicatorCategorySort": {
+     "type": "integer"
+    },
+    "subCategory": {
+     "type": "string"
+    },
+    "subCategorySort": {
+     "type": "integer"
+    },
+    "databaseID": {
+     "type": "integer"
+    },
+    "codeVisibility": {
+     "type": "string",
+     "description": "e.g. \"Public/Free\"."
+    },
+    "seriesType": {
+     "type": "string"
+    },
+    "archive": {
+     "type": "boolean"
+    },
+    "external": {
+     "type": "boolean"
+    },
+    "indicatorSort": {
+     "type": "integer"
+    },
+    "disaggregation": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "disaggregationSort": {
+     "type": "integer"
+    },
+    "sibling": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "availableCountries": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "landingPage": {
+     "type": "string"
+    },
+    "Question": {
+     "type": "string"
+    },
+    "Comment": {
+     "type": "string"
+    }
+   }
+  },
+  "CountryRegion": {
+   "type": "object",
+   "description": "A regional grouping membership for a country.",
+   "properties": {
+    "id": {
+     "type": "integer"
+    },
+    "regionCode": {
+     "type": "string"
+    },
+    "class": {
+     "type": "string",
+     "description": "The classification family",
+     "e.g. \"ITU/BDT & Other Classification\".": null
+    },
+    "classID": {
+     "type": "integer"
+    },
+    "region": {
+     "type": "string"
+    }
+   }
+  },
+  "Country": {
+   "type": "object",
+   "description": "A country or economy in the ITU reference list.",
+   "properties": {
+    "CountryID": {
+     "type": "integer",
+     "description": "ITU numeric country identifier."
+    },
+    "IsoCode": {
+     "type": "string",
+     "description": "ISO 3166-1 alpha-3 code."
+    },
+    "ShortName": {
+     "type": "string"
+    },
+    "LongName": {
+     "type": "string"
+    },
+    "Regions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/CountryRegion"
+     }
+    }
+   }
+  },
+  "Region": {
+   "type": "object",
+   "properties": {
+    "className": {
+     "type": "string"
+    },
+    "regionCode": {
+     "type": "string"
+    },
+    "regionName": {
+     "type": "string"
+    },
+    "regionID": {
+     "type": "integer"
+    }
+   }
+  },
+  "Dataset": {
+   "type": "object",
+   "properties": {
+    "datasetID": {
+     "type": "integer"
+    },
+    "datasetShortName": {
+     "type": "string"
+    },
+    "datasetType": {
+     "type": "string",
+     "enum": [
+      "Quantitative",
+      "Qualitative"
+     ]
+    },
+    "teamShortName": {
+     "type": "string"
+    },
+    "teamName": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string",
+     "format": "email"
+    },
+    "publiclyVisible": {
+     "type": "boolean"
+    },
+    "hasFrozenPublicData": {
+     "type": "boolean"
+    }
+   }
+  },
+  "IdiNode": {
+   "type": "object",
+   "description": "A node in the ICT Development Index composite tree.",
+   "properties": {
+    "codeID": {
+     "type": "integer"
+    },
+    "code": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "codeDesc": {
+     "type": "string"
+    },
+    "children": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/IdiNode"
+     }
+    }
+   }
+  },
+  "IdiScore": {
+   "type": "object",
+   "properties": {
+    "dataID": {
+     "type": "integer"
+    },
+    "codeID": {
+     "type": "integer"
+    },
+    "regionID": {
+     "type": "integer"
+    },
+    "score": {
+     "type": "number"
+    },
+    "dataYear": {
+     "type": "integer"
+    }
+   }
+  }
+ }
+}

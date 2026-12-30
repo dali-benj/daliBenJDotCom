@@ -1,0 +1,39 @@
+# One-ITU Intelligence Gateway: routes to paste INSIDE the existing `dalibenj.com { ... }` site block,
+# above the handlers of the main site (SAD VC-05.2, ADR-003). Nothing else in the site block changes.
+#
+# TLS, the HTTP -> HTTPS 301 redirect and the certificate are the ones Caddy already manages for
+# dalibenj.com (REQ-CM-002). Both upstream ports are published on 127.0.0.1 only.
+#
+# Rate limiting (30 requests/minute on /mcp, 10 chat turns/minute) is enforced by the two
+# applications themselves, keyed on the X-Forwarded-For value Caddy sets. Stock Caddy has no
+# rate-limit directive; if you build Caddy with github.com/mholt/caddy-ratelimit you can add a
+# second layer here.
+
+	# Trailing-slash normalization, so relative asset URLs resolve under the base path.
+	@ask_itu_bare path /portfolio/ask-itu
+	redir @ask_itu_bare /portfolio/ask-itu/ 308
+
+	@ask_itu path /portfolio/ask-itu /portfolio/ask-itu/*
+	header @ask_itu {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		-Server
+	}
+
+	# MCP Streamable HTTP endpoint -> mcp-server container.
+	handle /portfolio/ask-itu/mcp* {
+		uri strip_prefix /portfolio/ask-itu
+		reverse_proxy 127.0.0.1:18001 {
+			flush_interval -1
+		}
+	}
+
+	# Web playground, API and SSE chat stream -> web-app container.
+	handle /portfolio/ask-itu/* {
+		uri strip_prefix /portfolio/ask-itu
+		reverse_proxy 127.0.0.1:18000 {
+			flush_interval -1
+		}
+	}

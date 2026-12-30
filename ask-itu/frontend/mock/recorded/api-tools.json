@@ -1,0 +1,557 @@
+{
+ "server": {
+  "name": "one-itu-gateway",
+  "version": "1.0.0"
+ },
+ "protocol_version": "2026-07-28",
+ "tools": [
+  {
+   "name": "search_ict_indicators",
+   "title": "Search ICT indicators",
+   "description": "Find ITU ICT indicators by keyword and return their codes, names, units and short descriptions.\n\nUse this first to get the `indicator_code` that the series, comparison and methodology tools\nneed. Matching is a deterministic keyword ranking over the indicator catalog (code, name,\ntopics, definition); it is not a semantic search. The catalog is the ITU DataHub indicator\nset, or the 39 ITU indicators republished by World Bank Data360 when that source answers.\n",
+   "suite": "A",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "description": "Keywords, e.g. 'internet users', '5G coverage', 'fixed broadband'.",
+      "maxLength": 120,
+      "minLength": 2,
+      "type": "string"
+     },
+     "topic": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Optional topic name filter, e.g. 'Affordability', 'Digital Skills', 'Telecom Networks'."
+     },
+     "limit": {
+      "default": 10,
+      "description": "Maximum number of indicators to return.",
+      "maximum": 20,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "get_country_indicator_series",
+   "title": "Get a country's indicator time series",
+   "description": "Return one country's yearly values for one ICT indicator, oldest year first.\n\nEach observation has `year`, `value`, `unit`, `note` and a citable `anchor` such as\n`IT_NET_USER:KEN:2024`. The country is normalized to ISO 3166-1 alpha-3. The total series is\nreturned (no breakdown by sex, age or area). When an indicator is published in several\nunits, the \"per 100 inhabitants\" or percentage unit is returned and the others are named in\na notice. Values are exactly as published; nothing is estimated or interpolated.\n",
+   "suite": "A",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "country": {
+      "description": "Country as an English name, ISO 3166-1 alpha-2 or alpha-3 code, e.g. 'Kenya', 'KE', 'KEN'.",
+      "maxLength": 80,
+      "minLength": 2,
+      "type": "string"
+     },
+     "indicator_code": {
+      "description": "Indicator code from search_ict_indicators, e.g. 'IT_NET_USER'. The ITU DataHub numeric codeID of the same indicator (e.g. '11624') is also accepted.",
+      "maxLength": 60,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.\\-]+$",
+      "type": "string"
+     },
+     "start_year": {
+      "anyOf": [
+       {
+        "maximum": 2100,
+        "minimum": 1960,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "First year to return (inclusive). Omit for the full series."
+     },
+     "end_year": {
+      "anyOf": [
+       {
+        "maximum": 2100,
+        "minimum": 1960,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Last year to return (inclusive). Omit for the full series."
+     }
+    },
+    "required": [
+     "country",
+     "indicator_code"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "compare_countries_connectivity",
+   "title": "Compare countries on connectivity indicators",
+   "description": "Compare 2 to 6 countries on 1 to 5 ICT indicators, using each country's latest observation.\n\nFor every indicator the result has one row per country with the latest `year` and `value`,\n`year_mismatch` (true when the countries' latest years differ), `missing` (countries with no\nobservation), and `latest_common_year` with the values of that year when one exists. No\nvalue is ever interpolated or carried to another year: when years differ, say so.\n",
+   "suite": "A",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "countries": {
+      "description": "2 to 6 countries, each as a name, alpha-2 or alpha-3 code.",
+      "items": {
+       "description": "Country as an English name, ISO 3166-1 alpha-2 or alpha-3 code, e.g. 'Kenya', 'KE', 'KEN'.",
+       "maxLength": 80,
+       "minLength": 2,
+       "type": "string"
+      },
+      "maxItems": 6,
+      "minItems": 2,
+      "type": "array"
+     },
+     "indicator_codes": {
+      "description": "1 to 5 indicator codes from search_ict_indicators.",
+      "items": {
+       "description": "Indicator code from search_ict_indicators, e.g. 'IT_NET_USER'. The ITU DataHub numeric codeID of the same indicator (e.g. '11624') is also accepted.",
+       "maxLength": 60,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9_.\\-]+$",
+       "type": "string"
+      },
+      "maxItems": 5,
+      "minItems": 1,
+      "type": "array"
+     }
+    },
+    "required": [
+     "countries",
+     "indicator_codes"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "get_indicator_methodology",
+   "title": "Get an indicator's methodology",
+   "description": "Return the official definition, unit, collection scope, methodology and known caveats of one ICT indicator.\n\nUse it before interpreting or comparing values. Fields the source does not state are null;\nnothing is filled in. `licence` and `version_date` describe the dataset the text came from.\n",
+   "suite": "A",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "indicator_code": {
+      "description": "Indicator code from search_ict_indicators, e.g. 'IT_NET_USER'. The ITU DataHub numeric codeID of the same indicator (e.g. '11624') is also accepted.",
+      "maxLength": 60,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.\\-]+$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "indicator_code"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "search_itu_liaison_statements",
+   "title": "Search ITU liaison statements at the IETF",
+   "description": "Search liaison statements exchanged between ITU groups and the IETF, newest posted first.\n\nSource: the IETF Datatracker. Returns title, sender and recipient groups, posted date (UTC),\ndeadline, purpose, tags, state and the official URL of each statement. Statements both from\nand to the selected ITU groups are included. A study group includes its questions and\nworking parties. `action_required=true` means the sender marked the purpose \"For action\";\nit does not tell whether the action was taken (see the \"Action Required\" / \"Action Taken\"\ntags). Only posted statements are returned, and `query` searches titles, not bodies.\n",
+   "suite": "A",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Keywords that must all occur in the statement title, e.g. 'IMT-2030 roadmap'. Omit to list the newest."
+     },
+     "study_group": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "ITU group that sent or received the statement: 'SG13', 'ITU-T SG17', 'ITU-R', 'ITU-T', 'ITU-D', 'WP5D', 'TSAG' or a Datatracker acronym such as 'itu-t-jca-imt2020'. Omit for all ITU groups."
+     },
+     "action_required": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "true: only statements whose purpose is 'For action'. false: only the other purposes. Omit for all."
+     },
+     "since_date": {
+      "anyOf": [
+       {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Earliest posted date, YYYY-MM-DD (UTC, inclusive)."
+     },
+     "until_date": {
+      "anyOf": [
+       {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Latest posted date, YYYY-MM-DD (UTC, inclusive)."
+     },
+     "limit": {
+      "default": 10,
+      "description": "Maximum number of statements to return.",
+      "maximum": 25,
+      "minimum": 1,
+      "type": "integer"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "lookup_rr_article_allocation",
+   "title": "Look up Article 5 frequency allocations",
+   "description": "Return the Article 5 Table of Frequency Allocations rows that intersect a frequency or a range.\n\nEach row gives the band as printed, the Region, the services (primary services are printed in\nCAPITALS, secondary services in normal characters), the footnotes attached to each service, the\nband footnotes and the printed page. Use resolve_rr_footnote for the text of a footnote.\nThe v1 corpus holds only 3 300-3 800 MHz of the Radio Regulations, Edition of 2024. A request\npartly outside it returns PARTIAL_MATCH; a request fully outside it returns NOT_FOUND and no rows.\n",
+   "suite": "B",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "freq_start_mhz": {
+      "description": "A frequency, or the lower edge of a range. In MHz unless `unit` is GHz.",
+      "exclusiveMinimum": 0,
+      "type": "number"
+     },
+     "freq_end_mhz": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Upper edge of the range, same unit. Omit to look up one frequency."
+     },
+     "region": {
+      "default": "All",
+      "description": "ITU Region, or All for the three Regions.",
+      "enum": [
+       "1",
+       "2",
+       "3",
+       "All"
+      ],
+      "type": "string"
+     },
+     "unit": {
+      "default": "MHz",
+      "description": "Unit of both frequency arguments.",
+      "enum": [
+       "MHz",
+       "GHz"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "freq_start_mhz"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "resolve_rr_footnote",
+   "title": "Resolve Radio Regulations footnotes",
+   "description": "Return the verbatim text of Article 5 footnotes, Edition of 2024, with their page anchors.\n\nFor each number: the exact text, the conference tag, the countries it lists, what it refers to\n(other provisions, Resolutions, Tables) and the allocation rows it is attached to. A number\nthat is not in the v1 corpus (3 300-3 800 MHz) comes back with found=false and no text. A\nprovision that a footnote refers to but that is outside the corpus is marked as such and its\ntext is not supplied. Long footnotes are about 2 KB each: ask for a few at a time.\n",
+   "suite": "B",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "footnote_ids": {
+      "description": "Article 5 footnote numbers, for example [\"5.430A\", \"5.431B\"].",
+      "items": {
+       "maxLength": 24,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 15,
+      "minItems": 1,
+      "type": "array"
+     }
+    },
+    "required": [
+     "footnote_ids"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "search_rr_clauses",
+   "title": "Search Radio Regulations footnotes",
+   "description": "Full-text search over the Article 5 footnotes in the v1 corpus (3 300-3 800 MHz, Edition of 2024).\n\nReturns ranked footnotes with a snippet in which the matched words stand between « and ».\nAll words must match; when that finds nothing, any word may match and a notice says so.\nSearch operators are not supported: the query is read as plain words and quoted phrases.\nUse resolve_rr_footnote to get the full verbatim text of a result.\n",
+   "suite": "B",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "description": "Words to find. Put a phrase in double quotes: \"power flux-density\".",
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+     },
+     "country": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "minLength": 2,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Keep only footnotes whose country list names this country."
+     },
+     "limit": {
+      "default": 10,
+      "description": "Maximum number of results.",
+      "maximum": 15,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "explain_clause_with_anchors",
+   "title": "Explain a Radio Regulations footnote with anchors",
+   "description": "Break one Article 5 footnote into structured fields, each tied to a verbatim excerpt.\n\nReturns binding_scope (clause type, frequency bands, allocation and IMT identification\nstatements), affected_services, geographic_applicability (countries, Regions, Table rows),\ntechnical_conditions (power flux-density limits, agreement under No. 9.21, coordination,\nprotection and non-interference rules), cited_anchors, plain_language sentences built from\nfixed templates, and unparsed_text for wording the rules did not recognise. It is produced\nby rules, without a language model, and is not legal advice. Only footnotes of the v1 corpus\n(3 300-3 800 MHz) can be explained; any other number returns NOT_FOUND.\n",
+   "suite": "B",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "footnote_id": {
+      "description": "One Article 5 footnote number, for example \"5.430A\".",
+      "maxLength": 24,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "footnote_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "trace_normative_refs",
+   "title": "Trace references of an ITU Recommendation",
+   "description": "List what an ITU Recommendation cites (outbound) and which documents cite it (inbound).\n\nReturns the document's own registry record (status, edition in force, edition history) and two\nlists, `outbound` and `inbound`. Each item is one citation: the document reached, its status and\nedition in force, the hop distance, the document it was reached from (`via`), whether the citation\nis Normative or Informative, and the edition cited with the status of that edition. Hops beyond\nthe first follow normative citations only; informative (bibliography) citations are listed for\nthe document itself. Use it to answer \"what does X depend on\" and \"who depends on X\". Corpus\nlimit: only the parsed IMT-2020 Recommendations of the v1 corpus (ITU-R M-series, ITU-T\nY.3100-series) have outbound references; other documents are known only as citation targets.\n",
+   "suite": "C",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "doc_id": {
+      "description": "Document identifier, e.g. 'ITU-T Y.3100', 'Y.3100', 'ITU-R M.2083', 'M.2083-0' or 'Report ITU-R M.2410'. An edition suffix is ignored.",
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+     },
+     "depth": {
+      "default": 1,
+      "description": "How many citation hops to follow, 1 to 3.",
+      "maximum": 3,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "doc_id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "detect_standard_conflicts",
+   "title": "Detect conflicts between ITU standards",
+   "description": "Report citation conflicts for one or more ITU Recommendations, with verbatim evidence.\n\nThree categories. SUPERSEDED_REFERENCE: a document in force cites a superseded or withdrawn\nedition (critical if the citation is normative, warning if informative); the item gives the cited\nedition, the edition in force, the verbatim reference line, section and page. VERSION_DRIFT: the\nnamed documents and the documents they cite name different editions of the same target (warning).\nUNRESOLVED_REFERENCE: a normative citation of a document whose currency the gateway cannot verify\n(info). An empty `conflicts` list means none was found in the parsed text. Corpus limit: conflicts\nare known only for the parsed IMT-2020 Recommendations of the v1 corpus.\n",
+   "suite": "C",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "doc_ids": {
+      "description": "1 to 10 document identifiers.",
+      "items": {
+       "description": "Document identifier, e.g. 'ITU-T Y.3100', 'Y.3100', 'ITU-R M.2083', 'M.2083-0' or 'Report ITU-R M.2410'. An edition suffix is ignored.",
+       "maxLength": 80,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
+     }
+    },
+    "required": [
+     "doc_ids"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "compare_term_definitions",
+   "title": "Compare definitions of a term across ITU Recommendations",
+   "description": "Return every verbatim definition of a term in the parsed Recommendations and flag divergences.\n\nDefinitions with the same text are grouped into variants. Each variant lists its source clauses\n(document, clause, page, the source the document attributes the definition to) and is classed\nagainst the most common text as identical, editorial or substantive, with a word-level diff. The\nclassification is a deterministic word-similarity measure, not a judgement of meaning. Corpus\nlimit: terms defined in clause 3 of the parsed ITU-T Y.3100-series Recommendations; an unknown\nterm returns the list of available terms.\n",
+   "suite": "C",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "term": {
+      "description": "Technical term, e.g. 'IMT-2020', 'user plane', 'QoE'.",
+      "maxLength": 80,
+      "minLength": 2,
+      "type": "string"
+     }
+    },
+    "required": [
+     "term"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  },
+  {
+   "name": "get_conflict_subgraph",
+   "title": "Get the citation graph around ITU Recommendations",
+   "description": "Return the citation graph around the named documents as nodes and edges, for display.\n\nNodes are documents (sector, kind, status, edition in force, whether the PDF was parsed, number of\nconflicts). Edges are citations in either direction within `depth` hops, with the reference type,\nthe cited edition and its status, and a conflict label with severity (SUPERSEDED_REFERENCE,\nVERSION_DRIFT, UNRESOLVED_REFERENCE or none). Use detect_standard_conflicts for the itemized\nevidence. A large neighbourhood is cut to the payload limit, conflicts first; `summary` says how\nmany nodes and edges were left out.\n",
+   "suite": "C",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "doc_ids": {
+      "description": "1 to 10 document identifiers.",
+      "items": {
+       "description": "Document identifier, e.g. 'ITU-T Y.3100', 'Y.3100', 'ITU-R M.2083', 'M.2083-0' or 'Report ITU-R M.2410'. An edition suffix is ignored.",
+       "maxLength": 80,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
+     },
+     "depth": {
+      "default": 1,
+      "description": "Citation hops around the documents, 1 or 2.",
+      "maximum": 2,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "doc_ids"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://api.datahub.itu.int/v2/dictionaries/getcategories",
+  "headers": {
+   "User-Agent": "one-itu-gateway-research/0.1",
+   "Accept": "application/json"
+  }
+ },
+ "status": 403,
+ "content_type": "application/json",
+ "response_headers": {
+  "content-type": "application/json",
+  "content-length": "24",
+  "date": "Tue, 29 Dec 2026 20:10:50 GMT",
+  "x-amz-apigw-id": "JKgHsHrbFiAETzA=",
+  "x-amzn-requestid": "6848721e-b461-436d-91fc-1cd20dd7804f",
+  "x-amzn-errortype": "ForbiddenException",
+  "x-cache": "Error from cloudfront",
+  "via": "1.1 821023b4a3a311c0d07e08ee75804660.cloudfront.net (CloudFront)",
+  "x-amz-cf-pop": "YUL62-P1"
+ },
+ "recorded_utc": "2026-12-29T20:10:50Z",
+ "body_json": {
+  "message": "Forbidden"
+ }
+}

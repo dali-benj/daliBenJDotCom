@@ -1,0 +1,480 @@
+{
+  "built_utc": "2026-12-29T21:10:30Z",
+  "build_seconds": 4.2,
+  "ingest_version": "1.0.0",
+  "manifest_sha256": "9b4041ff38781eb81ba473df3eb26a8dcea245887f5c320447d6a041b6806248",
+  "content_sha256": "4cc34b2b7a79a5ebe1b5a69b13898c7e451483d0fabe4ed9f5984155ac0db4e6",
+  "status_checked_utc": "2026-12-29",
+  "counts": {
+    "rr_allocations": 13,
+    "rr_footnotes": 27,
+    "standards_nodes": 175,
+    "standards_editions": 281,
+    "citation_edges": 355,
+    "term_definitions": 150,
+    "ingested_documents": 20
+  },
+  "radio_regulations": {
+    "edition": "2024",
+    "slice_mhz": [
+      3300.0,
+      3800.0
+    ],
+    "allocation_rows_by_region": {
+      "Region 1": 3,
+      "Region 2": 5,
+      "Region 3": 5
+    },
+    "footnotes_by_wrc_tag": {
+      "WRC-07": 1,
+      "WRC-15": 4,
+      "WRC-19": 5,
+      "WRC-23": 14,
+      "no tag": 3
+    },
+    "footnotes_with_country_list": 17,
+    "footnote_ids": [
+      "5.149",
+      "5.282",
+      "5.429",
+      "5.429A",
+      "5.429B",
+      "5.429C",
+      "5.429D",
+      "5.429E",
+      "5.429F",
+      "5.429G",
+      "5.430",
+      "5.430A",
+      "5.431",
+      "5.431A",
+      "5.431B",
+      "5.432",
+      "5.432A",
+      "5.432B",
+      "5.433",
+      "5.433A",
+      "5.433B",
+      "5.434",
+      "5.434A",
+      "5.434B",
+      "5.435",
+      "5.435A",
+      "5.435B"
+    ]
+  },
+  "nodes": {
+    "by_status": {
+      "External": 41,
+      "In Force": 134
+    },
+    "by_kind": {
+      "external": 41,
+      "recommendation": 91,
+      "report": 43
+    },
+    "by_sector": {
+      "External": 41,
+      "ITU-R": 80,
+      "ITU-T": 54
+    },
+    "ingested_by_sector": {
+      "ITU-R": 7,
+      "ITU-T": 13
+    }
+  },
+  "editions": {
+    "by_status": {
+      "In Force": 145,
+      "Superseded": 136
+    },
+    "not_stored": [
+      "ITU-R M.2070: M.5/BL/16 (2014) (Pre-published)",
+      "ITU-R M.2083: M.5/BL/22 (09/2015) (Pre-published)"
+    ]
+  },
+  "edges": {
+    "by_ref_type": {
+      "Informative": 237,
+      "Normative": 118
+    },
+    "by_cited_edition_status": {
+      "In Force": 129,
+      "Superseded": 14,
+      "Unmatched": 2,
+      "not resolved (undated citation or no edition history)": 210
+    },
+    "both_ends_ingested": 79
+  },
+  "definitions": {
+    "total": 150,
+    "distinct_terms": 45,
+    "documents_with_definitions": 13,
+    "terms_defined_in_several_documents": 28,
+    "terms_with_differing_text": 11
+  },
+  "conflicts": {
+    "superseded_reference_normative": [
+      {
+        "source": "ITU-R M.2012",
+        "target": "ITU-R M.2150",
+        "cited_edition": "M.2150-2",
+        "cited_edition_date": "2023-12",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "M.2150-3 (02/2026)",
+        "section": "Annex 1",
+        "page": "9",
+        "excerpt": "NR is not part of this Recommendation, and its description is contained in Recommendation ITU-R M.2150-2, Annex 1, § 1.1."
+      },
+      {
+        "source": "ITU-R M.2070",
+        "target": "ITU-R SM.329",
+        "cited_edition": "SM.329-10",
+        "cited_edition_date": "2003-02",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "SM.329-13 (09/2024)",
+        "section": "Annex 2",
+        "page": "153",
+        "excerpt": "No Band Allowed emission level Measurement bandwidth Note 1 30 MHz-1 GHz −13 dBm 100 kHz Bandwidth as in Recommendation ITU-R SM.329-10, § 4.1 2 1 GHz-13.45 GHz 1 MHz Upper frequency as in Recommendation ITU-R SM.329-10, § 2.5, Table 1 TABLE A2-8 Base station"
+      },
+      {
+        "source": "ITU-R M.2101",
+        "target": "ITU-R Report M.2039",
+        "cited_edition": "M.2039-3",
+        "cited_edition_date": "2014",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "M.2039-4 (12/2025)",
+        "section": "Annex 1",
+        "page": "17",
+        "excerpt": "See Report ITU-R M.2039-3, note (27) to Table 2, or 3GPP TR 36.942."
+      },
+      {
+        "source": "ITU-T Y.3100",
+        "target": "ITU-T Y.2012",
+        "cited_edition": "2006",
+        "cited_edition_date": "2006-09",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "Y.2012 (04/10)",
+        "section": "clause 2",
+        "page": "7",
+        "excerpt": "[ITU-T Y.2012] Recommendation ITU-T Y.2012 (2006), Functional requirements and architecture of the NGN release 1."
+      },
+      {
+        "source": "ITU-T Y.3102",
+        "target": "ITU-T Y.3150",
+        "cited_edition": "2018",
+        "cited_edition_date": "2018-01",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "Y.3150 (09/20)",
+        "section": "clause 2",
+        "page": "7",
+        "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020."
+      },
+      {
+        "source": "ITU-T Y.3112",
+        "target": "ITU-T Y.3150",
+        "cited_edition": "2018",
+        "cited_edition_date": "2018-01",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "Y.3150 (09/20)",
+        "section": "clause 2",
+        "page": "7",
+        "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High level technical characteristics of network softwarization for IMT-2020."
+      },
+      {
+        "source": "ITU-T Y.3151",
+        "target": "ITU-T G.7702",
+        "cited_edition": "2018",
+        "cited_edition_date": "2018-03",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "G.7702 (04/22)",
+        "section": "clause 2",
+        "page": "7",
+        "excerpt": "[ITU-T G.7702] Recommendation ITU-T G.7702 (2018), Architecture for SDN control of transport networks."
+      },
+      {
+        "source": "ITU-T Y.3151",
+        "target": "ITU-T Y.3150",
+        "cited_edition": "2018",
+        "cited_edition_date": "2018-01",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "Y.3150 (09/20)",
+        "section": "clause 2",
+        "page": "7",
+        "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020."
+      },
+      {
+        "source": "ITU-T Y.3152",
+        "target": "ITU-T Y.3150",
+        "cited_edition": "2018",
+        "cited_edition_date": "2018-01",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "Y.3150 (09/20)",
+        "section": "clause 2",
+        "page": "7",
+        "excerpt": "[ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020."
+      }
+    ],
+    "superseded_reference_informative": [
+      {
+        "source": "ITU-T Y.3101",
+        "target": "ITU-T Y.3150",
+        "cited_edition": "2018",
+        "cited_edition_date": "2018-01",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "Y.3150 (09/20)",
+        "section": "Bibliography",
+        "page": "22",
+        "excerpt": "[b-ITU-T Y.3150] Recommendation ITU-T Y.3150 (2018), High-level technical characteristics of network softwarization for IMT-2020."
+      },
+      {
+        "source": "ITU-T Y.3101",
+        "target": "ITU-R M.1457",
+        "cited_edition": "M.1457-13",
+        "cited_edition_date": "2017-02",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "M.1457-15 (10/2020)",
+        "section": "Bibliography",
+        "page": "22",
+        "excerpt": "[b-ITU-R M.1457] Recommendation ITU-R M.1457-13 (2017), Detailed specifications of the terrestrial radio interfaces of International Mobile Telecommunications- 2000 (IMT-2000)."
+      },
+      {
+        "source": "ITU-T Y.3101",
+        "target": "ITU-R M.2012",
+        "cited_edition": "M.2012-3",
+        "cited_edition_date": "2018-01",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "M.2012-7 (02/2026)",
+        "section": "Bibliography",
+        "page": "22",
+        "excerpt": "[b-ITU-R M.2012] Recommendation ITU-R M.2012-3 (2018), Detailed specifications of the terrestrial radio interfaces of International Mobile Telecommunications Advanced (IMT-Advanced)."
+      },
+      {
+        "source": "ITU-T Y.3150",
+        "target": "ITU-T G.7702",
+        "cited_edition": "2018",
+        "cited_edition_date": "2018-03",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "G.7702 (04/22)",
+        "section": "Bibliography",
+        "page": "36",
+        "excerpt": "[b-ITU-T G.7702] Recommendation ITU-T G.7702 (2018), Architecture for SDN control of transport networks."
+      },
+      {
+        "source": "ITU-T Y.3151",
+        "target": "ITU-T G.7701",
+        "cited_edition": "2016",
+        "cited_edition_date": "2016-11",
+        "cited_edition_status": "Superseded",
+        "in_force_edition": "G.7701 (04/22)",
+        "section": "Bibliography",
+        "page": "19",
+        "excerpt": "[b-ITU-T G.7701] Recommendation ITU-T G.7701 (2016), Common control aspects."
+      }
+    ],
+    "version_drift_targets": [
+      {
+        "target": "3GPP TS 22.261",
+        "editions": {
+          "2017": [
+            "ITU-T Y.3101",
+            "ITU-T Y.3112"
+          ],
+          "2018": [
+            "ITU-T Y.3107"
+          ],
+          "2019": [
+            "ITU-T Y.3106"
+          ]
+        }
+      },
+      {
+        "target": "3GPP TS 23.501",
+        "editions": {
+          "2017": [
+            "ITU-T Y.3112"
+          ],
+          "2018": [
+            "ITU-T Y.3104"
+          ]
+        }
+      },
+      {
+        "target": "ETSI GS NFV 002",
+        "editions": {
+          "2013": [
+            "ITU-T Y.3102"
+          ],
+          "2014": [
+            "ITU-T Y.3150"
+          ]
+        }
+      },
+      {
+        "target": "ETSI GS NFV 003",
+        "editions": {
+          "2014": [
+            "ITU-T Y.3101"
+          ],
+          "2020": [
+            "ITU-T Y.3150"
+          ]
+        }
+      },
+      {
+        "target": "ITU-R M.2150",
+        "editions": {
+          "M.2150-2": [
+            "ITU-R M.2012"
+          ],
+          "M.2150-3": [
+            "ITU-R M.2012"
+          ]
+        }
+      },
+      {
+        "target": "ITU-T Y.3011",
+        "editions": {
+          "2011": [
+            "ITU-T Y.3130"
+          ],
+          "2012": [
+            "ITU-T Y.3100",
+            "ITU-T Y.3101",
+            "ITU-T Y.3102",
+            "ITU-T Y.3104",
+            "ITU-T Y.3150",
+            "ITU-T Y.3152"
+          ]
+        }
+      },
+      {
+        "target": "ITU-T Y.3100",
+        "editions": {
+          "2017": [
+            "ITU-T Y.3101",
+            "ITU-T Y.3102",
+            "ITU-T Y.3104",
+            "ITU-T Y.3106",
+            "ITU-T Y.3107",
+            "ITU-T Y.3110",
+            "ITU-T Y.3111",
+            "ITU-T Y.3112",
+            "ITU-T Y.3130",
+            "ITU-T Y.3150"
+          ],
+          "2017 Cor.1": [
+            "ITU-T Y.3151"
+          ],
+          "2018": [
+            "ITU-T Y.3152"
+          ]
+        }
+      }
+    ],
+    "normative_targets_not_ingested": {
+      "edges": 67,
+      "by_target_status_and_kind": [
+        {
+          "status": "In Force",
+          "node_kind": "recommendation",
+          "edges": 51,
+          "targets": 40
+        },
+        {
+          "status": "In Force",
+          "node_kind": "report",
+          "edges": 16,
+          "targets": 16
+        }
+      ]
+    }
+  },
+  "flagged": {
+    "radio_regulations": [],
+    "documents": {
+      "ITU-R M.2160": [
+        "Annex, page 21: no 'Recommendation' or 'Report' before ITU-R M.2150; read as a Recommendation"
+      ],
+      "ITU-T Y.3100": [
+        "clause 2 [ITU-T Y.4406]: dual-numbered (ITU-T Y.4406/ITU-T Y.2016)"
+      ],
+      "ITU-T Y.3101": [
+        "Bibliography [b-ITU-T Y.4100]: dual-numbered (ITU-T Y.4100/ITU-T Y.2066)"
+      ],
+      "ITU-T Y.3104": [
+        "Bibliography [b-ITU-T Y.2016]: dual-numbered (ITU-T Y.4406/ITU-T Y.2016)"
+      ],
+      "ITU-T Y.3106": [
+        "clause 2 [ITU-T P.10]: dual-numbered (ITU-T P.10/ITU-T G.100)",
+        "Bibliography [b-ITU-T Q.1762]: dual-numbered (ITU-T Q.1762/ITU-T Y.2802)"
+      ],
+      "ITU-T Y.3107": [
+        "clause 2 [ITU-T P.10]: dual-numbered (ITU-T P.10/ITU-T G.100)",
+        "Bibliography [b-ITU-T Q.1762]: dual-numbered (ITU-T Q.1762/ITU-T Y.2802)"
+      ],
+      "ITU-T Y.3111": [
+        "clause 2 [ITU-R M.2083-0]: body names no sector",
+        "Bibliography [b-ITU-T Y.110]: key and body name different documents (body: ITU-T Y.101)"
+      ],
+      "ITU-T Y.3130": [
+        "clause 2 [ITU-T Q.1762]: dual-numbered (ITU-T Q.1762/ITU-T Y.2802)",
+        "Bibliography [b-ITU-T Q.1706]: dual-numbered (ITU-T Q.1706/ITU-T Y.2801)"
+      ],
+      "ITU-T Y.3150": [
+        "Bibliography [b-ETSI GS NFV-IFA 005]: malformed year"
+      ]
+    },
+    "cited_but_absent_from_manifest": [],
+    "edges_ambiguous_or_unmatched": [
+      {
+        "source": "ITU-T Y.3130",
+        "target": "ITU-T Y.3011",
+        "cited_edition": "2011",
+        "status": "Unmatched",
+        "ref_type": "Informative",
+        "excerpt": "[b-ITU-T Y.3011] Recommendation ITU-T Y.3011 (2011), Framework of network virtualization for future networks."
+      },
+      {
+        "source": "ITU-T Y.3152",
+        "target": "ITU-T Y.3100",
+        "cited_edition": "2018",
+        "status": "Unmatched",
+        "ref_type": "Informative",
+        "excerpt": "[b-ITU-T Y.3100] Recommendation ITU-T Y.3100 (2018), Terms and definitions IMT-2020 network."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "foreign_key_check",
+      "ok": true,
+      "detail": "0 orphan rows"
+    },
+    {
+      "name": "integrity_check",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "superseded_normative_edges",
+      "ok": true,
+      "detail": "9 normative edges from In Force documents cite a Superseded or Withdrawn edition (need at least 2)"
+    },
+    {
+      "name": "allocation_footnotes_exist",
+      "ok": true,
+      "detail": "13 allocation rows; footnotes referenced but absent: none"
+    },
+    {
+      "name": "fts_matches_footnotes",
+      "ok": true,
+      "detail": "27 FTS rows, 27 footnotes"
+    },
+    {
+      "name": "ingested_documents",
+      "ok": true,
+      "detail": "20 ingested documents"
+    }
+  ]
+}

@@ -1,0 +1,474 @@
+{
+ "prompt_id": "itu-ietf-liaisons",
+ "prompt": "Which liaison statements between ITU-T Study Group 13 and the IETF since 2024 are marked for action, and which recent statements concern IMT-2020?",
+ "captured_at_utc": "2026-12-29T22:07:18Z",
+ "synthesis": "scripted",
+ "model": null,
+ "events": [
+  {
+   "type": "tool_start",
+   "data": {
+    "call_id": "c1",
+    "tool": "search_itu_liaison_statements",
+    "suite": "A",
+    "arguments": {
+     "study_group": "SG13",
+     "action_required": true,
+     "since_date": "2024-01-01",
+     "limit": 10
+    },
+    "initiated_by": "script"
+   }
+  },
+  {
+   "type": "tool_start",
+   "data": {
+    "call_id": "c2",
+    "tool": "search_itu_liaison_statements",
+    "suite": "A",
+    "arguments": {
+     "query": "IMT-2020",
+     "since_date": "2024-01-01",
+     "limit": 6
+    },
+    "initiated_by": "script"
+   }
+  },
+  {
+   "type": "tool_result",
+   "data": {
+    "call_id": "c1",
+    "tool": "search_itu_liaison_statements",
+    "suite": "A",
+    "latency_ms": 8.1,
+    "is_error": false,
+    "cache_status": "CACHE_HIT",
+    "verification_status": "VERIFIED_EXACT",
+    "truncated": false,
+    "envelope_bytes": 3255,
+    "envelope": {
+     "data": {
+      "filters": {
+       "title_words": [],
+       "groups": "ITU-T SG13 and its sub-groups",
+       "action_required": true,
+       "since_date": "2024-01-01",
+       "until_date": null
+      },
+      "statements": [
+       {
+        "anchor": "IETF-LS-2204",
+        "id": 2204,
+        "title": "LS on deterministic networking work of draft Recommendation ITU-T Y.qos-sre-rf in Q6/WP4 of ITU-T SG13",
+        "from": [
+         "ITU-T SG 13"
+        ],
+        "to": [
+         "Deterministic Networking"
+        ],
+        "posted_date": "2026-07-21",
+        "deadline": "2026-09-30",
+        "purpose": "For action",
+        "action_required": true,
+        "tags": [
+         "Action Taken"
+        ],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/2204/"
+       },
+       {
+        "anchor": "IETF-LS-2141",
+        "id": 2141,
+        "title": "LS on the work item related to QKD and TLS integration framework in SG13",
+        "from": [
+         "ITU-T SG 13"
+        ],
+        "to": [
+         "Transport Layer Security"
+        ],
+        "posted_date": "2026-03-19",
+        "deadline": "2026-05-29",
+        "purpose": "For action",
+        "action_required": true,
+        "tags": [
+         "Action Taken"
+        ],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/2141/"
+       },
+       {
+        "anchor": "IETF-LS-2012",
+        "id": 2012,
+        "title": "Title: LS on the work item related to QKD and IPSec integration framework in SG13",
+        "from": [
+         "ITU-T SG 13"
+        ],
+        "to": [
+         "IP Security Maintenance and Extensions"
+        ],
+        "posted_date": "2025-07-11",
+        "deadline": "2025-09-30",
+        "purpose": "For action",
+        "action_required": true,
+        "tags": [
+         "Action Taken"
+        ],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/2012/"
+       },
+       {
+        "anchor": "IETF-LS-1989",
+        "id": 1989,
+        "title": "LS/r on work items related to deterministic networking in SG13 (reply to IETF DETNET-LS1)",
+        "from": [
+         "ITU-T SG 13"
+        ],
+        "to": [
+         "Deterministic Networking"
+        ],
+        "posted_date": "2025-04-16",
+        "deadline": "2025-07-31",
+        "purpose": "For action",
+        "action_required": true,
+        "tags": [
+         "Action Required"
+        ],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/1989/"
+       },
+       {
+        "anchor": "IETF-LS-1977",
+        "id": 1977,
+        "title": "Liaison from detnet to ITU-T-SG-13 Question 6",
+        "from": [
+         "Deterministic Networking"
+        ],
+        "to": [
+         "ITU-T SG 13"
+        ],
+        "posted_date": "2025-02-19",
+        "deadline": "2025-03-31",
+        "purpose": "For action",
+        "action_required": true,
+        "tags": [
+         "Action Taken"
+        ],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/1977/"
+       },
+       {
+        "anchor": "IETF-LS-1951",
+        "id": 1951,
+        "title": "LS on request for feedback on work items related to deterministic networking in SG13",
+        "from": [
+         "ITU-T SG 13"
+        ],
+        "to": [
+         "Deterministic Networking"
+        ],
+        "posted_date": "2024-08-27",
+        "deadline": "2025-02-14",
+        "purpose": "For action",
+        "action_required": true,
+        "tags": [
+         "Action Required"
+        ],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/1951/"
+       }
+      ]
+     },
+     "truncated": false,
+     "total_available": 6,
+     "provenance": {
+      "source_system": "IETF_DATATRACKER_V1",
+      "document_or_endpoint": "GET https://datatracker.ietf.org/api/v1/liaisons/liaisonstatement/ joined with GET https://datatracker.ietf.org/api/v1/liaisons/liaisonstatementevent/ (posted dates)",
+      "edition_or_fetched_utc": "2026-12-29T22:05:37Z",
+      "exact_anchors": [
+       "IETF-LS-2204",
+       "IETF-LS-2141",
+       "IETF-LS-2012",
+       "IETF-LS-1989",
+       "IETF-LS-1977",
+       "IETF-LS-1951",
+       "https://datatracker.ietf.org/liaison/2204/",
+       "https://datatracker.ietf.org/liaison/2141/",
+       "https://datatracker.ietf.org/liaison/2012/",
+       "https://datatracker.ietf.org/liaison/1989/",
+       "https://datatracker.ietf.org/liaison/1977/",
+       "https://datatracker.ietf.org/liaison/1951/"
+      ],
+      "cache_status": "CACHE_HIT",
+      "verification_status": "VERIFIED_EXACT"
+     },
+     "notices": [],
+     "error": null
+    }
+   }
+  },
+  {
+   "type": "tool_result",
+   "data": {
+    "call_id": "c2",
+    "tool": "search_itu_liaison_statements",
+    "suite": "A",
+    "latency_ms": 8.91,
+    "is_error": false,
+    "cache_status": "CACHE_HIT",
+    "verification_status": "VERIFIED_EXACT",
+    "truncated": false,
+    "envelope_bytes": 3843,
+    "envelope": {
+     "data": {
+      "filters": {
+       "title_words": [
+        "IMT-2020"
+       ],
+       "groups": "all ITU groups",
+       "action_required": null,
+       "since_date": "2024-01-01",
+       "until_date": null
+      },
+      "statements": [
+       {
+        "anchor": "IETF-LS-2160",
+        "id": 2160,
+        "title": "LS on Invitation to update the information in the IMT-2020 and IMT-2030 roadmap",
+        "from": [
+         "ITU-T"
+        ],
+        "to": [
+         "Traffic Engineering Architecture and Signaling",
+         "Deterministic Networking",
+         "Common Control and Measurement Plane"
+        ],
+        "posted_date": "2026-05-21",
+        "deadline": "2026-06-15",
+        "purpose": "For action",
+        "action_required": true,
+        "tags": [
+         "Action Required"
+        ],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/2160/"
+       },
+       {
+        "anchor": "IETF-LS-2093",
+        "id": 2093,
+        "title": "LS on initiation of new work item ITU-T Y.IMT2020-COMO “Framework and Requirements for cross-domain observability M&O of IMT-2020 networks and beyond”",
+        "from": [
+         "ITU-T SG 13"
+        ],
+        "to": [
+         "Operations and Management Area Working Group"
+        ],
+        "posted_date": "2025-12-18",
+        "deadline": null,
+        "purpose": "For information",
+        "action_required": false,
+        "tags": [],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/2093/"
+       },
+       {
+        "anchor": "IETF-LS-2091",
+        "id": 2091,
+        "title": "LS on initiation of new Technical Report ITU-T YSTR.UC-CNB “Use cases of Converged IMT-2020 and beyond networks and broadcasting network technologies for developing countries”",
+        "from": [
+         "ITU-T SG 13"
+        ],
+        "to": [
+         "Media OPerationS"
+        ],
+        "posted_date": "2025-12-18",
+        "deadline": null,
+        "purpose": "For information",
+        "action_required": false,
+        "tags": [],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/2091/"
+       },
+       {
+        "anchor": "IETF-LS-2023",
+        "id": 2023,
+        "title": "LS on consent of draft new Recommendation ITU-T Y.3165 (ex Y.CCO-req) “Requirements of orchestration supporting confidential computing for network slices in IMT-2020 networks and beyond”",
+        "from": [
+         "ITU-T SG 13"
+        ],
+        "to": [
+         "Trusted Execution Environment Provisioning"
+        ],
+        "posted_date": "2025-08-14",
+        "deadline": null,
+        "purpose": "For information",
+        "action_required": false,
+        "tags": [],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/2023/"
+       },
+       {
+        "anchor": "IETF-LS-2019",
+        "id": 2019,
+        "title": "LS on Invitation to update the information in the IMT-2020 and beyond roadmap",
+        "from": [
+         "ITU-T JCA-IMT2020"
+        ],
+        "to": [
+         "Traffic Engineering Architecture and Signaling",
+         "Deterministic Networking",
+         "Common Control and Measurement Plane",
+         "Distributed Mobility Management"
+        ],
+        "posted_date": "2025-07-22",
+        "deadline": "2025-10-16",
+        "purpose": "For action",
+        "action_required": true,
+        "tags": [
+         "Action Required"
+        ],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/2019/"
+       },
+       {
+        "anchor": "IETF-LS-1981",
+        "id": 1981,
+        "title": "LS on Invitation to update the information in the IMT-2020 and beyond roadmap",
+        "from": [
+         "ITU-T JCA-IMT2020"
+        ],
+        "to": [
+         "Traffic Engineering Architecture and Signaling",
+         "Deterministic Networking",
+         "Common Control and Measurement Plane",
+         "Distributed Mobility Management"
+        ],
+        "posted_date": "2025-03-07",
+        "deadline": "2025-07-04",
+        "purpose": "For action",
+        "action_required": true,
+        "tags": [
+         "Action Required"
+        ],
+        "state": "posted",
+        "source_url": "https://datatracker.ietf.org/liaison/1981/"
+       }
+      ]
+     },
+     "truncated": false,
+     "total_available": 14,
+     "provenance": {
+      "source_system": "IETF_DATATRACKER_V1",
+      "document_or_endpoint": "GET https://datatracker.ietf.org/api/v1/liaisons/liaisonstatement/ joined with GET https://datatracker.ietf.org/api/v1/liaisons/liaisonstatementevent/ (posted dates)",
+      "edition_or_fetched_utc": "2026-12-29T22:05:37Z",
+      "exact_anchors": [
+       "IETF-LS-2160",
+       "IETF-LS-2093",
+       "IETF-LS-2091",
+       "IETF-LS-2023",
+       "IETF-LS-2019",
+       "IETF-LS-1981",
+       "https://datatracker.ietf.org/liaison/2160/",
+       "https://datatracker.ietf.org/liaison/2093/",
+       "https://datatracker.ietf.org/liaison/2091/",
+       "https://datatracker.ietf.org/liaison/2023/",
+       "https://datatracker.ietf.org/liaison/2019/",
+       "https://datatracker.ietf.org/liaison/1981/"
+      ],
+      "cache_status": "CACHE_HIT",
+      "verification_status": "VERIFIED_EXACT"
+     },
+     "notices": [],
+     "error": null
+    }
+   }
+  },
+  {
+   "type": "answer_token",
+   "data": {
+    "text": "### ITU-T SG13 statements marked for action since 2024\n\n6 statements match [[IETF-LS-2204]].\n\n- **2026-07-21**: LS on deterministic networking work of draft Recommendation ITU-T Y.qos-sre-rf in Q6/WP4 of ITU-T SG13 (from ITU-T SG 13 to Deterministic Networking; For action, deadline 2026-09-30, tagged Action Taken) [[IETF-LS-2204]]\n- **2026-03-19**: LS on the work item related to QKD and TLS integration framework in SG13 (from ITU-T SG 13 to Transport Layer Security; For action, deadline 2026-05-29, tagged Action Taken) [[IETF-LS-2141]]\n- **2025-07-11**: Title: LS on the work item related to QKD and IPSec integration framework in SG13 (from ITU-T SG 13 to IP Security Maintenance and Extensions; For action, deadline 2025-09-30, tagged Action Taken) [[IETF-LS-2012]]\n- **2025-04-16**: LS/r on work items related to deterministic networking in SG13 (reply to IETF DETNET-LS1) (from ITU-T SG 13 to Deterministic Networking; For action, deadline 2025-07-31, tagged Action Required) [[IETF-LS-1989]]\n- **2025-02-19**: Liaison from detnet to ITU-T-SG-13 Question 6 (from Deterministic Networking to ITU-T SG 13; For action, deadline 2025-03-31, tagged Action Taken) [[IETF-LS-1977]]\n- **2024-08-27**: LS on request for feedback on work items related to deterministic networking in SG13 (from ITU-T SG 13 to Deterministic Networking; For action, deadline 2025-02-14, tagged Action Required) [[IETF-LS-1951]]\n\n_Source: the IETF Datatracker API, served from the gateway cache, fetched 2026-12-29T22:05:37Z._\n\n### Recent statements on IMT-2020\n\n14 statements match; the 6 newest are listed [[IETF-LS-2160]].\n\n- **2026-05-21**: LS on Invitation to update the information in the IMT-2020 and IMT-2030 roadmap (from ITU-T to Traffic Engineering Architecture and Signaling, Deterministic Networking, Common Control and Measurement Plane; For action, deadline 2026-06-15, tagged Action Required) [[IETF-LS-2160]]\n- **2025-12-18**: LS on initiation of new work item ITU-T Y.IMT2020-COMO “Framework and Requirements for cross-domain observability M&O of IMT-2020 networks and beyond” (from ITU-T SG 13 to Operations and Management Area Working Group; For information) [[IETF-LS-2093]]\n- **2025-12-18**: LS on initiation of new Technical Report ITU-T YSTR.UC-CNB “Use cases of Converged IMT-2020 and beyond networks and broadcasting network technologies for developing countries” (from ITU-T SG 13 to Media OPerationS; For information) [[IETF-LS-2091]]\n- **2025-08-14**: LS on consent of draft new Recommendation ITU-T Y.3165 (ex Y.CCO-req) “Requirements of orchestration supporting confidential computing for network slices in IMT-2020 networks and beyond” (from ITU-T SG 13 to Trusted Execution Environment Provisioning; For information) [[IETF-LS-2023]]\n- **2025-07-22**: LS on Invitation to update the information in the IMT-2020 and beyond roadmap (from ITU-T JCA-IMT2020 to Traffic Engineering Architecture and Signaling, Deterministic Networking, Common Control and Measurement Plane, Distributed Mobility Management; For action, deadline 2025-10-16, tagged Action Required) [[IETF-LS-2019]]\n- **2025-03-07**: LS on Invitation to update the information in the IMT-2020 and beyond roadmap (from ITU-T JCA-IMT2020 to Traffic Engineering Architecture and Signaling, Deterministic Networking, Common Control and Measurement Plane, Distributed Mobility Management; For action, deadline 2025-07-04, tagged Action Required) [[IETF-LS-1981]]\n\n_Source: the IETF Datatracker API, served from the gateway cache, fetched 2026-12-29T22:05:37Z._\n\n_Composed from the tool results of this turn by fixed templates, without a language model. Unofficial reading: only the official ITU and IETF publications are authoritative._"
+   }
+  },
+  {
+   "type": "citations",
+   "data": {
+    "validated": true,
+    "anchors": [
+     {
+      "anchor": "IETF-LS-2204",
+      "call_id": "c1",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/2204/"
+     },
+     {
+      "anchor": "IETF-LS-2141",
+      "call_id": "c1",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/2141/"
+     },
+     {
+      "anchor": "IETF-LS-2012",
+      "call_id": "c1",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/2012/"
+     },
+     {
+      "anchor": "IETF-LS-1989",
+      "call_id": "c1",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/1989/"
+     },
+     {
+      "anchor": "IETF-LS-1977",
+      "call_id": "c1",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/1977/"
+     },
+     {
+      "anchor": "IETF-LS-1951",
+      "call_id": "c1",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/1951/"
+     },
+     {
+      "anchor": "IETF-LS-2160",
+      "call_id": "c2",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/2160/"
+     },
+     {
+      "anchor": "IETF-LS-2093",
+      "call_id": "c2",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/2093/"
+     },
+     {
+      "anchor": "IETF-LS-2091",
+      "call_id": "c2",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/2091/"
+     },
+     {
+      "anchor": "IETF-LS-2023",
+      "call_id": "c2",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/2023/"
+     },
+     {
+      "anchor": "IETF-LS-2019",
+      "call_id": "c2",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/2019/"
+     },
+     {
+      "anchor": "IETF-LS-1981",
+      "call_id": "c2",
+      "tool": "search_itu_liaison_statements",
+      "source_url": "https://datatracker.ietf.org/liaison/1981/"
+     }
+    ],
+    "unanchored": [],
+    "removed": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "request": {
+  "method": "POST",
+  "url": "https://data360api.worldbank.org/data360/searchv2",
+  "json_body": {
+   "count": true,
+   "select": "series_description/idno, series_description/name, series_description/database_id, series_description/measurement_unit, series_description/definition_long",
+   "search": "4G coverage",
+   "filter": "series_description/database_id eq 'ITU_DH' and type eq 'indicator'",
+   "top": 5
+  }
+ },
+ "status": 200,
+ "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
+ "recorded_utc": "2026-12-29T20:08:58Z",
+ "body_json": {
+  "@odata.context": "https://itsda-dataexp-prd.search.windows.net/indexes('data360-metadata-vector')/$metadata#docs(*)",
+  "@odata.count": 4,
+  "value": [
+   {
+    "@search.score": 37.946766,
+    "series_description": {
+     "idno": "MOB_COV_4G",
+     "name": "Population coverage, at least 4G",
+     "database_id": "ITU_DH",
+     "measurement_unit": "Percentage of population",
+     "definition_long": "Percentage of inhabitants that are within range of at least a 4G/ LTE mobile-cellular signal, irrespective of whether or not they are subscribers."
+    }
+   },
+   {
+    "@search.score": 15.775219,
+    "series_description": {
+     "idno": "MOB_COV_3G",
+     "name": "Population coverage, at least 3G",
+     "database_id": "ITU_DH",
+     "measurement_unit": "Percentage of population",
+     "definition_long": "Percentage of inhabitants that are within range of at least a 3G mobile-cellular signal, irrespective of whether or not they are subscribers."
+    }
+   },
+   {
+    "@search.score": 12.5523615,
+    "series_description": {
+     "idno": "MOB_COV_5G",
+     "name": "Population coverage, at least 5G",
+     "database_id": "ITU_DH",
+     "measurement_unit": "Percentage of population",
+     "definition_long": "Percentage of inhabitants that are within range of at least a 5G mobile-cellular signal, irrespective of whether or not they are subscribers."
+    }
+   },
+   {
+    "@search.score": 12.385379,
+    "series_description": {
+     "idno": "MOB_COV_2G",
+     "name": "Population coverage, at least 2G",
+     "database_id": "ITU_DH",
+     "measurement_unit": "Percentage of population",
+     "definition_long": "Percentage of inhabitants within range of a mobile-cellular signal, irrespective of whether or not they are subscribers or users."
+    }
+   }
+  ]
+ }
+}

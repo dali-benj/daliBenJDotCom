@@ -1,0 +1,282 @@
+{
+ "request": {
+  "method": "POST",
+  "url": "https://data360api.worldbank.org/data360/metadata",
+  "json_body": {
+   "query": "&$filter=series_description/idno eq 'MOB_COV_5G' and series_description/database_id eq 'ITU_DH'"
+  }
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "recorded_utc": "2026-12-29T20:08:53Z",
+ "body_json": {
+  "@odata.context": "https://itsda-dataexp-prd.search.windows.net/indexes('data360-metadata')/$metadata#docs(*)",
+  "@odata.count": 1,
+  "value": [
+   {
+    "@search.score": 1.0,
+    "id": "META_MOB_COV_5G",
+    "idno": "434ec3c5-2ef2-4864-a0b7-eca0ad2c3c2c",
+    "type": "indicator",
+    "subtype": "timeseries",
+    "disaggregation_types": [],
+    "isDelete": null,
+    "cfPath": null,
+    "doc_type": null,
+    "remove_chart_type": "stackedBar, pie",
+    "data_confidentiality_code": "PU",
+    "data_confidentiality_name": "Public",
+    "dsd_name": "DATA360",
+    "dsd_version": "1.3",
+    "dsd_codelist": [
+     "DATA_SOURCE",
+     "UNIT_TYPE",
+     "UNIT_MULT",
+     "DATABASE_ID",
+     "INDICATOR",
+     "REF_AREA",
+     "COMP_BREAKDOWN_1",
+     "AGE",
+     "COMP_BREAKDOWN_3",
+     "OBS_CONF",
+     "URBANISATION",
+     "COMP_BREAKDOWN_2",
+     "OBS_STATUS",
+     "SEX",
+     "UNIT_MEASURE",
+     "TIME_FORMAT",
+     "FREQ",
+     "DECIMALS",
+     "AGG_METHOD"
+    ],
+    "is_active": null,
+    "metadata_information": {
+     "title": "Metadata for Population coverage, at least 5G",
+     "idno": "META_MOB_COV_5G",
+     "prod_date": "2024-03-29",
+     "version_statement": {
+      "version": "1.1",
+      "version_date": "2025-03-17",
+      "version_resp": null,
+      "version_notes": "Updated title formatting for consistency."
+     },
+     "producers": [
+      {
+       "name": "Development Economics Data Group",
+       "abbr": "DECDG",
+       "affiliation": "World Bank",
+       "role": "Curator"
+      }
+     ]
+    },
+    "series_description": {
+     "idno": "MOB_COV_5G",
+     "doi": null,
+     "name": "Population coverage, at least 5G",
+     "display_name": null,
+     "database_id": "ITU_DH",
+     "database_name": "ITU_DH",
+     "date_last_update": null,
+     "date_released": null,
+     "measurement_unit": "Percentage of population",
+     "release_calendar": null,
+     "periodicity": "Annual",
+     "base_period": null,
+     "definition_short": null,
+     "definition_long": "Percentage of inhabitants that are within range of at least a 5G mobile-cellular signal, irrespective of whether or not they are subscribers.",
+     "statistical_concept": null,
+     "methodology": "The data are collected directly from governments by means of annual questionnaires sent to the agency in-charge of telecommunications/ICT (regulator or ministry). URL: https://datahub.itu.int/about/",
+     "derivation": null,
+     "imputation": null,
+     "missing": null,
+     "quality_checks": null,
+     "quality_note": null,
+     "sources_discrepancies": null,
+     "series_break": null,
+     "limitation": null,
+     "relevance": null,
+     "aggregation_method": null,
+     "disaggregation": null,
+     "confidentiality": null,
+     "confidentiality_status": "PU",
+     "confidentiality_note": null,
+     "citation_requirement": null,
+     "sources_note": null,
+     "acknowledgement_statement": null,
+     "disclaimer": null,
+     "economies_count": null,
+     "csv_link": "https://data360files.worldbank.org/data360-data/data/ITU_DH/MOB_COV_5G.csv",
+     "excel_link": null,
+     "json_link": "https://data360files.worldbank.org/data360-data/metadata/ITU_DH/MOB_COV_5G.json",
+     "api_link": "https://data360api.worldbank.org/data360/data?top=1000&skip=0&DATABASE_ID=ITU_DH&INDICATOR=MOB_COV_5G",
+     "indicator_count": null,
+     "apiservice_link": null,
+     "api_explorer_link": "http://datacatalog.worldbank.org/data360/api/execute?tab=Data&id=1&DATABASE_ID=ITU_DH&INDICATOR=MOB_COV_5G",
+     "authoring_entity": [
+      {
+       "name": "ITU DataHub",
+       "affiliation": "International Telecommunication Union",
+       "abbreviation": "ITU",
+       "email": null,
+       "uri": "https://datahub.itu.int/"
+      }
+     ],
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "aliases": [],
+     "alternate_identifiers": [],
+     "languages": [
+      {
+       "name": "English",
+       "code": "EN"
+      }
+     ],
+     "dimensions": [
+      {
+       "name": null,
+       "label": "Geographic area",
+       "description": "Country/economy, Region"
+      }
+     ],
+     "definition_references": [
+      {
+       "source": "ITU DataHub",
+       "uri": "https://datahub.itu.int/about/",
+       "note": null
+      }
+     ],
+     "statistical_concept_references": [],
+     "methodology_references": [],
+     "derivation_references": [],
+     "imputation_references": [],
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000006",
+       "name": "Telecom Networks",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2018",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "ref_country": [
+      {
+       "name": "Aruba",
+       "code": "ABW"
+      },
+      {
+       "name": "Afghanistan",
+       "code": "AFG"
+      },
+      {
+       "name": "South Africa",
+       "code": "ZAF"
+      },
+      {
+       "name": "Angola",
+       "code": "AGO"
+      },
+      {
+       "name": "Anguilla",
+       "code": "AIA"
+      }
+     ],
+     "geographic_units": [],
+     "aggregation_method_references": [],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "links": [],
+     "api_documentation": [],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=100095&s=34236",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ],
+     "notes": [],
+     "related_indicators": []
+    },
+    "tags": [
+     {
+      "tag": "P5_000001",
+      "tag_group": "feature-topic-profile"
+     },
+     {
+      "tag": "Bar Chart",
+      "tag_group": "feature-topic-profile-chart"
+     },
+     {
+      "tag": "Line Chart",
+      "tag_group": "feature-dataset-profile-chart"
+     }
+    ],
+    "additional": {
+     "metadata_link": [],
+     "visualization": {
+      "scale_type": null,
+      "legend_type": null,
+      "axis_type": null,
+      "notes": null,
+      "axis_values": null,
+      "axis_values_params": null,
+      "display_name": null,
+      "suppression": null,
+      "div_params": [],
+      "axis_type_params": [],
+      "bin_params": [],
+      "missing_data": []
+     }
+    },
+    "product": null,
+    "disaggregation_codes": [],
+    "admin_metadata": {
+     "gafs": null
+    }
+   }
+  ]
+ },
+ "_trimmed": [
+  "series_description.ref_country: kept 5 of 219",
+  "series_description.topics: kept 3 of 10",
+  "tags: kept 3 of 5"
+ ]
+}

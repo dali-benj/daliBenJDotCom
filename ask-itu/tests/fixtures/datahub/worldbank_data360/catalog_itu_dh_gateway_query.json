@@ -1,0 +1,4338 @@
+{
+ "request": {
+  "method": "POST",
+  "url": "https://data360api.worldbank.org/data360/metadata",
+  "json_body": {
+   "query": "&$filter=series_description/database_id eq 'ITU_DH' and type eq 'indicator'&$select=series_description/idno,series_description/name,series_description/measurement_unit,series_description/definition_long,series_description/periodicity,series_description/time_periods,series_description/sources,series_description/topics,series_description/license,series_description/version_statement&$top=100"
+  }
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "recorded_utc": "2026-12-29T20:51:17Z",
+ "body_json": {
+  "@odata.context": "https://itsda-dataexp-prd.search.windows.net/indexes('data360-metadata')/$metadata#docs(*)",
+  "@odata.count": 39,
+  "value": [
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_CEL_SETS",
+     "name": "Mobile-cellular subscriptions (ITU)",
+     "measurement_unit": "Subscriptions, Subscriptions per 100 inhabitants",
+     "periodicity": "Annual",
+     "definition_long": "Number of subscriptions to a public mobile-telephone service that provide access to the public switched telephone network (PSTN) using cellular technology (it includes the number of postpaid subscriptions and the number of active prepaid accounts), divided by population and multiplied by 100.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000007",
+       "name": "Telecom Subscriptions",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=193",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_COMP_BB_MOB",
+     "name": "Competition in Mobile Broadband (ITU)",
+     "measurement_unit": "Categorical",
+     "periodicity": "Annual",
+     "definition_long": "Measures the degree of market competition in mobile broadband services, as assessed by the International Telecommunication Union (ITU). Countries are classified into one of three categories: Monopoly (a single provider dominates the market), Partial Competition (limited competition among a small number of providers), or Full Competition (an open market with multiple competing providers).",
+     "version_statement": {
+      "version": "Version 1.0",
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000010",
+       "name": "Telecom Markets and Competition",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2013",
+       "end": "2022",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=100045&s=12878",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_HH_TV",
+     "name": "Percentage of households with TV (ITU)",
+     "measurement_unit": "Percentage of households",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of households that have a television (TV). A television (TV) is a device capable of receiving broadcast television signals. A TV is typically a stand-alone device, but it may be integrated with another device, e.g. computer or mobile phone.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000023",
+       "name": "Digital Adoption",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?e=5&v=chart&i=8965",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_NET_BBND",
+     "name": "Fixed-broadband subscriptions (ITU)",
+     "measurement_unit": "Subscriptions, Subscriptions per 100 inhabitants",
+     "periodicity": "Annual",
+     "definition_long": "Fixed subscriptions to high-speed access to the public Internet (a TCP/IP connection), at downstream speeds equal to, or greater than, 256 kbit/s, divided by population and multiplied by 100.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000007",
+       "name": "Telecom Subscriptions",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P5_000074",
+       "name": "Connectivity",
+       "parent_id": "GR.DPTR_2025",
+       "vocabulary": "Data360 Report Topic",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=19303",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_NET_USER",
+     "name": "Percentage of individuals using the internet (ITU)",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of individuals who used the Internet from any location in the last three months. Access can be via a fixed or mobile network. The indicator can be disaggregated: i) by location of user (Rural/Urban); ii) by age of user (14 years and younger, 15-24 years, 25-74 years, 75 years and older); iii) by gender of user (Male/Female).",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000023",
+       "name": "Digital Adoption",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P1",
+       "name": "Planet",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P1_000005",
+       "name": "AgriConnect",
+       "parent_id": "P1",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P1_000054",
+       "name": "AgTech Solutions",
+       "parent_id": "P1_000005",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P4",
+       "name": "Infrastructure",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P4_000034",
+       "name": "Urban, Resilience and Land",
+       "parent_id": "P4",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P4_000040",
+       "name": "Housing",
+       "parent_id": "P4_000034",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=11624",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "MOB_COV_2G",
+     "name": "Population coverage, at least 2G",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Percentage of inhabitants within range of a mobile-cellular signal, irrespective of whether or not they are subscribers or users.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000006",
+       "name": "Telecom Networks",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P5_000074",
+       "name": "Connectivity",
+       "parent_id": "GR.DPTR_2025",
+       "vocabulary": "Data360 Report Topic",
+       "uri": null
+      },
+      {
+       "id": "P4",
+       "name": "Infrastructure",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P4_000034",
+       "name": "Urban, Resilience and Land",
+       "parent_id": "P4",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P4_000040",
+       "name": "Housing",
+       "parent_id": "P4_000034",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=100095&s=194",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_COMP_INT_GTW",
+     "name": "Competition in International Gateways (ITU)",
+     "measurement_unit": "Categorical",
+     "periodicity": "Annual",
+     "definition_long": "Measures the degree of market competition in international gateway services, as assessed by the International Telecommunication Union (ITU). International gateways are the infrastructure through which a country's telecommunications traffic connects to the global network. Countries are classified into one of three categories: Monopoly (a single entity controls international gateway access), Partial Competition (a limited number of operators share access), or Full Competition (an open market with multiple operators providing international gateway services). ",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000010",
+       "name": "Telecom Markets and Competition",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2004",
+       "end": "2022",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=100045&s=2653",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "INT_BAND_PER_USR",
+     "name": "International bandwidth usage - per internet user",
+     "measurement_unit": "Kilobits per second",
+     "periodicity": "Annual",
+     "definition_long": "International bandwidth usage divided by the number of Internet users.",
+     "version_statement": {
+      "version": "Version 1.0",
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000006",
+       "name": "Telecom Networks",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2023",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=242&u=per+Internet+user",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "INT_CONN_BAND_PS",
+     "name": "Lit/equipped international bandwidth capacity",
+     "measurement_unit": "Megabits per second",
+     "periodicity": "Annual",
+     "definition_long": "Total lit/equipped capacity of international links, namely fiber-optic cables, international radio links and satellite uplinks to orbital satellites in the end of the reference year (expressed in Mbit/s).",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000006",
+       "name": "Telecom Networks",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2006",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": null,
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "INT_USR_WKL",
+     "name": "Percentage of individuals using the Internet - at least once a week but not every day",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of individuals who used the Internet from any location at least once a week but not every day in the last three months. Access can be via a fixed or mobile network. The indicator can be disaggregated: i) by location of user (Rural/Urban); ii) by age of user (14 years and younger, 15-24 years, 25-74 years, 75 years and older); iii) by gender of user (Male/Female).",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000023",
+       "name": "Digital Adoption",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2003",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?e=5&v=chart&i=100007",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "INT_USR_MON",
+     "name": "Percentage of individuals using the Internet - less than once a week",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of individuals who used the Internet from any location less  than once a week in the last three months. Access can be via a fixed or mobile network. The indicator can be disaggregated: i) by location of user (Rural/Urban); ii) by age of user (14 years and younger, 15-24 years, 25-74 years, 75 years and older); iii) by gender of user (Male/Female).",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000023",
+       "name": "Digital Adoption",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2005",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?e=5&v=chart&i=100007",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_BB_FIX_TRF",
+     "name": "Fixed-broadband internet traffic",
+     "measurement_unit": "Exabytes per year",
+     "periodicity": "Annual",
+     "definition_long": "Traffic generated by fixed broadband subscribers measured at the end-user access point, measured adding up download and upload traffic.",
+     "version_statement": {
+      "version": "Version 1.0",
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000006",
+       "name": "Telecom Networks",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2010",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=13067",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_MLT_MAIN",
+     "name": "Fixed-telephone subscriptions (ITU)",
+     "measurement_unit": "Subscriptions, Subscriptions per 100 inhabitants",
+     "periodicity": "Annual",
+     "definition_long": "Sum of all active analogue fixed-telephone lines, voice-over-IP (VoIP) subscriptions, fixed wireless local loop (WLL) subscriptions, ISDN voice-channel equivalents, fixed public payphones and satellite-based subscriptions provided to fixed locations that allow for a voice communication, divided by population and multiplied by 100.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000007",
+       "name": "Telecom Subscriptions",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=15&u=per+100+people",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "ICT_SKLS_DIG_CC",
+     "name": "Individuals with ICT skills in digital content creation",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of individuals with ICT skills related to \"Digital content creation\", defined as having undertaken certain activities in the last three months, independent of the device(s) used. Individuals can have carried out multiple activities and therefore be considered to possess several ICT skills. Source: ITU.",
+     "version_statement": {
+      "version": "Version 1.0",
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000003",
+       "name": "Digital Industry and Jobs",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000018",
+       "name": "Digital Skills",
+       "parent_id": "P5_000003",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2021",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "INT_BAND_PER_PS",
+     "name": "International bandwidth usage - per capita",
+     "measurement_unit": "Kilobits per second",
+     "periodicity": "Annual",
+     "definition_long": "International bandwidth usage divided by the population.",
+     "version_statement": {
+      "version": "Version 1.0",
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000006",
+       "name": "Telecom Networks",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=242&u=per+inhabitant",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "INT_USR_DAY",
+     "name": "Percentage of individuals using the Internet - at least once a day",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of individuals who used the Internet from any location at least once a day in the last three months. Access can be via a fixed or mobile network. The indicator can be disaggregated: i) by location of user (Rural/Urban); ii) by age of user (14 years and younger, 15-24 years, 25-74 years, 75 years and older); iii) by gender of user (Male/Female).",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000023",
+       "name": "Digital Adoption",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2003",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=100007",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_BB_MOB_TRF",
+     "name": "Mobile-broadband internet traffic within the country",
+     "measurement_unit": "Exabytes per year",
+     "periodicity": "Annual",
+     "definition_long": "Broadband traffic volumes originated within the country from 3G networks or other more advanced mobile networks, including 3G upgrades, evolutions or equivalent standards in terms of data transmission speeds.",
+     "version_statement": {
+      "version": "Version 1.0",
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000006",
+       "name": "Telecom Networks",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "AI R&D",
+       "parent_id": "P5_000067",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2010",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=13068",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_COMP_FIB",
+     "name": "Competition in Fiber (ITU)",
+     "measurement_unit": "Categorical",
+     "periodicity": "Annual",
+     "definition_long": "Measures the degree of market competition in fiber-optic telecommunications infrastructure, as assessed by the International Telecommunication Union (ITU). This covers the deployment and operation of fiber networks used to deliver high-speed connectivity. Countries are classified into one of three categories: Monopoly (a single operator controls the fiber network), Partial Competition (a limited number of operators share the fiber market), or Full Competition (an open market with multiple operators deploying and operating fiber infrastructure).  ",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000010",
+       "name": "Telecom Markets and Competition",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2017",
+       "end": "2022",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=100045&s=23665",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_INV_COMP",
+     "name": "Percentage of individuals using a computer (ITU)",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of individuals who used any type of computer from any location in the last three months. A computer refers to a desktop computer, a laptop (portable) computer or a tablet (or similar handheld computer).",
+     "version_statement": {
+      "version": "Version 1.0",
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000023",
+       "name": "Digital Adoption",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=11485",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "PRI_DO_MOB",
+     "name": "Price of data-only mobile broadband bundle (ITU)",
+     "measurement_unit": "Percentage of GNI per person, Purchasing Power Parities, US dollars",
+     "periodicity": "Annual",
+     "definition_long": "Entry-level data-only mobile-broadband basket. Combined time series data: from 2013 to 2017, the basket is composed of the cheapest post-paid, computer-based plan for a USB/dongle providing at least 1 GB of monthly data using at least 3G technology; from 2018 to 2020, the basket refers to the cheapest mobile broadband plan providing at least 1.5 GB of monthly data using at least 3G technology; from 2021, the basket refers to the cheapest mobile broadband plan providing at least 2 GB of monthly data using at least 3G technology. Price expressed as % GNI per capita, in current USD, and in PPP $.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000012",
+       "name": "Affordability",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2013",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=34617",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "ICT_SKLS_SFTY",
+     "name": "Individuals with ICT skills in safety",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of individuals with ICT skills related to \"Safety\", defined as having undertaken certain activities in the last three months, independent of the device(s) used. Individuals can have carried out multiple activities and therefore be considered to possess several ICT skills. Source: ITU.",
+     "version_statement": {
+      "version": "Version 1.0",
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000003",
+       "name": "Digital Industry and Jobs",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000018",
+       "name": "Digital Skills",
+       "parent_id": "P5_000003",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2021",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "MOB_COV_4G",
+     "name": "Population coverage, at least 4G",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Percentage of inhabitants that are within range of at least a 4G/ LTE mobile-cellular signal, irrespective of whether or not they are subscribers.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000006",
+       "name": "Telecom Networks",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P5_000074",
+       "name": "Connectivity",
+       "parent_id": "GR.DPTR_2025",
+       "vocabulary": "Data360 Report Topic",
+       "uri": null
+      },
+      {
+       "id": "P4",
+       "name": "Infrastructure",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P4_000034",
+       "name": "Urban, Resilience and Land",
+       "parent_id": "P4",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P4_000040",
+       "name": "Housing",
+       "parent_id": "P4_000034",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2012",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=100095&s=19306",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "MOB_COV_5G",
+     "name": "Population coverage, at least 5G",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Percentage of inhabitants that are within range of at least a 5G mobile-cellular signal, irrespective of whether or not they are subscribers.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000006",
+       "name": "Telecom Networks",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P5_000074",
+       "name": "Connectivity",
+       "parent_id": "GR.DPTR_2025",
+       "vocabulary": "Data360 Report Topic",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2018",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=100095&s=34236",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "PRI_FIX_BB_5G",
+     "name": "Price of a fixed broadband basket 5GB (ITU)",
+     "measurement_unit": "Percentage of GNI per person, Purchasing Power Parities, US dollars",
+     "periodicity": "Annual",
+     "definition_long": "Entry-level fixed-broadband basket. Combined time series data: from 2008 to 2017, the basket is composed of the cheapest plan providing at least 1GB of monthly high-speed data (256Kbit/s or higher) from the operator with the largest market share in each economy. From 2018, the basket is composed of the cheapest plan providing at least 5GB of monthly high-speed data (256Kbit/s or higher) from the operator with the largest market share in each economy. Price expressed as % GNI per capita, in current USD, and in PPP $.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000012",
+       "name": "Affordability",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P5_000074",
+       "name": "Connectivity",
+       "parent_id": "GR.DPTR_2025",
+       "vocabulary": "Data360 Report Topic",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2008",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=34616",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_COMP_INT_SER",
+     "name": "Competition in Internet Services (ITU)",
+     "measurement_unit": "Categorical",
+     "periodicity": "Annual",
+     "definition_long": "Measures the degree of market competition in internet services, as assessed by the International Telecommunication Union (ITU). This covers the provision of internet access and related services to end users. Countries are classified into one of three categories: Monopoly (a single provider controls the internet services market), Partial Competition (a limited number of providers operate in the market), or Full Competition (an open market with multiple providers offering internet services).  ",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000010",
+       "name": "Telecom Markets and Competition",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2022",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=100045&s=2667",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "PRI_LU_MOB",
+     "name": "Price of a mobile-cellular basket low usage (ITU)",
+     "measurement_unit": "Percentage of GNI per person, Purchasing Power Parities, US dollars",
+     "periodicity": "Annual",
+     "definition_long": "Combined time series data: from 2008 to 2017, the basket is composed of 30 calls and 100 SMSs; from 2018, it is composed of 70 voice minutes and 20 SMSs. Price expressed as % GNI per capita, in current USD, and in PPP $.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000012",
+       "name": "Affordability",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2008",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=34622",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_HH_INT",
+     "name": "Percentage of households with internet access at home (ITU)",
+     "measurement_unit": "Percentage of households",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of households with Internet access at home. Access can be via a fixed or mobile network. If one member of the household has a mobile phone with connection to the Internet and makes it available for all members, then it should be considered that the household has access to the Internet.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000023",
+       "name": "Digital Adoption",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=12047",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "ICT_SKLS_PRB_SOLV",
+     "name": "Individuals with ICT skills in problem solving",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of individuals with ICT skills related to \"Problem solving\", defined as having undertaken certain activities in the last three months, independent of the device(s) used. Individuals can have carried out multiple activities and therefore be considered to possess several ICT skills. Source: ITU.",
+     "version_statement": {
+      "version": "Version 1.0",
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000003",
+       "name": "Digital Industry and Jobs",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000018",
+       "name": "Digital Skills",
+       "parent_id": "P5_000003",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2021",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_BB_MOB_PSB",
+     "name": "Mobile-broadband Internet traffic within the country - per subscription",
+     "measurement_unit": "Gigabytes per subscription",
+     "periodicity": "Annual",
+     "definition_long": null,
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [],
+     "time_periods": [
+      {
+       "start": "2010",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [],
+     "sources": []
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_HH_RAD",
+     "name": "Percentage of households with a radio (ITU)",
+     "measurement_unit": "Percentage of households",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of households that have a radio. A radio is defined as a device capable of receiving broadcast radio signals, using common frequencies. A radio may be a stand-alone device or integrated with another device, e.g. computer or mobile phone.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000023",
+       "name": "Digital Adoption",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?e=5&v=chart&i=8941",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "MOB_COV_3G",
+     "name": "Population coverage, at least 3G",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Percentage of inhabitants that are within range of at least a 3G mobile-cellular signal, irrespective of whether or not they are subscribers.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000006",
+       "name": "Telecom Networks",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P5_000074",
+       "name": "Connectivity",
+       "parent_id": "GR.DPTR_2025",
+       "vocabulary": "Data360 Report Topic",
+       "uri": null
+      },
+      {
+       "id": "P4",
+       "name": "Infrastructure",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P4_000034",
+       "name": "Urban, Resilience and Land",
+       "parent_id": "P4",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P4_000040",
+       "name": "Housing",
+       "parent_id": "P4_000034",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2007",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=100095&s=430",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "PRI_HU_VD",
+     "name": "Price of a high usage voice and data bundle (ITU)",
+     "measurement_unit": "Percentage of GNI per person, Purchasing Power Parities, US dollars",
+     "periodicity": "Annual",
+     "definition_long": "Combined time series data: from 2018 to 2020, the basket is based on a monthly usage of a minimum of 140 voice minutes, 70 SMSs and 1.5 GB of data using at least 3G technology. From 2021, the basket is based on a monthly usage of a minimum of 140 voice minutes, 70 SMSs and 2 GB of data using at least 3G technology. Price expressed as % GNI per capita, in current USD, and in PPP $.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000012",
+       "name": "Affordability",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2018",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=34619",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "ACT_MOB_SB",
+     "name": "Active mobile-broadband subscriptions (ITU)",
+     "measurement_unit": "Subscriptions per 100 inhabitants, Subscriptions",
+     "periodicity": "Annual",
+     "definition_long": "Sum of active handset-based and computer-based (USB/dongles) mobile-broadband subscriptions that allow access to the Internet, divided by population and multiplied by 100.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000007",
+       "name": "Telecom Subscriptions",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2002",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=11632&u=per+100+people",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "ICT_SKLS_COM_CB",
+     "name": "Individuals with ICT skills in communication and collaboration",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of individuals with ICT skills related to \"Communication and collaboration\", defined as having undertaken certain activities in the last three months, independent of the device(s) used. Individuals can have carried out multiple activities and therefore be considered to possess several ICT skills. Source: ITU.",
+     "version_statement": {
+      "version": "Version 1.0",
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000003",
+       "name": "Digital Industry and Jobs",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000018",
+       "name": "Digital Skills",
+       "parent_id": "P5_000003",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2021",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "ICT_SKLS_INF_DL",
+     "name": "Individuals with ICT skills in information and data literacy",
+     "measurement_unit": "Percentage of population",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of individuals with ICT skills related to \"Information and data literacy\", defined as having undertaken certain activities in the last three months, independent of the device(s) used. Individuals can have carried out multiple activities and therefore be considered to possess several ICT skills. Source: ITU.",
+     "version_statement": {
+      "version": "Version 1.0",
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000003",
+       "name": "Digital Industry and Jobs",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000018",
+       "name": "Digital Skills",
+       "parent_id": "P5_000003",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P5_000067",
+       "name": "Artificial Intelligence",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000076",
+       "name": "Competency",
+       "parent_id": "GR.DPTR_2025",
+       "vocabulary": "Data360 Report Topic",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2021",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": null,
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "INT_CONN_BAND",
+     "name": "International bandwidth usage",
+     "measurement_unit": "Megabits per second",
+     "periodicity": "Annual",
+     "definition_long": "Average usage of all international links including fiber-optic cables, radio links and traffic processed by satellite ground stations and teleports to orbital satellites (expressed in Mbit/s).",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000006",
+       "name": "Telecom Networks",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=242",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_BB_FIX_PSB",
+     "name": "Fixed-broadband Internet traffic - per subscription",
+     "measurement_unit": "Gigabytes per subscription",
+     "periodicity": "Annual",
+     "definition_long": null,
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [],
+     "time_periods": [
+      {
+       "start": "2010",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [],
+     "sources": []
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "IT_HH_COMP",
+     "name": "Percentage of households with a computer (ITU)",
+     "measurement_unit": "Percentage of households",
+     "periodicity": "Annual",
+     "definition_long": "Proportion of households that have a computer. A computer refers to a desktop computer, a laptop (portable) computer or a tablet (or similar handheld computer).",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000023",
+       "name": "Digital Adoption",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2000",
+       "end": "2024",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=12046",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   },
+   {
+    "@search.score": 1.0,
+    "series_description": {
+     "idno": "PRI_LU_VD",
+     "name": "Price of a low usage voice and data bundle (ITU)",
+     "measurement_unit": "Percentage of GNI per person, Purchasing Power Parities, US dollars",
+     "periodicity": "Annual",
+     "definition_long": "The basket is based on a monthly usage of a minimum of 70 voice minutes, 20 SMSs and 500 MB of data using at least 3G technology.  Price expressed as % GNI per capita, in current USD, and in PPP $.",
+     "version_statement": {
+      "version": null,
+      "version_date": "2026-04-03",
+      "version_resp": null,
+      "version_notes": null
+     },
+     "topics": [
+      {
+       "id": "P5",
+       "name": "Digital",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P5_000001",
+       "name": "Connectivity",
+       "parent_id": "P5",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000012",
+       "name": "Affordability",
+       "parent_id": "P5_000001",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "P3",
+       "name": "Prosperity",
+       "parent_id": null,
+       "vocabulary": "WB Practice Groups",
+       "uri": null
+      },
+      {
+       "id": "P3_000006",
+       "name": "Trade, Investment and Competitiveness",
+       "parent_id": "P3",
+       "vocabulary": "Data360 Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P3_000023",
+       "name": "Markets, Competition, and Technology",
+       "parent_id": "P3_000006",
+       "vocabulary": "Data360 Topic L2",
+       "uri": null
+      },
+      {
+       "id": "DTD",
+       "name": "Digital Transformation Database",
+       "parent_id": null,
+       "vocabulary": "WB.Digital",
+       "uri": null
+      },
+      {
+       "id": "P5_000017",
+       "name": "Digital Public Infrastructure - DPI",
+       "parent_id": "DTD",
+       "vocabulary": "DTD Topic L1",
+       "uri": null
+      },
+      {
+       "id": "P5_000048",
+       "name": "Digital financial services",
+       "parent_id": "P5_000017",
+       "vocabulary": "DTD Topic L2",
+       "uri": null
+      }
+     ],
+     "time_periods": [
+      {
+       "start": "2018",
+       "end": "2025",
+       "notes": null
+      }
+     ],
+     "license": [
+      {
+       "name": "CC BY-NC-SA 3.0 IGO",
+       "uri": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+       "note": null
+      }
+     ],
+     "sources": [
+      {
+       "idno": null,
+       "type": null,
+       "name": null,
+       "organization": "International Telecommunication Union (ITU)",
+       "publisher": null,
+       "publication_date": null,
+       "uri": "https://datahub.itu.int/data/?i=34618",
+       "access_date": null,
+       "note": null,
+       "other_identifiers": [],
+       "authors": [],
+       "datasets": []
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

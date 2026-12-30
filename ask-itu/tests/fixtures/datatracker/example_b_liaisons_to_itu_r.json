@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "limit": 3,
+    "next": null,
+    "offset": 0,
+    "previous": null,
+    "total_count": 2
+  },
+  "objects": [
+    {
+      "action_holder_contacts": "",
+      "attachments": [
+        "/api/v1/doc/document/liaison-2006-04-26-itu-itu-r-wp8f-ietf-liaison-statement-to-working-party-8f-and-external-organizations-attachment-1/"
+      ],
+      "body": "",
+      "cc_contacts": "",
+      "deadline": null,
+      "from_contact": "",
+      "from_groups": [
+        "/api/v1/group/group/2057/"
+      ],
+      "id": 216,
+      "other_identifiers": null,
+      "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+      "resource_uri": "/api/v1/liaisons/liaisonstatement/216/",
+      "response_contacts": "",
+      "state": "/api/v1/name/liaisonstatementstate/posted/",
+      "tags": [],
+      "technical_contacts": "",
+      "title": "Liaison Statement: TO WORKING PARTY 8F  AND EXTERNAL ORGANIZATIONS",
+      "to_contacts": "",
+      "to_groups": [
+        "/api/v1/group/group/1/",
+        "/api/v1/group/group/2061/"
+      ]
+    },
+    {
+      "action_holder_contacts": "",
+      "attachments": [
+        "/api/v1/doc/document/liaison-2005-01-14-tsvdir-itu-r-liaison-statement-to-itu-r-from-the-ietf-transport-directorate-on-tcp-over-satellite-collaboration-attachment-1/"
+      ],
+      "body": "",
+      "cc_contacts": "",
+      "deadline": null,
+      "from_contact": "",
+      "from_groups": [
+        "/api/v1/group/group/1325/"
+      ],
+      "id": 53,
+      "other_identifiers": null,
+      "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+      "resource_uri": "/api/v1/liaisons/liaisonstatement/53/",
+      "response_contacts": "",
+      "state": "/api/v1/name/liaisonstatementstate/posted/",
+      "tags": [],
+      "technical_contacts": "",
+      "title": "Liaison Statement to ITU-R from the IETF Transport Directorate on TCP over Satellite Collaboration",
+      "to_contacts": "",
+      "to_groups": [
+        "/api/v1/group/group/1890/"
+      ]
+    }
+  ]
+}

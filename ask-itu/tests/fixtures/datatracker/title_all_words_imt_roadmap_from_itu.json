@@ -1,0 +1,101 @@
+{
+ "meta": {
+  "limit": 3,
+  "next": "/api/v1/liaisons/liaisonstatement/?from_groups__in=51%2C52%2C62%2C65%2C72%2C76%2C77%2C78%2C79%2C81%2C82%2C84%2C1846%2C1860%2C1872%2C1874%2C1890%2C1927%2C1937%2C1954%2C1987%2C2000%2C2057%2C2058%2C2059%2C2060%2C2061%2C2062%2C2063%2C2064%2C2065%2C2066%2C2067%2C2068%2C2069%2C2070%2C2071%2C2072%2C2073%2C2074%2C2075%2C2076%2C2077%2C2078%2C2079%2C2080%2C2081%2C2082%2C2083%2C2084%2C2085%2C2086%2C2087%2C2088%2C2089%2C2090%2C2091%2C2092%2C2093%2C2094%2C2095%2C2096%2C2097%2C2098%2C2099%2C2100%2C2101%2C2102%2C2103%2C2157%2C2170%2C2178%2C2179%2C2180%2C2245%2C2294%2C2298%2C2339%2C2388%2C2442%2C2451%2C2571&order_by=-id&state=posted&title__iregex=%28%3F%3D.%2AIMT%29%28%3F%3D.%2Aroadmap%29&limit=3&offset=3",
+  "offset": 0,
+  "previous": null,
+  "total_count": 10
+ },
+ "objects": [
+  {
+   "action_holder_contacts": "<redacted>",
+   "attachments": [],
+   "body": "The ITU-T Joint Coordination Activity for IMT-2020 and IMT-2030 (JCA IMT2020/IMT2030) thanks all that have replied to previous requests for input on IMT-2020 and beyond related standardization work. The current online version of the roadmap is available from the JCA-IMT2020/IMT2030 website (http://www.itu.int/en/ITU-T/jca/imt2020/Pages/default.aspx). \r\n\r\nIn alignment with the new Terms of Reference of this JCA, the updated objective of the roadmap is to support non-radio aspects of IMT-2020/IMT-2030 standardization and pre-standardization coordination. IMT-2020 and IMT-2030 are the important topics for our industry, and many standardization-related activities are held in various entities. \r\n\r\nJCA-IMT2020/IMT2030 will keep updating this roadmap, and therefore we solicit your information about updates. If you send us the latest information of your activity related to IMT-2020 and IMT-2030 as well as Network Function Virtualization (NFV), programmable networks, self-managed networks, autonomous network, slicing (including orchestration and capability exposure), fixed-mobile and satellite convergence (FMSC) and Information-Centric Networking (ICN), digital twin network, AI/machine learning and other activities that are strongly related to IMT 2020 and IMT-2030, we will reflect it in the next roadmap update, which will be performed online soon after the next JCA IMT2020/IMT2030 meeting. \r\n\r\nPlease submit your updates using the template to be found in appendix below. In the last column of this template we expect to get a direct pointer to your document and not to the website where one needs to search for your document. Should you wish to communicate any additional information about your specifications and projects, we invite you to do so. If you have a representative that wishes to present at an upcoming JCA-IMT2020/IMT2030 meeting, please let us know. \r\n\r\nIn addition, if not done yet, we invite the ITU-T Study Groups, SDOs, fora to nominate a representative to this group. \r\n\r\nJCA-IMT2020/IMT-2030 anticipates having its next meeting on 24 June 2026, 13:00 - 14:30, alongside the ITU-T SG13 meeting (23 June – 2 July 2026) in Geneva. We invite your inputs/updates to the roadmap and your presentations on your latest IMT-2020/IMT-2030 progress.",
+   "cc_contacts": "<redacted>",
+   "deadline": "2026-06-15",
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/51/"
+   ],
+   "id": 2160,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/action/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/2160/",
+   "response_contacts": "<redacted>",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [
+    "/api/v1/name/liaisonstatementtagname/required/"
+   ],
+   "technical_contacts": "<redacted>",
+   "title": "LS on Invitation to update the information in the IMT-2020 and IMT-2030 roadmap",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/1524/",
+    "/api/v1/group/group/1962/",
+    "/api/v1/group/group/1985/"
+   ]
+  },
+  {
+   "action_holder_contacts": "",
+   "attachments": [
+    "/api/v1/doc/document/liaison-2025-07-22-itu-t-jca-imt2020-ccamp-dmm-detnet-teas-ls-on-invitation-to-update-the-information-in-the-imt-2020-and-beyond-roadmap-attachment-1/"
+   ],
+   "body": "The ITU-T Joint Coordination Activity for IMT2020 and Beyond (JCA IMT2020) thanks all that have replied to previous requests for input on IMT-2020 and beyond related standardization work. The current online version of the roadmap is available from the JCA-IMT2020 website. \r\n\r\nThe objective of the roadmap is to support IMT-2020 and beyond standardization coordination. IMT-2020 and beyond are the important topics for our industry, and many standardization-related activities are held in various entities. \r\nThe JCA is progressing this work in a form of roadmap of IMT2020 and beyond standardization.\r\n\r\nJCA-IMT2020 will keep updating this roadmap, and therefore we solicit your information about updates. If you send us the latest information of your activity related to IMT-2020 and beyond as well as Network Function Virtualization (NFV), programmable networks, self-managed networks, autonomous network, slicing (including orchestration and capability exposure), fixed-mobile and satellite convergence (FMSC) and Information-Centric Networking (ICN), digital twin network, AI/machine learning and other activities that are strongly related to IMT 2020, we will reflect it in the next roadmap update, which will be performed online soon after the next JCA IMT2020 meeting. Also, if you have IMT-2030 related work, please kindly send us the information.\r\n\r\nPlease submit your updates using the template to be found in appendix below. In the last column of this template we expect to get a direct pointer to your document and not to the website where one needs to search for your document. Should you wish to communicate any additional information about your specifications and projects, we invite you to do so. If you have a representative that wishes to present at an upcoming JCA-IMT2020 meeting, please let us know. \r\nIn addition, if not done yet, we invite the ITU-T Study Groups, SDOs, fora to nominate a representative to this group. \r\n\r\nJCA-IMT2020 anticipates having its next meeting on 29 October 2025, 13:00 - 14:30, alongside the ITU-T SG13 meeting (28 October – 6 November 2025) in Tashkent, Republic of Uzbekistan. We invite your inputs/updates to the roadmap.",
+   "cc_contacts": "<redacted>",
+   "deadline": "2025-10-16",
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/2339/"
+   ],
+   "id": 2019,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/action/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/2019/",
+   "response_contacts": "<redacted>",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [
+    "/api/v1/name/liaisonstatementtagname/required/"
+   ],
+   "technical_contacts": "",
+   "title": "LS on Invitation to update the information in the IMT-2020 and beyond roadmap",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/1524/",
+    "/api/v1/group/group/1847/",
+    "/api/v1/group/group/1962/",
+    "/api/v1/group/group/1985/"
+   ]
+  },
+  {
+   "action_holder_contacts": "",
+   "attachments": [
+    "/api/v1/doc/document/liaison-2025-03-07-itu-t-jca-imt2020-ccamp-dmm-detnet-teas-ls-on-invitation-to-update-the-information-in-the-imt-2020-and-beyond-roadmap-attachment-1/"
+   ],
+   "body": "The ITU-T Joint Coordination Activity for IMT2020 and Beyond (JCA IMT2020) thanks all that have replied to previous requests for input on IMT-2020 and beyond related standardization work. The current online version of the roadmap is available from the JCA-IMT2020 website. \r\n\r\nThe objective of the roadmap is to support IMT-2020 and beyond standardization coordination. IMT-2020 and beyond are the important topics for our industry, and many standardization-related activities are held in various entities. \r\n\r\nThe JCA is progressing this work in a form of roadmap of IMT2020 and beyond standardization.\r\nJCA-IMT2020 will keep updating this roadmap, and therefore we solicit your information about updates. If you send us the latest information of your activity related to 5G and beyond as well as Network Function Virtualization (NFV), programmable networks, self-managed networks, autonomous network, slicing (including orchestration and capability exposure), fixed-mobile and satellite convergence (FMC) and Information-Centric Networking (ICN), machine learning and other activities that are strongly related to IMT 2020, we will reflect it in the next roadmap update, which will be performed online soon after the next JCA IMT2020 meeting. In particularly, if you have IMT-2030 related work, please kindly send us the information.\r\n\r\nPlease submit your updates using the template to be found in appendix below. In the last column of this template we expect to get a direct pointer to your document and not to the website where one needs to search for your document. Should you wish to communicate any additional information about your specifications and projects, we invite you to do so. If you have a representative that wishes to present at an upcoming JCA-IMT2020 meeting, please let us know. \r\n\r\nIn addition, if not done yet, we invite the ITU-T Study Groups, SDOs, fora to nominate a representative to this group. \r\n\r\nJCA-IMT2020 anticipates having its next meeting on 16 July 2025, 13:00- 14:30, alongside the ITU-T SG13 co-located rapporteur group activities (14 – 25 July 2025) in Geneva. We invite your inputs/updates to the roadmap.",
+   "cc_contacts": "<redacted>",
+   "deadline": "2025-07-04",
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/2339/"
+   ],
+   "id": 1981,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/action/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/1981/",
+   "response_contacts": "<redacted>",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [
+    "/api/v1/name/liaisonstatementtagname/required/"
+   ],
+   "technical_contacts": "",
+   "title": "LS on Invitation to update the information in the IMT-2020 and beyond roadmap",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/1524/",
+    "/api/v1/group/group/1847/",
+    "/api/v1/group/group/1962/",
+    "/api/v1/group/group/1985/"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+# One-ITU Intelligence Gateway: isolated stack (REQ-DC-001, REQ-DC-005, SAD VC-05.1).
+#
+#   docker compose up -d
+#
+# Nothing here touches the main dalibenj.com stack. Both ports are published on 127.0.0.1 only
+# (REQ-CM-004); the host reverse proxy routes /portfolio/ask-itu* to them (see deploy/).
+# Settings come from an optional .env file next to this file (template: .env.example).
+
+name: one-itu
+
+x-hardening: &hardening
+  restart: unless-stopped
+  user: "10001:10001"
+  read_only: true
+  tmpfs:
+    - /tmp:size=16m,mode=1777
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  networks:
+    - one_itu_net
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "3"
+
+services:
+  mcp-server:
+    <<: *hardening
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: mcp-server
+    image: one-itu/mcp-server:1.0.0
+    environment:
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "8001"
+      MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-dalibenj.com,www.dalibenj.com,mcp-server:8001,mcp-server,localhost:*,127.0.0.1:*}
+      MCP_ALLOWED_ORIGINS: ${MCP_ALLOWED_ORIGINS:-https://dalibenj.com,https://www.dalibenj.com,http://localhost:*,http://127.0.0.1:*}
+      MCP_REQUESTS_PER_MINUTE: ${MCP_REQUESTS_PER_MINUTE:-30}
+      ONE_ITU_AUDIT_SALT: ${ONE_ITU_AUDIT_SALT:-}
+      ONE_ITU_ICT_SOURCE: ${ONE_ITU_ICT_SOURCE:-auto}
+      ONE_ITU_HTTP_USER_AGENT: ${ONE_ITU_HTTP_USER_AGENT:-}
+      ONE_ITU_CACHE_MAX_BYTES: ${ONE_ITU_CACHE_MAX_BYTES:-67108864}
+      ONE_ITU_UPSTREAM_REQUESTS_PER_MINUTE: ${ONE_ITU_UPSTREAM_REQUESTS_PER_MINUTE:-90}
+      ONE_ITU_MAX_PAYLOAD_BYTES: ${ONE_ITU_MAX_PAYLOAD_BYTES:-16384}
+    volumes:
+      # Treaty and standards knowledge: read-only in the container (REQ-DB-001).
+      - ./data/corpus.db:/app/data/corpus.db:ro
+      # API cache, audit log, replays, LLM usage counters (WAL mode).
+      - one_itu_runtime:/app/data/runtime
+    ports:
+      - "127.0.0.1:18001:8001"
+    mem_limit: 512m
+    cpus: 0.75
+    pids_limit: 128
+
+  web-app:
+    <<: *hardening
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: web-app
+    image: one-itu/web-app:1.0.0
+    depends_on:
+      mcp-server:
+        condition: service_healthy
+    environment:
+      WEB_HOST: 0.0.0.0
+      WEB_PORT: "8000"
+      ROOT_PATH: /portfolio/ask-itu
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://dalibenj.com/portfolio/ask-itu}
+      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-https://dalibenj.com}
+      MCP_URL: http://mcp-server:8001/mcp
+      CHAT_TURNS_PER_MINUTE: ${CHAT_TURNS_PER_MINUTE:-10}
+      MCP_REQUESTS_PER_MINUTE: ${MCP_REQUESTS_PER_MINUTE:-30}
+      # The LLM key lives only in this container (never in mcp-server, the image or the frontend).
+      # LLM provider. Empty LLM_PROVIDER: Claude API when a key is set and LLM_BASE_URL is empty.
+      # The key may come from LLM_API_KEY or from CLAUDE_API_KEY (for example with
+      # `docker compose --env-file ../secret.env up -d`, which passes only the variables named here).
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      LLM_EFFORT: ${LLM_EFFORT:-medium}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-${CLAUDE_API_KEY:-}}
+      LLM_DAILY_TOKEN_BUDGET: ${LLM_DAILY_TOKEN_BUDGET:-2000000}
+      LLM_DAILY_USD_CAP: ${LLM_DAILY_USD_CAP:-5.0}
+      # Empty: the list price of the Claude model is used; 0 for other providers (token budget only).
+      LLM_USD_PER_MTOK_INPUT: ${LLM_USD_PER_MTOK_INPUT:-}
+      LLM_USD_PER_MTOK_OUTPUT: ${LLM_USD_PER_MTOK_OUTPUT:-}
+    volumes:
+      - one_itu_runtime:/app/data/runtime
+    ports:
+      - "127.0.0.1:18000:8000"
+    mem_limit: 384m
+    cpus: 0.75
+    pids_limit: 128
+
+networks:
+  one_itu_net:
+    name: one_itu_net
+    driver: bridge
+
+volumes:
+  one_itu_runtime:
+    name: one_itu_runtime

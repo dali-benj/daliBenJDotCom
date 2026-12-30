@@ -1,0 +1,17 @@
+{
+  "id": "chatcmpl-test-0002",
+  "object": "chat.completion",
+  "created": 1798581603,
+  "model": "fake-model-1",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "The band 3 400-3 600 MHz is identified for IMT in Region 1 [[RR 5.430A]]."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {"prompt_tokens": 4210, "completion_tokens": 31, "total_tokens": 4241}
+}

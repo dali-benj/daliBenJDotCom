@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "limit": 1000,
+    "next": null,
+    "offset": 0,
+    "previous": null,
+    "total_count": 3
+  },
+  "objects": [
+    {
+      "by": "/api/v1/person/person/109264/",
+      "desc": "Statement Posted",
+      "id": 4865,
+      "resource_uri": "/api/v1/liaisons/liaisonstatementevent/4865/",
+      "statement": "/api/v1/liaisons/liaisonstatement/2207/",
+      "time": "2026-07-24T22:00:45Z",
+      "type": "/api/v1/name/liaisonstatementeventtypename/posted/"
+    },
+    {
+      "by": "/api/v1/person/person/109264/",
+      "desc": "Statement Posted",
+      "id": 4859,
+      "resource_uri": "/api/v1/liaisons/liaisonstatementevent/4859/",
+      "statement": "/api/v1/liaisons/liaisonstatement/2204/",
+      "time": "2026-07-21T06:13:43Z",
+      "type": "/api/v1/name/liaisonstatementeventtypename/posted/"
+    },
+    {
+      "by": "/api/v1/person/person/109264/",
+      "desc": "Statement Posted",
+      "id": 4766,
+      "resource_uri": "/api/v1/liaisons/liaisonstatementevent/4766/",
+      "statement": "/api/v1/liaisons/liaisonstatement/2147/",
+      "time": "2026-04-01T12:59:16Z",
+      "type": "/api/v1/name/liaisonstatementeventtypename/posted/"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+[
+ {
+  "type": "meta",
+  "data": {
+   "seq": 0,
+   "t_ms": 0.1,
+   "turn_id": "a352b0f8f2d140ea",
+   "mode": "LIVE",
+   "model": "stub-model",
+   "prompt": "SCENARIO=notfound What do footnote 5.999 and the 900 MHz band say?",
+   "prompt_id": null,
+   "replay": null
+  }
+ },
+ {
+  "type": "status",
+  "data": {
+   "seq": 1,
+   "t_ms": 0.3,
+   "level": "info",
+   "source": "LLM",
+   "code": "LLM_ROUND",
+   "message": "The model is reading the question and choosing tools."
+  }
+ },
+ {
+  "type": "tool_start",
+  "data": {
+   "seq": 2,
+   "t_ms": 2.8,
+   "call_id": "c1",
+   "tool": "resolve_rr_footnote",
+   "suite": "B",
+   "arguments": {
+    "footnote_ids": [
+     "5.999"
+    ]
+   },
+   "initiated_by": "llm"
+  }
+ },
+ {
+  "type": "tool_start",
+  "data": {
+   "seq": 3,
+   "t_ms": 2.8,
+   "call_id": "c2",
+   "tool": "lookup_rr_article_allocation",
+   "suite": "B",
+   "arguments": {
+    "freq_start_mhz": 900
+   },
+   "initiated_by": "llm"
+  }
+ },
+ {
+  "type": "tool_result",
+  "data": {
+   "seq": 4,
+   "t_ms": 11.0,
+   "call_id": "c1",
+   "tool": "resolve_rr_footnote",
+   "suite": "B",
+   "latency_ms": 7.89,
+   "is_error": false,
+   "cache_status": "LOCAL_CORPUS",
+   "verification_status": "NOT_FOUND",
+   "truncated": false,
+   "envelope_bytes": 1282,
+   "envelope": {
+    "data": {
+     "footnotes": [
+      {
+       "anchor": null,
+       "footnote_id": "5.999",
+       "found": false,
+       "verbatim_text": null,
+       "message": "No. 5.999 is not in the v1 corpus, so no text is returned. v1 corpus covers Article 5, 3 300-3 800 MHz, Edition of 2024."
+      }
+     ],
+     "found_count": 0,
+     "requested_count": 1,
+     "message": "1 of 1 footnote number(s) are not in the corpus. v1 corpus covers Article 5, 3 300-3 800 MHz, Edition of 2024.",
+     "corpus_boundary": {
+      "edition": "2024",
+      "article": "5",
+      "start_mhz": 3300.0,
+      "end_mhz": 3800.0,
+      "statement": "v1 corpus covers Article 5, 3 300-3 800 MHz, Edition of 2024",
+      "source_url": "https://www.itu.int/pub/R-REG-RR-2024",
+      "footnote_ids": [
+       "5.149",
+       "5.282",
+       "5.429",
+       "5.429A",
+       "5.429B",
+       "5.429C",
+       "5.429D",
+       "5.429E",
+       "5.429F",
+       "5.429G",
+       "5.430",
+       "5.430A",
+       "5.431",
+       "5.431A",
+       "5.431B",
+       "5.432",
+       "5.432A",
+       "5.432B",
+       "5.433",
+       "5.433A",
+       "5.433B",
+       "5.434",
+       "5.434A",
+       "5.434B",
+       "5.435",
+       "5.435A",
+       "5.435B"
+      ]
+     }
+    },
+    "truncated": false,
+    "total_available": 1,
+    "provenance": {
+     "source_system": "ITU_RR_2024",
+     "document_or_endpoint": "Radio Regulations, Edition of 2024, Volume 1, Article 5",
+     "edition_or_fetched_utc": "2024",
+     "exact_anchors": [],
+     "cache_status": "LOCAL_CORPUS",
+     "verification_status": "NOT_FOUND"
+    },
+    "notices": [
+     "No. 5.999 is not in the v1 corpus, so no text is returned. v1 corpus covers Article 5, 3 300-3 800 MHz, Edition of 2024."
+    ],
+    "error": null
+   }
+  }
+ },
+ {
+  "type": "tool_result",
+  "data": {
+   "seq": 5,
+   "t_ms": 11.8,
+   "call_id": "c2",
+   "tool": "lookup_rr_article_allocation",
+   "suite": "B",
+   "latency_ms": 8.82,
+   "is_error": false,
+   "cache_status": "LOCAL_CORPUS",
+   "verification_status": "NOT_FOUND",
+   "truncated": false,
+   "envelope_bytes": 1083,
+   "envelope": {
+    "data": {
+     "query": {
+      "freq_start_mhz": 900.0,
+      "freq_end_mhz": null,
+      "region": "All",
+      "input_unit": "MHz"
+     },
+     "allocations": [],
+     "capitals_convention": "Service names are quoted as printed in the Table of Frequency Allocations: a name in CAPITALS is a primary service, a name in normal characters is a secondary service. `category` states the same thing.",
+     "corpus_boundary": {
+      "edition": "2024",
+      "article": "5",
+      "start_mhz": 3300.0,
+      "end_mhz": 3800.0,
+      "statement": "v1 corpus covers Article 5, 3 300-3 800 MHz, Edition of 2024",
+      "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+     },
+     "message": "No allocation row is returned for 900 MHz. v1 corpus covers Article 5, 3 300-3 800 MHz, Edition of 2024."
+    },
+    "truncated": false,
+    "total_available": 0,
+    "provenance": {
+     "source_system": "ITU_RR_2024",
+     "document_or_endpoint": "Radio Regulations, Edition of 2024, Volume 1, Article 5",
+     "edition_or_fetched_utc": "2024",
+     "exact_anchors": [],
+     "cache_status": "LOCAL_CORPUS",
+     "verification_status": "NOT_FOUND"
+    },
+    "notices": [
+     "No allocation row is returned for 900 MHz. v1 corpus covers Article 5, 3 300-3 800 MHz, Edition of 2024."
+    ],
+    "error": null
+   }
+  }
+ },
+ {
+  "type": "status",
+  "data": {
+   "seq": 6,
+   "t_ms": 12.0,
+   "level": "info",
+   "source": "LLM",
+   "code": "LLM_ROUND",
+   "message": "The model is reading 2 tool result(s)."
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 7,
+   "t_ms": 14.1,
+   "text": "The gateway holds no data for footnote 5.999: it "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 8,
+   "t_ms": 22.4,
+   "text": "is not in the v1 corpus. The band 900 MHz is "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 9,
+   "t_ms": 30.6,
+   "text": "outside the corpus slice."
+  }
+ },
+ {
+  "type": "citations",
+  "data": {
+   "seq": 10,
+   "t_ms": 38.9,
+   "validated": true,
+   "anchors": [],
+   "unanchored": [],
+   "removed": []
+  }
+ },
+ {
+  "type": "done",
+  "data": {
+   "seq": 11,
+   "t_ms": 39.0,
+   "turn_id": "a352b0f8f2d140ea",
+   "mode": "LIVE",
+   "tool_calls": 2,
+   "total_ms": 39.0,
+   "usage": {
+    "input_tokens": 2400,
+    "output_tokens": 600
+   }
+  }
+ }
+]

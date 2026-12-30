@@ -1,0 +1,123 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://data360api.worldbank.org/data360/disaggregation?datasetId=ITU_DH&indicatorId=IT_NET_USER",
+  "json_body": null
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "recorded_utc": "2026-12-29T20:06:53Z",
+ "body_json": [
+  {
+   "field_name": "FREQ",
+   "label_name": "Frequency of observation",
+   "field_value": [
+    "A"
+   ]
+  },
+  {
+   "field_name": "REF_AREA",
+   "label_name": "Reference area",
+   "field_value": [
+    "ABW",
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARG",
+    "ARM",
+    "ASC",
+    "ATG",
+    "AUS"
+   ]
+  },
+  {
+   "field_name": "INDICATOR",
+   "label_name": "Statistical indicator",
+   "field_value": [
+    "IT_NET_USER"
+   ]
+  },
+  {
+   "field_name": "SEX",
+   "label_name": "Sex",
+   "field_value": [
+    "_T",
+    "F",
+    "M"
+   ]
+  },
+  {
+   "field_name": "AGE",
+   "label_name": "Age",
+   "field_value": [
+    "Y15T24",
+    "_T",
+    "Y_GE75",
+    "Y0T14",
+    "Y25T74"
+   ]
+  },
+  {
+   "field_name": "URBANISATION",
+   "label_name": "Degree of urbanisation",
+   "field_value": [
+    "_T",
+    "RUR",
+    "URB"
+   ]
+  },
+  {
+   "field_name": "UNIT_MEASURE",
+   "label_name": "Unit of measure",
+   "field_value": [
+    "PT_POP"
+   ]
+  },
+  {
+   "field_name": "COMP_BREAKDOWN_1",
+   "label_name": "Custom Dimension 1",
+   "field_value": [
+    "_Z"
+   ]
+  },
+  {
+   "field_name": "COMP_BREAKDOWN_2",
+   "label_name": "Custom Dimension 2",
+   "field_value": [
+    "_Z"
+   ]
+  },
+  {
+   "field_name": "COMP_BREAKDOWN_3",
+   "label_name": "Custom Dimension 3",
+   "field_value": [
+    "_Z"
+   ]
+  },
+  {
+   "field_name": "TIME_PERIOD",
+   "label_name": "Time period",
+   "field_value": [
+    "2015",
+    "2006",
+    "2004",
+    "2014",
+    "2009",
+    "2020",
+    "2007",
+    "2013",
+    "2019",
+    "2024",
+    "2008",
+    "2012"
+   ]
+  }
+ ],
+ "_trimmed": [
+  "REF_AREA.field_value: kept 12 of 226",
+  "TIME_PERIOD.field_value: kept 12 of 26"
+ ]
+}

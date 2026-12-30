@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "limit": 2,
+    "next": "/api/v1/liaisons/liaisonstatement/?bogus=1&limit=2&offset=2",
+    "offset": 0,
+    "previous": null,
+    "total_count": 2017
+  },
+  "objects": [
+    {
+      "action_holder_contacts": "",
+      "attachments": [
+        "/api/v1/doc/document/liaison-2004-04-16-itu-t-pwe3-attachment-for-frame-relay-services-over-mpls-core-networks-attachment-1/",
+        "/api/v1/doc/document/liaison-2004-04-16-itu-t-pwe3-attachment-for-frame-relay-services-over-mpls-core-networks-attachment-2/"
+      ],
+      "body": "",
+      "cc_contacts": "",
+      "deadline": null,
+      "from_contact": "",
+      "from_groups": [
+        "/api/v1/group/group/51/"
+      ],
+      "id": 1,
+      "other_identifiers": null,
+      "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+      "resource_uri": "/api/v1/liaisons/liaisonstatement/1/",
+      "response_contacts": "",
+      "state": "/api/v1/name/liaisonstatementstate/posted/",
+      "tags": [],
+      "technical_contacts": "",
+      "title": "Attachment for Frame Relay Services Over MPLS Core Networks",
+      "to_contacts": "",
+      "to_groups": [
+        "/api/v1/group/group/1538/"
+      ]
+    },
+    {
+      "action_holder_contacts": "",
+      "attachments": [
+        "/api/v1/doc/document/liaison-2003-11-15-ietf-itu-q1215-and-q1415-itu-liaison-regarding-ason-requirements-design-team-attachment-1/"
+      ],
+      "body": "",
+      "cc_contacts": "",
+      "deadline": null,
+      "from_contact": "",
+      "from_groups": [
+        "/api/v1/group/group/1/"
+      ],
+      "id": 3,
+      "other_identifiers": null,
+      "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+      "resource_uri": "/api/v1/liaisons/liaisonstatement/3/",
+      "response_contacts": "",
+      "state": "/api/v1/name/liaisonstatementstate/posted/",
+      "tags": [],
+      "technical_contacts": "",
+      "title": "ITU Liaison regarding ASON Requirements Design Team",
+      "to_contacts": "",
+      "to_groups": [
+        "/api/v1/group/group/2094/",
+        "/api/v1/group/group/2095/"
+      ]
+    }
+  ]
+}

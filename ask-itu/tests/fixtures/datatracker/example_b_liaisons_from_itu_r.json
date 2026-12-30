@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "limit": 3,
+  "next": "/api/v1/liaisons/liaisonstatement/?from_groups__in=1890%2C2058%2C2059%2C2060%2C2061%2C2157&order_by=-id&state=posted&limit=3&offset=3",
+  "offset": 0,
+  "previous": null,
+  "total_count": 16
+ },
+ "objects": [
+  {
+   "action_holder_contacts": "",
+   "attachments": [
+    "/api/v1/doc/document/liaison-2020-12-08-itu-r-wp5d-ipwave-development-of-a-draft-new-report-itu-r-mimtc-v2x-the-use-of-the-terrestrial-component-of-imt-systems-for-cel-attachment-1/"
+   ],
+   "body": "",
+   "cc_contacts": "<redacted>",
+   "deadline": null,
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/2059/"
+   ],
+   "id": 1711,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/1711/",
+   "response_contacts": "<redacted>",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [],
+   "technical_contacts": "",
+   "title": "Development of a draft new Report ITU-R M.[IMT.C-V2X] – The use of the terrestrial component of IMT systems for Cellular-Vehicle-to-Everything",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/2167/"
+   ]
+  },
+  {
+   "action_holder_contacts": "",
+   "attachments": [
+    "/api/v1/doc/document/liaison-2020-10-27-itu-r-wp5d-ietf-ls-development-of-a-draft-new-report-itu-r-mimtc-v2x-the-use-of-the-terrestrial-component-of-imt-systems-for-attachment-1/"
+   ],
+   "body": "",
+   "cc_contacts": "<redacted>",
+   "deadline": null,
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/2059/"
+   ],
+   "id": 1703,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/1703/",
+   "response_contacts": "",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [],
+   "technical_contacts": "",
+   "title": "LS: Development of a draft new Report ITU-R M.[IMT.C-V2X] – The use of the terrestrial component of IMT systems for Cellular-Vehicle-to-Everything",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/1/"
+   ]
+  },
+  {
+   "action_holder_contacts": "",
+   "attachments": [
+    "/api/v1/doc/document/liaison-2020-10-27-itu-r-wp5d-ietf-ls-future-technology-trends-for-the-evolution-of-imt-towards-2030-and-beyond-attachment-1/"
+   ],
+   "body": "",
+   "cc_contacts": "<redacted>",
+   "deadline": null,
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/2059/"
+   ],
+   "id": 1702,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/1702/",
+   "response_contacts": "<redacted>",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [],
+   "technical_contacts": "",
+   "title": "LS: Future Technology Trends for the evolution of IMT towards 2030 and beyond",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/1/"
+   ]
+  }
+ ]
+}

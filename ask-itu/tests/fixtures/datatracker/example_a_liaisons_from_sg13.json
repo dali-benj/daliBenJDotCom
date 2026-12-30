@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "limit": 3,
+  "next": "/api/v1/liaisons/liaisonstatement/?from_groups__in=81%2C1846%2C2078%2C2079%2C2080%2C2081%2C2082%2C2083%2C2084%2C2085&order_by=-id&state=posted&limit=3&offset=3",
+  "offset": 0,
+  "previous": null,
+  "total_count": 116
+ },
+ "objects": [
+  {
+   "action_holder_contacts": "<redacted>",
+   "attachments": [
+    "/api/v1/doc/document/liaison-2026-07-24-itu-t-sg-13-ccamp-opsawg-ls-on-consent-of-draft-new-recommendation-itu-t-y2326-ex-yngne-cp_na-network-attachment-control-framework-in-n-attachment-1/"
+   ],
+   "body": "ITU-T Study Group 13 would like to inform about the consent of ITU-T Y.2326 (formerly Y.NGNe-cp_na) “Network attachment control framework in Next Generation Network evolution control plane”, which has been consented at the ITU-T SG13 meeting, Geneva, 23 June - 2 July 2026.\r\n\r\nITU-T Y.2326 (formerly Y.NGNe-cp_na) aims to provide a network attachment control framework for an NGN evolution control plane (NGNe-cp) [ITU-T Y.2325] architecture that supports decoupling of the signalling handling functionality and the user plane control functionality in the control plane. In the NGNe-cp architecture, network attachment is considered a built-in service supported by using network attachment signalling service functions, which are detailed in this Recommendation. This is followed by a description of information flows for the network attachment process using the proposed network attachment control framework.\r\n\r\nITU-T SG13 looks forward to keeping continued collaboration with you on this topic.",
+   "cc_contacts": "<redacted>",
+   "deadline": null,
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/81/"
+   ],
+   "id": 2207,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/2207/",
+   "response_contacts": "<redacted>",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [],
+   "technical_contacts": "<redacted>",
+   "title": "LS on consent of draft new Recommendation ITU-T Y.2326 (ex Y.NGNe-cp_na) “Network attachment control framework in Next Generation Network evolution control plane”",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/1524/",
+    "/api/v1/group/group/1714/"
+   ]
+  },
+  {
+   "action_holder_contacts": "<redacted>",
+   "attachments": [
+    "/api/v1/doc/document/liaison-2026-07-21-itu-t-sg-13-detnet-ls-on-deterministic-networking-work-of-draft-recommendation-itu-t-yqos-sre-rf-in-q6wp4-of-itu-t-sg13-attachment-1/"
+   ],
+   "body": "1. Purpose\r\n\r\nThe purpose of this liaison statement is to inform the IETF DetNet Working Group about the maturity of draft Recommendation ITU-T Y.qos-sre-rf, which is currently being prepared for consent in SG13 for our October 2026 Plenary meeting, and to seek feedback to ensure alignment with ongoing IETF draft standards.\r\n\r\n2. Discussion and Context\r\n\r\nITU-T Q6/13 has been progressing work on deterministic networking and stateless mechanisms. Recommendation ITU-T Y.3129 \"Requirements and framework for stateless fair queuing in large scale networks including IMT-2020 and beyond\", utilises three pieces of metadata carried within packet headers to execute stateless fair queuing in core nodes:\r\n\r\na) The packet's Finish Time\r\nb) The flow's allocated service rate\r\nc) The maximum packet size of the flow\r\n\r\nWe acknowledge and highly value the parallel work occurring within the IETF DetNet WG,  in particular via draft-ietf-detnet-stateless-fair-queuing, which specifies the mechanisms to encapsulate these three fields into IPv6 and MPLS.\r\n\r\n3. Y.qos-sre-rf Fourth Metadata Field\r\n\r\nThe new draft Recommendation ITU-T Y.qos-sre-rf extends this capability into the control plane for stateless admission control. To identify the total service rates of active flows on a link without maintaining per-flow state tables, the framework introduces a fourth metadata field:\r\n\r\nd) Finish Time Difference: Defined as the difference between the current packet’s finish time and the previous packet’s finish time\r\n\r\nBecause this remains constant across all nodes in the path, core nodes can use it alongside the existing Y.3129 metadata to determine whether an arriving packet \"encompasses\" a given estimation reference time. This allows the node to mathematically infer active flow rates during an inspection interval without managing flow states.\r\n\r\n4. Request for Feedback\r\n\r\nAs the IETF DetNet WG is actively developing the IPv6 and MPLS encapsulation for stateless fair queuing, Q6/13 respectfully requests that the IETF DetNet WG review this draft new Recommendation and provide feedback from an IETF perspective, particularly regarding its relationship with draft-ietf-detnet-stateless-fair-queuing.\r\n\r\nWe would highly appreciate your response before our next SG13 Plenary meeting, scheduled for October 2026.\r\n\r\n5. Future Collaboration\r\n\r\nMore broadly, Q6/13 recognizes that closer collaboration between our organisations would benefit the development of deterministic networking. We welcome the opportunity for enhanced collaboration, including the potential for joint or co-located meetings in future cycles. In addition to this Liaison, the Rapporteur of Q6/13 will reach out informally to the IETF DetNet WG Chairs to discuss potential areas for cooperation.",
+   "cc_contacts": "<redacted>",
+   "deadline": "2026-09-30",
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/81/"
+   ],
+   "id": 2204,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/action/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/2204/",
+   "response_contacts": "<redacted>",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [
+    "/api/v1/name/liaisonstatementtagname/taken/"
+   ],
+   "technical_contacts": "<redacted>",
+   "title": "LS on deterministic networking work of draft Recommendation ITU-T Y.qos-sre-rf in Q6/WP4 of ITU-T SG13",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/1962/"
+   ]
+  },
+  {
+   "action_holder_contacts": "<redacted>",
+   "attachments": [
+    "/api/v1/doc/document/liaison-2026-04-01-itu-t-sg-13-detnet-ls-on-deterministic-networking-work-in-q6wp4-of-itu-t-sg13-attachment-1/",
+    "/api/v1/doc/document/liaison-2026-04-01-itu-t-sg-13-detnet-ls-on-deterministic-networking-work-in-q6wp4-of-itu-t-sg13-attachment-2/",
+    "/api/v1/doc/document/liaison-2026-04-01-itu-t-sg-13-detnet-ls-on-deterministic-networking-work-in-q6wp4-of-itu-t-sg13-attachment-3/"
+   ],
+   "body": "ITU-T Study Group 13 Working Party 4 would like to inform you that Question 6/13 of SG13 consented one work item which is related to deterministic networking\r\n\r\n-\tRecommendation ITU-T Y.3441 (ex Y.det-qos-req-ml-jrs) “QoS requirements and framework for deterministic communication services enabled by machine learning based joint resource scheduling” (SG13-TD379/WP4)\r\n\r\nThe following deterministic networking related draft Recommendations were updated at the meeting.\r\n\r\n-\tY.det-qos-intwk-wan: Requirements and framework of deterministic QoS interworking mechanism in wide area network for IMT-2020 and beyond  (SG13-TD411/WP4)\r\n\r\n-\tY.qos-sre-rf: Requirements and framework for service rates estimation with packet metadata for stateless admission control (SG13-TD412/WP4)\r\n\r\nITU-T SG13 Working Party 4/13 is looking forward to continuing collaboration with IETF DetNet WG and IEEE 802.1 TSN TG in the context of deterministic networking aspects.",
+   "cc_contacts": "<redacted>",
+   "deadline": null,
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/81/"
+   ],
+   "id": 2147,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/2147/",
+   "response_contacts": "<redacted>",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [],
+   "technical_contacts": "<redacted>",
+   "title": "LS on deterministic networking work in Q6/WP4 of ITU-T SG13",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/1962/"
+   ]
+  }
+ ]
+}

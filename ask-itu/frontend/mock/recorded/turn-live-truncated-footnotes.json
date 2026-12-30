@@ -1,0 +1,659 @@
+[
+ {
+  "type": "meta",
+  "data": {
+   "seq": 0,
+   "t_ms": 0.1,
+   "turn_id": "2c0c3463d0474148",
+   "mode": "LIVE",
+   "model": "stub-model",
+   "prompt": "SCENARIO=truncated What do the footnotes of 3 300-3 600 MHz say?",
+   "prompt_id": null,
+   "replay": null
+  }
+ },
+ {
+  "type": "status",
+  "data": {
+   "seq": 1,
+   "t_ms": 0.2,
+   "level": "info",
+   "source": "LLM",
+   "code": "LLM_ROUND",
+   "message": "The model is reading the question and choosing tools."
+  }
+ },
+ {
+  "type": "tool_start",
+  "data": {
+   "seq": 2,
+   "t_ms": 2.1,
+   "call_id": "c1",
+   "tool": "resolve_rr_footnote",
+   "suite": "B",
+   "arguments": {
+    "footnote_ids": [
+     "5.149",
+     "5.282",
+     "5.429",
+     "5.429A",
+     "5.429B",
+     "5.429C",
+     "5.429D",
+     "5.429E",
+     "5.429F",
+     "5.429G",
+     "5.430",
+     "5.430A",
+     "5.431",
+     "5.431A",
+     "5.431B"
+    ]
+   },
+   "initiated_by": "llm"
+  }
+ },
+ {
+  "type": "tool_result",
+  "data": {
+   "seq": 3,
+   "t_ms": 8.2,
+   "call_id": "c1",
+   "tool": "resolve_rr_footnote",
+   "suite": "B",
+   "latency_ms": 5.22,
+   "is_error": false,
+   "cache_status": "LOCAL_CORPUS",
+   "verification_status": "VERIFIED_EXACT",
+   "truncated": true,
+   "envelope_bytes": 13065,
+   "envelope": {
+    "data": {
+     "footnotes": [
+      {
+       "anchor": "RR 5.149",
+       "footnote_id": "5.149",
+       "found": true,
+       "verbatim_text": "In making assignments to stations of other services to which the bands: 13 360-13 410 kHz, 25 550-25 670 kHz, 37.5-38.25 MHz, 73-74.6 MHz in Regions 1 and 3, 150.05-153 MHz in Region 1, 322-328.6 MHz, 406.1-410 MHz, 608-614 MHz in Regions 1 and 3, 1 330-1 400 MHz, 1 610.6-1 613.8 MHz, 1 660-1 670 MHz, 1 718.8-1 722.2 MHz, 2 655-2 690 MHz, 3 260-3 267 MHz, 3 332-3 339 MHz, 3 345.8-3 352.5 MHz, 4 825-4 835 MHz, 4 950-4 990 MHz, 4 990-5 000 MHz, 6 650-6 675.2 MHz, 10.6-10.68 GHz, 14.47-14.5 GHz, 22.01-22.21 GHz, 22.21-22.5 GHz, 22.81-22.86 GHz, 23.07-23.12 GHz, 31.2-31.3 GHz, 31.5-31.8 GHz in Regions 1 and 3, 36.43-36.5 GHz, 42.5-43.5 GHz, 48.94-49.04 GHz, 76-86 GHz, 92-94 GHz, 94.1-100 GHz, 102-109.5 GHz, 111.8-114.25 GHz, 128.33-128.59 GHz, 129.23-129.49 GHz, 130-134 GHz, 136-148.5 GHz, 151.5-158.5 GHz, 168.59-168.93 GHz, 171.11-171.45 GHz, 172.31-172.65 GHz, 173.52-173.85 GHz, 195.75-196.15 GHz, 209-226 GHz, 241-250 GHz, 252-275 GHz are allocated, administrations are urged to take all practicable steps to protect the radio astronomy service from harmful interference. Emissions from spaceborne or airborne stations can be particularly serious sources of interference to the radio astronomy service (see Nos. 4.5 and 4.6 and Article 29). (WRC-07)",
+       "wrc_tag": "WRC-07",
+       "lead_in": null,
+       "countries": [],
+       "cross_references": {
+        "provisions": [
+         {
+          "reference": "No. 4.5",
+          "in_corpus": false,
+          "note": "referenced, text not in the v1 corpus"
+         },
+         {
+          "reference": "No. 4.6",
+          "in_corpus": false,
+          "note": "referenced, text not in the v1 corpus"
+         }
+        ],
+        "articles": [
+         {
+          "reference": "Article 29",
+          "in_corpus": false,
+          "note": "referenced, text not in the v1 corpus"
+         }
+        ]
+       },
+       "page_note": null,
+       "source_page": "RR5-29",
+       "pdf_page": 73,
+       "edition": "2024",
+       "appears_in": [
+        {
+         "anchor": "RR Art.5 3300-3400 MHz R1",
+         "region": "1",
+         "attached_to": "band"
+        },
+        {
+         "anchor": "RR Art.5 3300-3400 MHz R2",
+         "region": "2",
+         "attached_to": "band"
+        },
+        {
+         "anchor": "RR Art.5 3300-3400 MHz R3",
+         "region": "3",
+         "attached_to": "band"
+        }
+       ]
+      },
+      {
+       "anchor": "RR 5.282",
+       "footnote_id": "5.282",
+       "found": true,
+       "verbatim_text": "In the bands 435-438 MHz, 1 260-1 270 MHz, 2 400-2 450 MHz, 3 400-3 410 MHz (in Regions 2 and 3 only) and 5 650-5 670 MHz, the amateur-satellite service may operate subject to not causing harmful interference to other services operating in accordance with the Table (see No. 5.43). Administrations authorizing such use shall ensure that any harmful interference caused by emissions from a station in the amateur-satellite service is immediately eliminated in accordance with the provisions of No. 25.11. The use of the bands 1 260-1 270 MHz and 5 650-5 670 MHz by the amateur-satellite service is limited to the Earth-to-space direction.",
+       "wrc_tag": null,
+       "lead_in": null,
+       "countries": [],
+       "cross_references": {
+        "provisions": [
+         {
+          "reference": "No. 5.43",
+          "in_corpus": false,
+          "note": "referenced, text not in the v1 corpus"
+         },
+         {
+          "reference": "No. 25.11",
+          "in_corpus": false,
+          "note": "referenced, text not in the v1 corpus"
+         }
+        ]
+       },
+       "page_note": null,
+       "source_page": "RR5-60",
+       "pdf_page": 104,
+       "edition": "2024",
+       "appears_in": [
+        {
+         "anchor": "RR Art.5 3400-3500 MHz R2",
+         "region": "2",
+         "attached_to": "band"
+        },
+        {
+         "anchor": "RR Art.5 3400-3500 MHz R3",
+         "region": "3",
+         "attached_to": "band"
+        }
+       ]
+      },
+      {
+       "anchor": "RR 5.429",
+       "footnote_id": "5.429",
+       "found": true,
+       "verbatim_text": "Additional allocation: in Saudi Arabia, Bahrain, Bangladesh, Benin, Brunei Darussalam, Cambodia, Cameroon, China, Congo (Rep. of the), Korea (Rep. of), Côte d'Ivoire, Djibouti, Egypt, the United Arab Emirates, India, Indonesia, Iran (Islamic Republic of), Iraq, Japan, Jordan, Kenya, Kuwait, Lao P.D.R., Lebanon, Libya, Malaysia, Mongolia, Myanmar, New Zealand, Oman, Uganda, Pakistan, Palestine*, Qatar, the Syrian Arab Republic, the Dem. Rep. of the Congo, the Dem. People’s Rep. of Korea, Singapore, Somalia, Sudan, Thailand, Viet Nam and Yemen, the frequency band 3 300-3 400 MHz is also allocated to the fixed and mobile services on a primary basis. Mongolia, New Zealand and the countries bordering the Mediterranean shall not claim protection for their fixed and mobile services from the radiolocation service. (WRC-23)",
+       "wrc_tag": "WRC-23",
+       "lead_in": "Additional allocation",
+       "countries": [
+        "Saudi Arabia",
+        "Bahrain",
+        "Bangladesh",
+        "Benin",
+        "Brunei Darussalam",
+        "Cambodia",
+        "Cameroon",
+        "China",
+        "Congo (Rep. of the)",
+        "Korea (Rep. of)",
+        "Côte d'Ivoire",
+        "Djibouti",
+        "Egypt",
+        "United Arab Emirates",
+        "India",
+        "Indonesia",
+        "Iran (Islamic Republic of)",
+        "Iraq",
+        "Japan",
+        "Jordan",
+        "Kenya",
+        "Kuwait",
+        "Lao P.D.R.",
+        "Lebanon",
+        "Libya",
+        "Malaysia",
+        "Mongolia",
+        "Myanmar",
+        "New Zealand",
+        "Oman",
+        "Uganda",
+        "Pakistan",
+        "Palestine",
+        "Qatar",
+        "Syrian Arab Republic",
+        "Dem. Rep. of the Congo",
+        "Dem. People’s Rep. of Korea",
+        "Singapore",
+        "Somalia",
+        "Sudan",
+        "Thailand",
+        "Viet Nam",
+        "Yemen"
+       ],
+       "cross_references": {},
+       "page_note": "Pursuant to Resolution 99 (Rev. Dubai, 2018) of the Plenipotentiary Conference, and taking into account the Israeli-Palestinian Interim Agreement of 28 September 1995.",
+       "source_page": "RR5-92",
+       "pdf_page": 136,
+       "edition": "2024",
+       "appears_in": [
+        {
+         "anchor": "RR Art.5 3300-3400 MHz R1",
+         "region": "1",
+         "attached_to": "band"
+        },
+        {
+         "anchor": "RR Art.5 3300-3400 MHz R3",
+         "region": "3",
+         "attached_to": "band"
+        }
+       ]
+      },
+      {
+       "anchor": "RR 5.429A",
+       "footnote_id": "5.429A",
+       "found": true,
+       "verbatim_text": "Additional allocation: in Angola, Botswana, Burkina Faso, Burundi, Cabo Verde, Central African Republic, Comoros, Djibouti, Eritrea, Eswatini, Ethiopia, Gambia, Ghana, Guinea, Guinea-Bissau, Equatorial Guinea, Lesotho, Liberia, Madagascar, Malawi, Mauritius, Mauritania, Mozambique, Namibia, Niger, Nigeria, Palestine*, the Dem. Rep. of the Congo, Rwanda, Sao Tomé and Principe, Senegal, Seychelles, Sierra Leone, Somalia, South Sudan, South Africa, Tanzania, Chad, Togo, Zambia and Zimbabwe, the frequency band 3 300-3 400 MHz is allocated to the mobile, except aeronautical mobile, service on a primary basis. Stations in the mobile service operating in the frequency band 3 300-3 400 MHz shall not cause harmful interference to, or claim protection from, stations operating in the radiolocation service. (WRC-23)",
+       "wrc_tag": "WRC-23",
+       "lead_in": "Additional allocation",
+       "countries": [
+        "Angola",
+        "Botswana",
+        "Burkina Faso",
+        "Burundi",
+        "Cabo Verde",
+        "Central African Republic",
+        "Comoros",
+        "Djibouti",
+        "Eritrea",
+        "Eswatini",
+        "Ethiopia",
+        "Gambia",
+        "Ghana",
+        "Guinea",
+        "Guinea-Bissau",
+        "Equatorial Guinea",
+        "Lesotho",
+        "Liberia",
+        "Madagascar",
+        "Malawi",
+        "Mauritius",
+        "Mauritania",
+        "Mozambique",
+        "Namibia",
+        "Niger",
+        "Nigeria",
+        "Palestine",
+        "Dem. Rep. of the Congo",
+        "Rwanda",
+        "Sao Tomé and Principe",
+        "Senegal",
+        "Seychelles",
+        "Sierra Leone",
+        "Somalia",
+        "South Sudan",
+        "South Africa",
+        "Tanzania",
+        "Chad",
+        "Togo",
+        "Zambia",
+        "Zimbabwe"
+       ],
+       "cross_references": {},
+       "page_note": "Pursuant to Resolution 99 (Rev. Dubai, 2018) of the Plenipotentiary Conference, and taking into account the Israeli-Palestinian Interim Agreement of 28 September 1995.",
+       "source_page": "RR5-92",
+       "pdf_page": 136,
+       "edition": "2024",
+       "appears_in": [
+        {
+         "anchor": "RR Art.5 3300-3400 MHz R1",
+         "region": "1",
+         "attached_to": "band"
+        }
+       ]
+      },
+      {
+       "anchor": "RR 5.429B",
+       "footnote_id": "5.429B",
+       "found": true,
+       "verbatim_text": "In the following countries of Region 1: Angola, Benin, Botswana, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Comoros, Congo (Rep. of the), Côte d’Ivoire, Djibouti, Egypt, Eritrea, Eswatini, Ethiopia, Gambia, Ghana, Guinea, Guinea-Bissau, Equatorial Guinea, Kenya, Lesotho, Liberia, Madagascar, Malawi, Mauritius, Mauritania, Mongolia, Mozambique, Namibia, Niger, Nigeria, Uganda, the Dem. Rep. of the Congo, Rwanda, Sao Tome and Principe, Senegal, Seychelles, Sierra Leone, Somalia, Sudan, South Sudan, South Africa, Tanzania, Chad, Togo, Zambia and Zimbabwe, the frequency band 3 300-3 400 MHz is identified for the implementation of International Mobile Telecommunications (IMT). The use of this frequency band shall be in accordance with Resolution 223 (Rev.WRC-23). The use of the frequency band 3 300-3 400 MHz by IMT stations in the mobile service shall not cause harmful interference to, or claim protection from, systems in the radiolocation service, and administrations wishing to implement IMT shall obtain the agreement of neighbouring countries to protect operations within the radiolocation service. This identification does not preclude the use of this frequency band by any application of the services to which it is allocated and does not establish priority in the Radio Regulations. (WRC-23)",
+       "wrc_tag": "WRC-23",
+       "lead_in": null,
+       "countries": [
+        "Angola",
+        "Benin",
+        "Botswana",
+        "Burkina Faso",
+        "Burundi",
+        "Cabo Verde",
+        "Cameroon",
+        "Central African Republic",
+        "Comoros",
+        "Congo (Rep. of the)",
+        "Côte d’Ivoire",
+        "Djibouti",
+        "Egypt",
+        "Eritrea",
+        "Eswatini",
+        "Ethiopia",
+        "Gambia",
+        "Ghana",
+        "Guinea",
+        "Guinea-Bissau",
+        "Equatorial Guinea",
+        "Kenya",
+        "Lesotho",
+        "Liberia",
+        "Madagascar",
+        "Malawi",
+        "Mauritius",
+        "Mauritania",
+        "Mongolia",
+        "Mozambique",
+        "Namibia",
+        "Niger",
+        "Nigeria",
+        "Uganda",
+        "Dem. Rep. of the Congo",
+        "Rwanda",
+        "Sao Tome and Principe",
+        "Senegal",
+        "Seychelles",
+        "Sierra Leone",
+        "Somalia",
+        "Sudan",
+        "South Sudan",
+        "South Africa",
+        "Tanzania",
+        "Chad",
+        "Togo",
+        "Zambia",
+        "Zimbabwe"
+       ],
+       "cross_references": {
+        "resolutions": [
+         {
+          "reference": "Resolution 223 (Rev.WRC-23)",
+          "in_corpus": false,
+          "note": "referenced, text not in the v1 corpus"
+         }
+        ]
+       },
+       "page_note": null,
+       "source_page": "RR5-92",
+       "pdf_page": 136,
+       "edition": "2024",
+       "appears_in": [
+        {
+         "anchor": "RR Art.5 3300-3400 MHz R1",
+         "region": "1",
+         "attached_to": "band"
+        }
+       ]
+      },
+      {
+       "anchor": "RR 5.429C",
+       "footnote_id": "5.429C",
+       "found": true,
+       "verbatim_text": "Different category of service: in Argentina, Brazil, Cuba, the Dominican Republic, Guatemala, Mexico, Paraguay and Uruguay, the frequency band 3 300-3 400 MHz is allocated to the fixed service on a primary basis. Stations in the fixed service operating in the frequency band 3 300-3 400 MHz shall not cause harmful interference to, or claim protection from, stations operating in the radiolocation service. (WRC-23)",
+       "wrc_tag": "WRC-23",
+       "lead_in": "Different category of service",
+       "countries": [
+        "Argentina",
+        "Brazil",
+        "Cuba",
+        "Dominican Republic",
+        "Guatemala",
+        "Mexico",
+        "Paraguay",
+        "Uruguay"
+       ],
+       "cross_references": {},
+       "page_note": null,
+       "source_page": "RR5-92",
+       "pdf_page": 136,
+       "edition": "2024",
+       "appears_in": [
+        {
+         "anchor": "RR Art.5 3300-3400 MHz R2",
+         "region": "2",
+         "attached_to": "band"
+        }
+       ]
+      },
+      {
+       "anchor": "RR 5.429D",
+       "footnote_id": "5.429D",
+       "found": true,
+       "verbatim_text": "In Region 2, the use of the mobile, except aeronautical mobile, service in the frequency band 3 300-3 400 MHz is identified for the implementation of International Mobile Telecommunications (IMT). Such use shall be in accordance with Resolution 223 (Rev.WRC-23). The use of the frequency band 3 300-3 400 MHz by IMT stations in the mobile service shall not cause harmful interference to, or claim protection from, systems in the radiolocation service, and administrations wishing to implement IMT shall obtain the agreement of neighbouring countries to protect operations within the radiolocation service. This identification does not preclude the use of this frequency band by any application of the services to which it is allocated and does not establish priority in the Radio Regulations. (WRC-23)",
+       "wrc_tag": "WRC-23",
+       "lead_in": null,
+       "countries": [],
+       "cross_references": {
+        "resolutions": [
+         {
+          "reference": "Resolution 223 (Rev.WRC-23)",
+          "in_corpus": false,
+          "note": "referenced, text not in the v1 corpus"
+         }
+        ]
+       },
+       "page_note": null,
+       "source_page": "RR5-92",
+       "pdf_page": 136,
+       "edition": "2024",
+       "appears_in": [
+        {
+         "anchor": "RR Art.5 3300-3400 MHz R2",
+         "region": "2",
+         "attached_to": "band"
+        }
+       ]
+      },
+      {
+       "anchor": "RR 5.429E",
+       "footnote_id": "5.429E",
+       "found": true,
+       "verbatim_text": "Additional allocation: in Papua New Guinea, the frequency band 3 300-3 400 MHz is allocated to the mobile, except aeronautical mobile, service on a primary basis. Stations in the mobile service operating in the frequency band 3 300-3 400 MHz shall not cause harmful interference to, or claim protection from, stations operating in the radiolocation service. (WRC-15)",
+       "wrc_tag": "WRC-15",
+       "lead_in": "Additional allocation",
+       "countries": [
+        "Papua New Guinea"
+       ],
+       "cross_references": {},
+       "page_note": null,
+       "source_page": "RR5-92",
+       "pdf_page": 136,
+       "edition": "2024",
+       "appears_in": [
+        {
+         "anchor": "RR Art.5 3300-3400 MHz R3",
+         "region": "3",
+         "attached_to": "band"
+        }
+       ]
+      }
+     ],
+     "found_count": 15,
+     "requested_count": 15,
+     "omitted_footnote_ids": [
+      "5.429F",
+      "5.429G",
+      "5.430",
+      "5.430A",
+      "5.431",
+      "5.431A",
+      "5.431B"
+     ]
+    },
+    "truncated": true,
+    "total_available": 15,
+    "provenance": {
+     "source_system": "ITU_RR_2024",
+     "document_or_endpoint": "Radio Regulations, Edition of 2024, Volume 1, Article 5",
+     "edition_or_fetched_utc": "2024",
+     "exact_anchors": [
+      "RR 5.149",
+      "RR 5.282",
+      "RR 5.429",
+      "RR 5.429A",
+      "RR 5.429B",
+      "RR 5.429C",
+      "RR 5.429D",
+      "RR 5.429E",
+      "RR Art.5 3300-3400 MHz R1",
+      "RR Art.5 3300-3400 MHz R2",
+      "RR Art.5 3300-3400 MHz R3",
+      "RR Art.5 3400-3500 MHz R2",
+      "RR Art.5 3400-3500 MHz R3",
+      "RR5-29",
+      "RR5-60",
+      "RR5-92",
+      "https://www.itu.int/pub/R-REG-RR-2024"
+     ],
+     "cache_status": "LOCAL_CORPUS",
+     "verification_status": "VERIFIED_EXACT"
+    },
+    "notices": [
+     "Truncated `footnotes`: kept 8 of 15 records to stay under 16384 bytes. Not returned: 5.429F, 5.429G, 5.430, 5.430A, 5.431, 5.431A, 5.431B. Call resolve_rr_footnote again with these numbers."
+    ],
+    "error": null
+   }
+  }
+ },
+ {
+  "type": "status",
+  "data": {
+   "seq": 4,
+   "t_ms": 8.4,
+   "level": "info",
+   "source": "LLM",
+   "code": "LLM_ROUND",
+   "message": "The model is reading 1 tool result(s)."
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 5,
+   "t_ms": 10.8,
+   "text": "### Stub answer\n\n- The tool result carries the "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 6,
+   "t_ms": 19.0,
+   "text": "record RR 5.149 [[RR 5.149]].\n- The tool result "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 7,
+   "t_ms": 27.2,
+   "text": "carries the record RR 5.282 [[RR 5.282]].\n- The "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 8,
+   "t_ms": 35.4,
+   "text": "tool result carries the record RR 5.429 [[RR "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 9,
+   "t_ms": 43.7,
+   "text": "5.429]].\n- The tool result carries the record RR "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 10,
+   "t_ms": 51.9,
+   "text": "5.429A [[RR 5.429A]].\n- The tool result carries "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 11,
+   "t_ms": 60.1,
+   "text": "the record RR 5.429B [[RR 5.429B]].\n- The tool "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 12,
+   "t_ms": 68.5,
+   "text": "result carries the record RR 5.429C [[RR "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 13,
+   "t_ms": 76.7,
+   "text": "5.429C]].\n\nNo figure is stated without a "
+  }
+ },
+ {
+  "type": "answer_token",
+  "data": {
+   "seq": 14,
+   "t_ms": 84.9,
+   "text": "citation."
+  }
+ },
+ {
+  "type": "citations",
+  "data": {
+   "seq": 15,
+   "t_ms": 93.2,
+   "validated": true,
+   "anchors": [
+    {
+     "anchor": "RR 5.149",
+     "call_id": "c1",
+     "tool": "resolve_rr_footnote",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    },
+    {
+     "anchor": "RR 5.282",
+     "call_id": "c1",
+     "tool": "resolve_rr_footnote",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    },
+    {
+     "anchor": "RR 5.429",
+     "call_id": "c1",
+     "tool": "resolve_rr_footnote",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    },
+    {
+     "anchor": "RR 5.429A",
+     "call_id": "c1",
+     "tool": "resolve_rr_footnote",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    },
+    {
+     "anchor": "RR 5.429B",
+     "call_id": "c1",
+     "tool": "resolve_rr_footnote",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    },
+    {
+     "anchor": "RR 5.429C",
+     "call_id": "c1",
+     "tool": "resolve_rr_footnote",
+     "source_url": "https://www.itu.int/pub/R-REG-RR-2024"
+    }
+   ],
+   "unanchored": [],
+   "removed": []
+  }
+ },
+ {
+  "type": "done",
+  "data": {
+   "seq": 16,
+   "t_ms": 93.3,
+   "turn_id": "2c0c3463d0474148",
+   "mode": "LIVE",
+   "tool_calls": 1,
+   "total_ms": 93.3,
+   "usage": {
+    "input_tokens": 2700,
+    "output_tokens": 700
+   }
+  }
+ }
+]

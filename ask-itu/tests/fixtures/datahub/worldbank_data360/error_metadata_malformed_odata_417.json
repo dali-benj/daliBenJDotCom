@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "POST",
+  "url": "https://data360api.worldbank.org/data360/metadata",
+  "json_body": {
+   "query": "&$filter=series_description/idno eqq 'IT_NET_USER'"
+  }
+ },
+ "status": 417,
+ "content_type": "application/json; charset=utf-8",
+ "recorded_utc": "2026-12-29T20:08:13Z",
+ "body_json": {
+  "code": "417",
+  "message": "The remote server returned an error: (400) Bad Request."
+ }
+}

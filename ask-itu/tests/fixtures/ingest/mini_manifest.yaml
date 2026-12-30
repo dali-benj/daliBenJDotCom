@@ -1,0 +1,237 @@
+# Cut-down manifest for tests/test_ingest_build.py. Editions and statuses are copied from
+# corpus_manifest.yaml (ITU pages, 2026-12-29); file names and hashes are placeholders.
+
+manifest_version: 1
+status_checked_utc: '2026-12-29'
+
+radio_regulations:
+  edition: '2024'
+  title: Radio Regulations - Volume 1 - Articles - Edition of 2024
+  landing_url: https://www.itu.int/pub/R-REG-RR-2024
+  zip_url: https://www.itu.int/dms_pub/itu-r/opb/reg/R-REG-RR-2024-ZPF-E.zip
+  zip_file: rr.zip
+  zip_sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+  member_file: rr-vol-1.pdf
+  pdf_sha256: '1111111111111111111111111111111111111111111111111111111111111111'
+  slice:
+    start_mhz: 3300
+    end_mhz: 3800
+
+documents:
+
+  - doc_id: ITU-T Y.3102
+    sector: ITU-T
+    node_kind: recommendation
+    title: Framework of the IMT-2020 network
+    status: In Force
+    in_force_edition: Y.3102 (05/18)
+    edition_date: 2018-05
+    source_url: https://www.itu.int/rec/T-REC-Y.3102
+    pdf_url: https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-Y.3102-201805-I!!PDF-E&type=items
+    local_file: T-REC-Y.3102-201805-I.pdf
+    sha256: '2222222222222222222222222222222222222222222222222222222222222222'
+    editions:
+      - label: Y.3102 (05/18)
+        date: 2018-05
+        status: In Force
+        cite_as: '2018'
+        edition_id: T-REC-Y.3102-201805-I
+
+  - doc_id: ITU-T Y.3150
+    sector: ITU-T
+    node_kind: recommendation
+    title: High-level technical characteristics of network softwarization for IMT-2020
+    status: In Force
+    in_force_edition: Y.3150 (09/20)
+    edition_date: 2020-09
+    source_url: https://www.itu.int/rec/T-REC-Y.3150
+    pdf_url: https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-Y.3150-202009-I!!PDF-E&type=items
+    local_file: T-REC-Y.3150-202009-I.pdf
+    sha256: '3333333333333333333333333333333333333333333333333333333333333333'
+    editions:
+      - label: Y.3150 (09/20)
+        date: 2020-09
+        status: In Force
+        cite_as: '2020'
+        edition_id: T-REC-Y.3150-202009-I
+      - label: Y.3150 (01/18)
+        date: 2018-01
+        status: Superseded
+        cite_as: '2018'
+        edition_id: T-REC-Y.3150-201801-S
+
+reference_only:
+
+  - doc_id: ITU-R M.2083
+    sector: ITU-R
+    node_kind: recommendation
+    title: IMT Vision - Framework and overall objectives of the future development of IMT for 2020 and beyond
+    status: In Force
+    in_force_edition: M.2083-0 (09/2015)
+    edition_date: 2015-09
+    source_url: https://www.itu.int/rec/R-REC-M.2083
+    editions:
+      - label: M.2083-0 (09/2015)
+        date: 2015-09
+        status: In Force
+        cite_as: M.2083-0
+        edition_id: R-REC-M.2083-0-201509-I
+      - label: M.5/BL/22 (09/2015)
+        date: 2015-09
+        status: Pre-published
+        edition_id: R-REC-M.2083-0-201509-P
+
+  - doc_id: ITU-R M.2150
+    sector: ITU-R
+    node_kind: recommendation
+    title: Detailed specifications of the terrestrial radio interfaces of International Mobile Telecommunications-2020 (IMT-2020)
+    status: In Force
+    in_force_edition: M.2150-3 (02/2026)
+    edition_date: 2026-02
+    source_url: https://www.itu.int/rec/R-REC-M.2150
+    editions:
+      - label: M.2150-3 (02/2026)
+        date: 2026-02
+        status: In Force
+        cite_as: M.2150-3
+        edition_id: R-REC-M.2150-3-202602-I
+      - label: M.2150-2 (12/2023)
+        date: 2023-12
+        status: Superseded
+        cite_as: M.2150-2
+        edition_id: R-REC-M.2150-2-202312-S
+
+  - doc_id: ITU-R Report M.2039
+    sector: ITU-R
+    node_kind: report
+    title: Characteristics of terrestrial IMT-2000 systems for frequency sharing/interference analyses
+    status: In Force
+    in_force_edition: M.2039-4 (12/2025)
+    edition_date: 2025-12
+    source_url: https://www.itu.int/pub/R-REP-M.2039
+    editions:
+      - label: M.2039-4 (12/2025)
+        date: 2025-12
+        status: In Force
+        cite_as: M.2039-4
+      - label: M.2039-3 (2014)
+        date: '2014'
+        status: Superseded
+        cite_as: M.2039-3
+
+  - doc_id: ITU-T G.7702
+    sector: ITU-T
+    node_kind: recommendation
+    title: Architecture for SDN control of transport networks
+    status: In Force
+    in_force_edition: G.7702 (04/22)
+    edition_date: 2022-04
+    source_url: https://www.itu.int/rec/T-REC-G.7702
+    editions:
+      - label: G.7702 (04/22)
+        date: 2022-04
+        status: In Force
+        cite_as: '2022'
+        edition_id: T-REC-G.7702-202204-I
+      - label: G.7702 (2022) Amendment 2 (08/26)
+        date: 2026-08
+        status: In Force (prepublished)
+        cite_as: 2022 Amd.2
+        component: Amd2
+        edition_id: T-REC-G.7702-202608-P!Amd2
+      - label: G.7702 (03/18)
+        date: 2018-03
+        status: Superseded
+        cite_as: '2018'
+        edition_id: T-REC-G.7702-201803-S
+
+  - doc_id: ITU-T Y.3011
+    sector: ITU-T
+    node_kind: recommendation
+    title: Framework of network virtualization for future networks
+    status: In Force
+    in_force_edition: Y.3011 (01/12)
+    edition_date: 2012-01
+    source_url: https://www.itu.int/rec/T-REC-Y.3011
+    editions:
+      - label: Y.3011 (01/12)
+        date: 2012-01
+        status: In Force
+        cite_as: '2012'
+        edition_id: T-REC-Y.3011-201201-I
+
+  - doc_id: ITU-T Y.3100
+    sector: ITU-T
+    node_kind: recommendation
+    title: Terms and definitions for IMT-2020 network
+    status: In Force
+    in_force_edition: Y.3100 (09/17)
+    edition_date: 2017-09
+    source_url: https://www.itu.int/rec/T-REC-Y.3100
+    editions:
+      - label: Y.3100 (09/17)
+        date: 2017-09
+        status: In Force
+        cite_as: '2017'
+        edition_id: T-REC-Y.3100-201709-I
+      - label: Y.3100 (2017) Corrigendum 1 (04/18)
+        date: 2018-04
+        status: In Force
+        cite_as: 2017 Cor.1
+        component: Cor1
+        edition_id: T-REC-Y.3100-201804-I!Cor1
+
+  - doc_id: ITU-T Y.3112
+    sector: ITU-T
+    node_kind: recommendation
+    title: Framework for the support of network slicing in the IMT-2020 network
+    status: In Force
+    in_force_edition: Y.3112 (12/18)
+    edition_date: 2018-12
+    source_url: https://www.itu.int/rec/T-REC-Y.3112
+    editions:
+      - label: Y.3112 (12/18)
+        date: 2018-12
+        status: In Force
+        cite_as: 2018-12
+        edition_id: T-REC-Y.3112-201812-I
+      - label: Y.3112 (05/18)
+        date: 2018-05
+        status: Superseded
+        cite_as: 2018-05
+        edition_id: T-REC-Y.3112-201805-S
+        title: Framework for the support of multiple network slicing
+
+  - doc_id: ITU-T Y.4406
+    sector: ITU-T
+    node_kind: recommendation
+    title: Functional requirements and architecture of the NGN for applications and services using tag-based identification
+    status: In Force
+    in_force_edition: Y.4406/Y.2016 (08/09)
+    edition_date: 2009-08
+    source_url: https://www.itu.int/rec/T-REC-Y.4406
+    aliases:
+      - ITU-T Y.2016
+    editions:
+      - label: Y.4406/Y.2016 (08/09)
+        date: 2009-08
+        status: In Force
+        cite_as: '2009'
+        edition_id: T-REC-Y.4406-200908-I
+
+  - doc_id: 3GPP TS 22.261
+    sector: External
+    node_kind: external
+    title: Service requirements for next generation new services and markets
+    status: External
+    publisher: 3GPP
+
+  - doc_id: ITU-T Y Suppl. 44
+    sector: External
+    node_kind: external
+    title: Standardization and open source activities related to network softwarization of IMT-2020
+    status: External
+    publisher: ITU-T (not a Recommendation)
+    aliases:
+      - ITU-T Y-Sup.44
+      - ITU-T Y-Suppl.44

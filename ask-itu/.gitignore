@@ -1,0 +1,32 @@
+# Secrets
+.env
+
+# Source PDFs are downloaded by `python -m ingest.fetch_corpus`, never committed
+data/pdfs/
+
+# Writable runtime state (API cache, audit log, replays captured on the host)
+data/runtime/*
+!data/runtime/.gitkeep
+
+# Ingestion build artefacts
+data/corpus.build.db
+data/corpus.build.db-*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+src/web_app/static/
+
+# Session notes and raw research dumps (contain third-party e-mail addresses and ITU text)
+handoff/
+
+# Built corpus: holds verbatim ITU text. Rebuild it with `uv run one-itu-ingest` or copy it to the server.
+data/corpus.db

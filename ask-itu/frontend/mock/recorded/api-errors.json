@@ -1,0 +1,29 @@
+{
+ "prompt_too_long": {
+  "status": 422,
+  "body": {
+   "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "The prompt is longer than 2000 characters.",
+    "details": [
+     {
+      "field": "prompt",
+      "rule": "string_too_long",
+      "message": "String should have at most 2000 characters"
+     }
+    ]
+   }
+  }
+ },
+ "rate_limited": {
+  "status": 429,
+  "retry_after": "60",
+  "body": {
+   "error": {
+    "code": "RATE_LIMITED",
+    "message": "Too many requests. Limit: 10 per 60 s per address.",
+    "retry_after_s": 60
+   }
+  }
+ }
+}

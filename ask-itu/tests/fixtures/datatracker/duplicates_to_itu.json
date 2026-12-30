@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "limit": 3,
+  "next": "/api/v1/liaisons/liaisonstatement/?order_by=-id&to_groups__acronym__istartswith=itu&limit=3&offset=3",
+  "offset": 0,
+  "previous": null,
+  "total_count": 723
+ },
+ "objects": [
+  {
+   "action_holder_contacts": "",
+   "attachments": [],
+   "body": "The IETF has created a new Working Group (WG) on Benchmarking & Performance\r\nMeasurements (BPM) [1] to develop and maintain metrics, methodologies, and\r\nprotocols that can be applied to the quality, performance, reliability, and\r\nscalability of data delivery services and applications running over public or\r\nprivate networks using IETF technologies. The methodologies cover data,\r\ncontrol, and management planes and they apply to hardware, virtualized, and\r\ncontainerized network infrastructure (such as Data Center network fabrics,\r\ncontrollers, routers, and firewalls), including Network Management software\r\nsystems and endpoints in production and lab environments.\r\n\r\nThe BPM WG is the successor of IETF BMWG and IPPM WGs. BPM will thus be the\r\nmain group for generic performance measurement metrics, methodologies, and\r\nprotocols development within the IETF. Refer to [1] for an overview of its\r\ncurrent milestones and topics.\r\n\r\nWe look forward to fruitful collaboration between your group and the new BPM WG\r\non Benchmarking & Performance matters. The BPM WG Chairs would be delighted to\r\npresent the BMP work scope during one of your upcoming meetings.\r\n\r\nThe BPM WG encourages the use of BPM WG mailing list [2] as the most effective\r\nand expedient way of exchanging information, answering questions, and\r\nprogressing any work.\r\n\r\nOPS Area Director: Mohamed Boucadair\r\n\r\nBPM Chairs: <redacted>\r\n\r\n[1] https://datatracker.ietf.org/group/bpm/about/\r\n\r\n[2] https://www.ietf.org/mailman/listinfo/bpm",
+   "cc_contacts": "<redacted>",
+   "deadline": null,
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/2652/"
+   ],
+   "id": 2296,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/2296/",
+   "response_contacts": "<redacted>",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [],
+   "technical_contacts": "<redacted>",
+   "title": "New Working Group (WG) on Benchmarking & Performance Measurements (BPM)",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/84/"
+   ]
+  },
+  {
+   "action_holder_contacts": "",
+   "attachments": [],
+   "body": "The IETF has created a new Working Group (WG) on Benchmarking & Performance Measurements (BPM) [1] to develop and maintain metrics, methodologies, and protocols that can be applied to the quality, performance, reliability, and scalability of data delivery services and applications running over public or private networks using IETF technologies. The methodologies cover data, control, and management planes and they apply to hardware, virtualized, and containerized network infrastructure (such as Data Center network fabrics, controllers, routers, and firewalls), including Network Management software systems and endpoints in production and lab environments.\r\n \r\nThe BPM WG is the successor of IETF BMWG and IPPM WGs. BPM will thus be the main group for generic performance measurement metrics, methodologies, and protocols development within the IETF. Refer to [1] for an overview of its current milestones and topics.\r\n \r\nWe look forward to fruitful collaboration between your group and the new BPM WG on Benchmarking & Performance matters. The BPM WG Chairs would be delighted to present the BMP work scope during one of your upcoming meetings.\r\n \r\nThe BPM WG encourages the use of BPM WG mailing list [2] as the most effective and expedient way of exchanging information, answering questions, and progressing any work.\r\n \r\nOPS Area Director: Mohamed Boucadair\r\n \r\nBPM Chairs: <redacted>\r\n \r\n \r\n[1] https://datatracker.ietf.org/group/bpm/about/\r\n \r\n[2] https://www.ietf.org/mailman/listinfo/bpm",
+   "cc_contacts": "<redacted>",
+   "deadline": null,
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/2652/"
+   ],
+   "id": 2294,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/2294/",
+   "response_contacts": "<redacted>",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [],
+   "technical_contacts": "<redacted>",
+   "title": "New Working Group (WG) on Benchmarking & Performance Measurements (BPM)",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/62/",
+    "/api/v1/group/group/77/",
+    "/api/v1/group/group/81/"
+   ]
+  },
+  {
+   "action_holder_contacts": "",
+   "attachments": [],
+   "body": "The IETF has created a new Working Group (WG) on Benchmarking & Performance Measurements (BPM) [1] to develop and maintain metrics, methodologies, and protocols that can be applied to the quality, performance, reliability, and scalability of data delivery services and applications running over public or private networks using IETF technologies. The methodologies cover data, control, and management planes and they apply to hardware, virtualized, and containerized network infrastructure (such as Data Center network fabrics, controllers, routers, and firewalls), including Network Management software systems and endpoints in production and lab environments.\r\n \r\nThe BPM WG is the successor of IETF BMWG and IPPM WGs. BPM will thus be the main group for generic performance measurement metrics, methodologies, and protocols development within the IETF. Refer to [1] for an overview of its current milestones and topics.\r\n \r\nWe look forward to fruitful collaboration between your group and the new BPM WG on Benchmarking & Performance matters. The BPM WG Chairs would be delighted to present the BMP work scope during one of your upcoming meetings.\r\n \r\nThe BPM WG encourages the use of BPM WG mailing list [2] as the most effective and expedient way of exchanging information, answering questions, and progressing any work.\r\n \r\nOPS Area Director: Mohamed Boucadair\r\n \r\nBPM Chairs: <redacted>\r\n \r\n \r\n[1] https://datatracker.ietf.org/group/bpm/about/\r\n \r\n[2] https://www.ietf.org/mailman/listinfo/bpm",
+   "cc_contacts": "<redacted>",
+   "deadline": null,
+   "from_contact": "<redacted>",
+   "from_groups": [
+    "/api/v1/group/group/2652/"
+   ],
+   "id": 2294,
+   "other_identifiers": "",
+   "purpose": "/api/v1/name/liaisonstatementpurposename/info/",
+   "resource_uri": "/api/v1/liaisons/liaisonstatement/2294/",
+   "response_contacts": "<redacted>",
+   "state": "/api/v1/name/liaisonstatementstate/posted/",
+   "tags": [],
+   "technical_contacts": "<redacted>",
+   "title": "New Working Group (WG) on Benchmarking & Performance Measurements (BPM)",
+   "to_contacts": "<redacted>",
+   "to_groups": [
+    "/api/v1/group/group/62/",
+    "/api/v1/group/group/77/",
+    "/api/v1/group/group/81/"
+   ]
+  }
+ ]
+}

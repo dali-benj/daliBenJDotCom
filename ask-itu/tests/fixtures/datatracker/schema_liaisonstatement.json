@@ -1,0 +1,252 @@
+{
+  "allowed_detail_http_methods": [
+    "get",
+    "post",
+    "put",
+    "delete",
+    "patch"
+  ],
+  "allowed_list_http_methods": [
+    "get",
+    "post",
+    "put",
+    "delete",
+    "patch"
+  ],
+  "default_format": "application/json",
+  "default_limit": 20,
+  "fields": {
+    "action_holder_contacts": {
+      "blank": true,
+      "default": "",
+      "help_text": "Who makes sure action is completed",
+      "nullable": false,
+      "primary_key": false,
+      "readonly": false,
+      "type": "string",
+      "unique": false,
+      "verbose_name": "action holder contacts"
+    },
+    "attachments": {
+      "blank": false,
+      "default": "No default provided.",
+      "help_text": "Many related resources. Can be either a list of URIs or list of individually nested resource data.",
+      "nullable": true,
+      "primary_key": false,
+      "readonly": false,
+      "related_schema": "",
+      "related_type": "to_many",
+      "type": "related",
+      "unique": false,
+      "verbose_name": "attachments"
+    },
+    "body": {
+      "blank": true,
+      "default": "",
+      "help_text": "Unicode string data. Ex: \"Hello World\"",
+      "nullable": false,
+      "primary_key": false,
+      "readonly": false,
+      "type": "string",
+      "unique": false,
+      "verbose_name": "body"
+    },
+    "cc_contacts": {
+      "blank": true,
+      "default": "",
+      "help_text": "Unicode string data. Ex: \"Hello World\"",
+      "nullable": false,
+      "primary_key": false,
+      "readonly": false,
+      "type": "string",
+      "unique": false,
+      "verbose_name": "cc contacts"
+    },
+    "deadline": {
+      "blank": false,
+      "default": "No default provided.",
+      "help_text": "A date as a string. Ex: \"2010-11-10\"",
+      "nullable": true,
+      "primary_key": false,
+      "readonly": false,
+      "type": "date",
+      "unique": false,
+      "verbose_name": "deadline"
+    },
+    "from_contact": {
+      "blank": true,
+      "default": "",
+      "help_text": "Address of the formal sender of the statement",
+      "nullable": false,
+      "primary_key": false,
+      "readonly": false,
+      "type": "string",
+      "unique": false,
+      "verbose_name": "from contact"
+    },
+    "from_groups": {
+      "blank": false,
+      "default": "No default provided.",
+      "help_text": "Many related resources. Can be either a list of URIs or list of individually nested resource data.",
+      "nullable": true,
+      "primary_key": false,
+      "readonly": false,
+      "related_schema": "",
+      "related_type": "to_many",
+      "type": "related",
+      "unique": false,
+      "verbose_name": "from groups"
+    },
+    "id": {
+      "blank": true,
+      "default": "",
+      "help_text": "Integer data. Ex: 2673",
+      "nullable": false,
+      "primary_key": true,
+      "readonly": false,
+      "type": "integer",
+      "unique": true,
+      "verbose_name": "ID"
+    },
+    "other_identifiers": {
+      "blank": false,
+      "default": "",
+      "help_text": "Unicode string data. Ex: \"Hello World\"",
+      "nullable": true,
+      "primary_key": false,
+      "readonly": false,
+      "type": "string",
+      "unique": false,
+      "verbose_name": "other identifiers"
+    },
+    "purpose": {
+      "blank": false,
+      "default": "No default provided.",
+      "help_text": "A single related resource. Can be either a URI or set of nested resource data.",
+      "nullable": false,
+      "primary_key": false,
+      "readonly": false,
+      "related_schema": "",
+      "related_type": "to_one",
+      "type": "related",
+      "unique": false,
+      "verbose_name": "purpose"
+    },
+    "resource_uri": {
+      "blank": false,
+      "default": "No default provided.",
+      "help_text": "Unicode string data. Ex: \"Hello World\"",
+      "nullable": false,
+      "primary_key": false,
+      "readonly": true,
+      "type": "string",
+      "unique": false,
+      "verbose_name": "resource uri"
+    },
+    "response_contacts": {
+      "blank": true,
+      "default": "",
+      "help_text": "Where to send a response",
+      "nullable": false,
+      "primary_key": false,
+      "readonly": false,
+      "type": "string",
+      "unique": false,
+      "verbose_name": "response contacts"
+    },
+    "state": {
+      "blank": false,
+      "default": "No default provided.",
+      "help_text": "A single related resource. Can be either a URI or set of nested resource data.",
+      "nullable": false,
+      "primary_key": false,
+      "readonly": false,
+      "related_schema": "",
+      "related_type": "to_one",
+      "type": "related",
+      "unique": false,
+      "verbose_name": "state"
+    },
+    "tags": {
+      "blank": false,
+      "default": "No default provided.",
+      "help_text": "Many related resources. Can be either a list of URIs or list of individually nested resource data.",
+      "nullable": true,
+      "primary_key": false,
+      "readonly": false,
+      "related_schema": "",
+      "related_type": "to_many",
+      "type": "related",
+      "unique": false,
+      "verbose_name": "tags"
+    },
+    "technical_contacts": {
+      "blank": true,
+      "default": "",
+      "help_text": "Who to contact for clarification",
+      "nullable": false,
+      "primary_key": false,
+      "readonly": false,
+      "type": "string",
+      "unique": false,
+      "verbose_name": "technical contacts"
+    },
+    "title": {
+      "blank": false,
+      "default": "No default provided.",
+      "help_text": "Unicode string data. Ex: \"Hello World\"",
+      "nullable": false,
+      "primary_key": false,
+      "readonly": false,
+      "type": "string",
+      "unique": false,
+      "verbose_name": "title"
+    },
+    "to_contacts": {
+      "blank": false,
+      "default": "No default provided.",
+      "help_text": "Contacts at recipient group",
+      "nullable": false,
+      "primary_key": false,
+      "readonly": false,
+      "type": "string",
+      "unique": false,
+      "verbose_name": "to contacts"
+    },
+    "to_groups": {
+      "blank": false,
+      "default": "No default provided.",
+      "help_text": "Many related resources. Can be either a list of URIs or list of individually nested resource data.",
+      "nullable": true,
+      "primary_key": false,
+      "readonly": false,
+      "related_schema": "",
+      "related_type": "to_many",
+      "type": "related",
+      "unique": false,
+      "verbose_name": "to groups"
+    }
+  },
+  "filtering": {
+    "action_holder_contacts": 1,
+    "attachments": 2,
+    "body": 1,
+    "cc_contacts": 1,
+    "deadline": 1,
+    "from_contact": 1,
+    "from_groups": 2,
+    "id": 1,
+    "other_identifiers": 1,
+    "purpose": 2,
+    "response_contacts": 1,
+    "state": 2,
+    "tags": 2,
+    "technical_contacts": 1,
+    "title": 1,
+    "to_contacts": 1,
+    "to_groups": 2
+  },
+  "ordering": [
+    "id"
+  ]
+}

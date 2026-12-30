@@ -1,0 +1,17 @@
+{
+ "request": {
+  "method": "POST",
+  "url": "https://data360api.worldbank.org/data360/metadata",
+  "json_body": {
+   "query": "&$filter=series_description/idno eq 'NOT_A_REAL_CODE' and series_description/database_id eq 'ITU_DH'"
+  }
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "recorded_utc": "2026-12-29T20:08:15Z",
+ "body_json": {
+  "@odata.context": "https://itsda-dataexp-prd.search.windows.net/indexes('data360-metadata')/$metadata#docs(*)",
+  "@odata.count": 0,
+  "value": []
+ }
+}

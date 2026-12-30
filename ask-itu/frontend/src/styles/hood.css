@@ -1,0 +1,623 @@
+/*
+ * "Under the hood" and the reference check (REQ-UI-002 items 2 and 3, REQ-US-003, REQ-US-004).
+ * Shown only when the visitor switches the technical view on.
+ */
+
+.hood {
+  margin-top: 22px;
+  animation: arrive 220ms ease-out;
+}
+
+.hood__title {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+.hood__lead {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* --- The three steps, in order ----------------------------------------------------------- */
+
+.steps {
+  margin-top: 18px;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  padding: 0 0 22px 44px;
+  counter-increment: step;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.step::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  content: counter(step);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* The line that joins one step to the next. */
+.step::after {
+  position: absolute;
+  top: 32px;
+  bottom: 4px;
+  left: 13px;
+  border-left: 2px solid var(--border);
+  content: "";
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step:last-child::after {
+  display: none;
+}
+
+.step__title {
+  padding-top: 3px;
+  font-size: 16px;
+}
+
+.step > p {
+  max-width: 40em;
+  margin-top: 4px;
+}
+
+.step__total {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.step__total .icon {
+  flex: none;
+  margin-top: 4px;
+  color: var(--emerald);
+}
+
+/* --- One lookup (one MCP tool call) ------------------------------------------------------ */
+
+.lookups {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.lookup {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--white);
+  scroll-margin: 16px;
+}
+
+.lookup:focus {
+  outline: none;
+}
+
+.lookup--selected {
+  border-color: var(--blue-strong);
+  box-shadow: 0 0 0 3px var(--blue-tint);
+}
+
+.lookup--error {
+  border-left: 3px solid var(--crimson);
+}
+
+.lookup > details > summary,
+.ref > details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.lookup > details > summary::-webkit-details-marker,
+.ref > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.lookup > details > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 10px 12px 10px 34px;
+  border-radius: 7px;
+}
+
+/* Disclosure arrow drawn with borders, so it follows the text colour and needs no image. */
+.lookup > details > summary::before {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: 6px 0 0 -20px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  content: "";
+  transform: rotate(-45deg);
+  transition: transform 120ms ease;
+}
+
+.lookup > details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.lookup > details > summary:hover .lookup__action {
+  color: var(--blue-strong-hover);
+}
+
+.lookup__action {
+  color: var(--navy);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.lookup__tool {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lookup__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.lookup__latency {
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.lookup__body {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.lookup__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.lookup__section h5 {
+  margin-bottom: 5px;
+  color: var(--slate);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.lookup__error {
+  padding: 7px 10px;
+  border: 1px solid var(--crimson);
+  border-radius: var(--radius);
+  background: var(--crimson-tint);
+  overflow-wrap: anywhere;
+}
+
+.lookup__note {
+  padding: 6px 10px;
+  border-left: 3px solid var(--border-control);
+  background: var(--slate-tint);
+}
+
+.prov__wrap {
+  overflow-wrap: anywhere;
+}
+
+.anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.anchor {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface-code);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.anchor--highlighted {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.anchor--highlighted a,
+.anchor--highlighted .anchor__jump {
+  color: var(--white);
+}
+
+.anchor__jump {
+  min-height: 22px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--blue-strong);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.notices {
+  padding-left: 16px;
+  list-style: disc;
+}
+
+.lookup__raw {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.lookup__raw details {
+  flex: 1;
+  min-width: 0;
+}
+
+.lookup__raw summary {
+  min-height: 24px;
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lookup__raw .json {
+  margin-top: 6px;
+}
+
+.copy-btn--compact {
+  flex: none;
+}
+
+/* --- Reference check --------------------------------------------------------------------- */
+
+.refcheck {
+  margin-top: 26px;
+  padding: 24px 28px 26px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.refcheck__title {
+  font-size: 18px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.refcheck__lead {
+  max-width: 42em;
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.tally {
+  margin-top: 18px;
+}
+
+.tally__bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.tally__part {
+  flex: 1 1 0;
+  min-width: 6px;
+}
+
+.tally__part--replaced {
+  background: var(--crimson);
+}
+
+.tally__part--inconsistent {
+  background: var(--amber);
+}
+
+.tally__part--unmatched {
+  background: var(--border-control);
+}
+
+.tally__part--current {
+  background: var(--emerald);
+}
+
+.tally__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 8px;
+  font-size: 13.5px;
+}
+
+.tally__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tally__item strong {
+  color: var(--navy);
+}
+
+.tally__item--replaced .icon,
+.ref--replaced > .ref__mark,
+.ref--replaced .ref__verdict {
+  color: var(--crimson);
+}
+
+.tally__item--inconsistent .icon,
+.ref--inconsistent > .ref__mark,
+.ref--inconsistent .ref__verdict {
+  color: var(--amber);
+}
+
+.tally__item--unmatched .icon,
+.ref--unmatched > .ref__mark,
+.ref--unmatched .ref__verdict {
+  color: var(--muted);
+}
+
+.tally__item--current .icon,
+.ref--current > .ref__mark,
+.ref--current .ref__verdict {
+  color: var(--emerald);
+}
+
+.docs {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.doc {
+  scroll-margin: 16px;
+}
+
+.doc:focus {
+  outline: none;
+}
+
+.doc__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.doc--selected > .doc__head {
+  box-shadow: -6px 0 0 var(--white), -9px 0 0 var(--blue-strong);
+}
+
+.doc__id {
+  color: var(--navy);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.doc__title {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+/*
+ * The citations of a document branch off one trunk line. Each row draws its own piece of the
+ * trunk, so the line ends at the last branch instead of running past it.
+ */
+.refs {
+  margin: 4px 0 0 9px;
+}
+
+.ref {
+  position: relative;
+  padding: 7px 0 7px 46px;
+  scroll-margin: 16px;
+}
+
+.ref:focus {
+  outline: none;
+}
+
+.ref::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-left: 2px solid var(--border);
+  content: "";
+}
+
+.ref:last-child::before {
+  bottom: auto;
+  height: 20px;
+}
+
+.ref::after {
+  position: absolute;
+  top: 19px;
+  left: 0;
+  width: 14px;
+  border-top: 2px solid var(--border);
+  content: "";
+}
+
+.ref__mark {
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid currentcolor;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.ref > details > summary {
+  display: block;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.ref > details > summary:hover {
+  background: var(--canvas);
+}
+
+.ref--selected > details > summary {
+  background: var(--blue-tint);
+}
+
+.ref__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  color: var(--slate);
+  font-size: 14.5px;
+}
+
+/* Says that the row opens. The summary element itself tells assistive technology the same. */
+.ref > details > summary .ref__line::after {
+  margin-left: auto;
+  color: var(--blue-strong);
+  content: "Details";
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ref > details[open] > summary .ref__line::after {
+  content: "Hide";
+}
+
+.ref--more > details > summary .ref__line::after {
+  content: "Show";
+}
+
+.ref__target {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.ref__verdict {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ref__sentence {
+  display: block;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.ref__body {
+  display: grid;
+  gap: 10px;
+  margin: 6px 0 4px 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-code);
+  font-size: 13px;
+}
+
+.ref__title {
+  color: var(--slate);
+  font-weight: 600;
+}
+
+.ref__anchor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.refs--nested {
+  margin: 4px 0 0;
+}
+
+.excerpt figcaption {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.excerpt blockquote {
+  padding: 6px 10px;
+  border-left: 3px solid var(--border-control);
+  background: var(--white);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .step {
+    padding-left: 38px;
+  }
+
+  .refcheck {
+    padding: 18px 16px 20px;
+  }
+
+  .ref {
+    padding-left: 44px;
+  }
+
+  /* Label above value: a two-column list leaves the value a column too narrow to read. */
+  .prov {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .prov dd {
+    margin-bottom: 8px;
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "limit": 20,
+    "next": null,
+    "offset": 0,
+    "previous": null,
+    "total_count": 11
+  },
+  "objects": [
+    {
+      "desc": "",
+      "name": "Submitted",
+      "order": 1,
+      "resource_uri": "/api/v1/name/liaisonstatementeventtypename/submitted/",
+      "slug": "submitted",
+      "used": true
+    },
+    {
+      "desc": "",
+      "name": "Modified",
+      "order": 2,
+      "resource_uri": "/api/v1/name/liaisonstatementeventtypename/modified/",
+      "slug": "modified",
+      "used": true
+    },
+    {
+      "desc": "",
+      "name": "Approved",
+      "order": 3,
+      "resource_uri": "/api/v1/name/liaisonstatementeventtypename/approved/",
+      "slug": "approved",
+      "used": true
+    },
+    {
+      "desc": "",
+      "name": "Posted",
+      "order": 4,
+      "resource_uri": "/api/v1/name/liaisonstatementeventtypename/posted/",
+      "slug": "posted",
+      "used": true
+    },
+    {
+      "desc": "",
+      "name": "Killed",
+      "order": 5,
+      "resource_uri": "/api/v1/name/liaisonstatementeventtypename/killed/",
+      "slug": "killed",
+      "used": true
+    },
+    {
+      "desc": "",
+      "name": "Resurrected",
+      "order": 6,
+      "resource_uri": "/api/v1/name/liaisonstatementeventtypename/resurrected/",
+      "slug": "resurrected",
+      "used": true
+    },
+    {
+      "desc": "",
+      "name": "MsgIn",
+      "order": 7,
+      "resource_uri": "/api/v1/name/liaisonstatementeventtypename/msgin/",
+      "slug": "msgin",
+      "used": true
+    },
+    {
+      "desc": "",
+      "name": "MsgOut",
+      "order": 8,
+      "resource_uri": "/api/v1/name/liaisonstatementeventtypename/msgout/",
+      "slug": "msgout",
+      "used": true
+    },
+    {
+      "desc": "",
+      "name": "Comment",
+      "order": 9,
+      "resource_uri": "/api/v1/name/liaisonstatementeventtypename/comment/",
+      "slug": "comment",
+      "used": true
+    },
+    {
+      "desc": "",
+      "name": "Private Comment",
+      "order": 10,
+      "resource_uri": "/api/v1/name/liaisonstatementeventtypename/private_comment/",
+      "slug": "private_comment",
+      "used": true
+    },
+    {
+      "desc": "",
+      "name": "Re-sent",
+      "order": 11,
+      "resource_uri": "/api/v1/name/liaisonstatementeventtypename/resent/",
+      "slug": "resent",
+      "used": true
+    }
+  ]
+}

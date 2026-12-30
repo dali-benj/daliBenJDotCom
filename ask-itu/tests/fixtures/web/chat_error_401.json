@@ -1,0 +1,7 @@
+{
+  "error": {
+    "message": "Incorrect API key provided: sk-test-SECRET-0123456789abcdef. You can find your API key in the provider console.",
+    "type": "invalid_request_error",
+    "code": "invalid_api_key"
+  }
+}

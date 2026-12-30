@@ -1,0 +1,20 @@
+{
+ "request": {
+  "method": "POST",
+  "url": "https://data360api.worldbank.org/data360/searchv2",
+  "json_body": {
+   "search": "internet",
+   "filter": "nonexistent_field eq 'x'",
+   "top": 3
+  }
+ },
+ "status": 400,
+ "content_type": "application/json; charset=utf-8",
+ "recorded_utc": "2026-12-29T20:08:15Z",
+ "body_json": {
+  "error": {
+   "code": "",
+   "message": "Invalid expression: Could not find a property named 'nonexistent_field' on type 'search.document'.\r\nParameter name: $filter"
+  }
+ }
+}

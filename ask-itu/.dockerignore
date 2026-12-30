@@ -1,0 +1,20 @@
+# Keep the build context small and free of secrets, PDFs and local state.
+.env
+.env.*
+!.env.example
+.venv/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.ruff_cache/
+data/
+tests/
+deploy/
+frontend/node_modules/
+frontend/dist/
+src/web_app/static/
+*.md
+!README.md
+
+# Session notes and raw research dumps (contain third-party e-mail addresses and ITU text)
+handoff/

@@ -1,0 +1,18 @@
+{
+  "liaisonstatement": {
+    "list_endpoint": "/api/v1/liaisons/liaisonstatement/",
+    "schema": "/api/v1/liaisons/liaisonstatement/schema/"
+  },
+  "liaisonstatementattachment": {
+    "list_endpoint": "/api/v1/liaisons/liaisonstatementattachment/",
+    "schema": "/api/v1/liaisons/liaisonstatementattachment/schema/"
+  },
+  "liaisonstatementevent": {
+    "list_endpoint": "/api/v1/liaisons/liaisonstatementevent/",
+    "schema": "/api/v1/liaisons/liaisonstatementevent/schema/"
+  },
+  "relatedliaisonstatement": {
+    "list_endpoint": "/api/v1/liaisons/relatedliaisonstatement/",
+    "schema": "/api/v1/liaisons/relatedliaisonstatement/schema/"
+  }
+}
