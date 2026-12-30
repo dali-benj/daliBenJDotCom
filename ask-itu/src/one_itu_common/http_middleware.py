@@ -129,9 +129,14 @@ class RateLimitMiddleware:
         methods: Iterable[str] = ("POST",),
         window_s: float = 60.0,
         limit_direct_clients: bool = False,
+        code: str = "RATE_LIMITED",
+        message: str | None = None,
     ) -> None:
         self.app = app
         self.limiter = SlidingWindowLimiter(limit, window_s)
+        self.code = code
+        # A fixed `message` replaces the default one, which states the limit and the window.
+        self.message = message or f"Too many requests. Limit: {limit} per {int(window_s)} s per address."
         self.paths = tuple(paths)
         self.methods = frozenset(m.upper() for m in methods)
         self.limit_direct_clients = limit_direct_clients
@@ -149,8 +154,8 @@ class RateLimitMiddleware:
                     body = json.dumps(
                         {
                             "error": {
-                                "code": "RATE_LIMITED",
-                                "message": f"Too many requests. Limit: {self.limiter.limit} per {int(self.limiter.window_s)} s per address.",
+                                "code": self.code,
+                                "message": self.message,
                                 "retry_after_s": retry_after,
                             }
                         }
@@ -184,7 +189,7 @@ class SecurityHeadersMiddleware:
     def __init__(self, app, *, csp: str | None = DEFAULT_CSP) -> None:
         self.app = app
         headers = [
-            (b"strict-transport-security", b"max-age=31536000; includeSubDomains"),
+            (b"strict-transport-security", b"max-age=31536000"),
             (b"x-content-type-options", b"nosniff"),
             (b"referrer-policy", b"strict-origin-when-cross-origin"),
             (b"x-frame-options", b"DENY"),

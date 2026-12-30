@@ -244,3 +244,16 @@ def test_rate_limit_key_is_the_last_forwarded_hop_and_is_validated():
     assert normalise_ip("2001:db8:1:2:aaaa:bbbb:cccc:dddd") == normalise_ip("2001:db8:1:2::1") == "2001:db8:1:2::/64"
     assert normalise_ip("::ffff:203.0.113.9") == "203.0.113.9"
     assert normalise_ip("203.0.113.9:51234") == "203.0.113.9"
+
+
+def test_a_day_long_window_frees_a_slot_when_the_oldest_event_is_a_day_old():
+    from one_itu_common.http_middleware import SlidingWindowLimiter
+
+    limiter = SlidingWindowLimiter(limit=2, window_s=86_400.0)
+    assert limiter.check("a", now=0.0) == (True, 0)
+    assert limiter.check("a", now=3_600.0) == (True, 0)
+    allowed, retry_after = limiter.check("a", now=7_200.0)
+    assert not allowed and retry_after == 79_201  # until the first event is 24 hours old
+    assert limiter.check("b", now=7_200.0) == (True, 0)  # another address has its own count
+    assert limiter.check("a", now=86_401.0) == (True, 0)
+    assert limiter.check("a", now=86_402.0)[0] is False  # the second event is still inside the day

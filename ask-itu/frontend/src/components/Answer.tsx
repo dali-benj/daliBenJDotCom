@@ -10,7 +10,7 @@ import type { AppConfig, HeroPrompt } from "../api/types";
 import { hideUnfinishedCitation } from "../markdown/parse";
 import { Markdown } from "../markdown/render";
 import { type GraphTarget, resolveCitation } from "../state/citations";
-import { formatDuration, formatUtc, replayReason, toolAction } from "../state/labels";
+import { formatDuration, formatUtc, formatWait, replayReason, toolAction } from "../state/labels";
 import { isBusy, type TurnState } from "../state/reducer";
 import type { Source } from "../state/sources";
 import { CheckIcon, OctagonIcon, ReplayIcon, WarningIcon } from "./icons";
@@ -194,7 +194,7 @@ export function Answer(props: AnswerProps): JSX.Element {
   };
 
   const answer = busy ? hideUnfinishedCitation(turn.answer) : turn.answer;
-  const retryNote = retryInS > 0 ? ` You can ask again in ${retryInS} s.` : "";
+  const retryNote = retryInS > 0 ? ` You can ask again in ${formatWait(retryInS)}.` : "";
 
   return (
     <article class="result" aria-labelledby="result-title">

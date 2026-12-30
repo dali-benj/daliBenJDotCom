@@ -73,6 +73,7 @@ MAX_STREAMS = 50
 STREAM_RETRY_AFTER_S = 5
 # The read endpoints (config, tools, health) are cheap, so their limit only stops a flood from one address.
 READ_REQUESTS_PER_MINUTE = 120
+DAY_S = 86_400.0
 READ_PATHS = ("/api/config", "/api/tools", "/health")
 # `health` asks the MCP server for its tool list and its own health. The answer is reused for this long.
 HEALTH_CACHE_S = 5.0
@@ -343,8 +344,27 @@ def _add_middleware(app: FastAPI, settings: Settings) -> None:
     app.add_middleware(RootPathMiddleware, root_path=settings.root_path)
     app.add_middleware(RateLimitMiddleware, limit=READ_REQUESTS_PER_MINUTE, paths=READ_PATHS, methods=("GET", "HEAD"))
     app.add_middleware(RateLimitMiddleware, limit=settings.mcp_requests_per_minute, paths=("/api/graph",), methods=("GET",))
-    # Replays cost nothing but pass the same limit: the path is limited, whatever mode the turn ends up in.
-    app.add_middleware(RateLimitMiddleware, limit=settings.chat_turns_per_minute, paths=("/api/chat/stream",), methods=("POST",))
+    # Questions per address over the last 24 hours. The answer does not state the number: the page
+    # only says that the day's questions are used up. Added before the per-minute limiter, so it
+    # sits inside it: a request that the per-minute limiter refuses does not use up the day.
+    if settings.chat_turns_per_day > 0:
+        app.add_middleware(
+            RateLimitMiddleware,
+            limit=settings.chat_turns_per_day,
+            window_s=DAY_S,
+            paths=("/api/chat/stream",),
+            methods=("POST",),
+            code="DAILY_LIMIT_REACHED",
+            message="You have used all of today's questions.",
+        )
+    # Replays cost nothing but pass the same limits: the path is limited, whatever mode the turn ends up in.
+    app.add_middleware(
+        RateLimitMiddleware,
+        limit=settings.chat_turns_per_minute,
+        paths=("/api/chat/stream",),
+        methods=("POST",),
+        message="Too many questions in a short time.",
+    )
     # Outside the limiters, so that a 429 also carries the CORS headers and the allowed origin can read it.
     app.add_middleware(ApiCorsMiddleware, allow_origin=settings.cors_allow_origin)
     app.add_middleware(BasePathMiddleware, base_paths=base_paths)

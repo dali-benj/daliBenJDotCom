@@ -93,6 +93,7 @@ class Settings:
     mcp_url: str
     cors_allow_origin: str
     chat_turns_per_minute: int
+    chat_turns_per_day: int  # per address, over the last 24 hours; 0 switches the limit off
     mcp_requests_per_minute: int
 
     # --- LLM provider (REQ-SW-004, REQ-QA-004) -------------------------------------
@@ -181,6 +182,7 @@ def load_settings() -> Settings:
         mcp_url=_env_str("MCP_URL", "http://127.0.0.1:8001/mcp"),
         cors_allow_origin=_env_str("CORS_ALLOW_ORIGIN", "https://dalibenj.com"),
         chat_turns_per_minute=_env_int("CHAT_TURNS_PER_MINUTE", 10),
+        chat_turns_per_day=_env_int("CHAT_TURNS_PER_DAY", 10),
         mcp_requests_per_minute=_env_int("MCP_REQUESTS_PER_MINUTE", 30),
         llm_provider=llm_provider,
         llm_effort=_env_str("LLM_EFFORT", "medium"),

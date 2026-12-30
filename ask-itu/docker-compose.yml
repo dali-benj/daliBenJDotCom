@@ -75,6 +75,7 @@ services:
       CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-https://dalibenj.com}
       MCP_URL: http://mcp-server:8001/mcp
       CHAT_TURNS_PER_MINUTE: ${CHAT_TURNS_PER_MINUTE:-10}
+      CHAT_TURNS_PER_DAY: ${CHAT_TURNS_PER_DAY:-10}
       MCP_REQUESTS_PER_MINUTE: ${MCP_REQUESTS_PER_MINUTE:-30}
       # The LLM key lives only in this container (never in mcp-server, the image or the frontend).
       # LLM provider. Empty LLM_PROVIDER: Claude API when a key is set and LLM_BASE_URL is empty.

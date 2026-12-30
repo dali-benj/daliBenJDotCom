@@ -6,7 +6,7 @@ import { scriptFor } from "../../mock/illustrative-turns";
 import type { GatewayEvent } from "../api/types";
 import { secondsUntil } from "../hooks/useCountdown";
 import { citedSourceUrls } from "../state/citations";
-import { formatBand, formatBytes, formatDuration, formatLatency, formatUtc, plainSourceName, replayReason, sourceName, toolAction } from "../state/labels";
+import { formatBand, formatBytes, formatDuration, formatLatency, formatUtc, formatWait, plainSourceName, replayReason, sourceName, toolAction } from "../state/labels";
 import { initialTurnState, turnReducer, type TurnState } from "../state/reducer";
 import { sourcesOf } from "../state/sources";
 import { Answer, REPLAY_NOTE, summaryLine } from "./Answer";
@@ -70,8 +70,8 @@ function hoodHtml(turn: TurnState, selectedCallId: string | null = null, highlig
   );
 }
 
-const askHtml = (appConfig = config, asked = false, retryInS = 0): string =>
-  renderToString(<AskBox config={appConfig} busy={false} asked={asked} retryInS={retryInS} onAsk={noop} onStop={noop} />);
+const askHtml = (appConfig = config, asked = false, retryInS = 0, dailyLimit = false): string =>
+  renderToString(<AskBox config={appConfig} busy={false} asked={asked} retryInS={retryInS} dailyLimit={dailyLimit} onAsk={noop} onStop={noop} />);
 
 describe("client snippets (REQ-UI-005)", () => {
   const snippets = clientSnippets(MCP_URL);
@@ -159,7 +159,25 @@ describe("first screen: what the page is for (REQ-US-001, REQ-UI-004)", () => {
     expect(out).toContain("do not enter personal or confidential data");
     expect(out).toMatch(/<button[^>]*type="submit"[^>]*disabled[^>]*>Ask<\/button>/);
     expect(askHtml(config, true)).toContain("Ask another question");
-    expect(askHtml(config, false, 12)).toContain("You can ask again in 12 s.");
+    expect(askHtml(config, false, 12)).toContain("Too many questions in a short time. You can ask again in 12 s.");
+  });
+
+  it("says that the day's questions are used up, with the wait and without a number of questions", () => {
+    const out = askHtml(config, true, 5 * 3600 + 10 * 60, true);
+    expect(out).toContain("You have used all of today\u2019s questions. You can ask again in 5 h 10 min.");
+    expect(out).not.toContain("Too many questions in a short time");
+    // The limit itself is not shown anywhere on the page, before or after it is reached.
+    expect(askHtml()).not.toMatch(/per day|a day|daily/i);
+    expect(out).not.toMatch(/\b10 questions\b/);
+    const failed = turnReducer(turnReducer(initialTurnState, { type: "turn/started", prompt: "p", promptId: null }), {
+      type: "turn/failed",
+      code: "DAILY_LIMIT_REACHED",
+      message: "You have used all of today's questions.",
+      retryAfterS: 86_400,
+    });
+    const answer = answerHtml(failed, { retryInS: 86_400 });
+    expect(answer).toContain("You have used all of today's questions.");
+    expect(answer).toContain("You can ask again in 24 h.");
   });
 
   it("says so in the question box when live answers are off", () => {
@@ -387,6 +405,11 @@ describe("small helpers", () => {
     expect(replayReason("SOMETHING_NEW")).toBe("the language model is not available");
     expect(formatDuration(5630)).toBe("5.6 s");
     expect(formatDuration(400)).toBe("less than a second");
+    expect(formatWait(20)).toBe("20 s");
+    expect(formatWait(61)).toBe("2 min");
+    expect(formatWait(3600)).toBe("1 h");
+    expect(formatWait(3601)).toBe("1 h 1 min");
+    expect(formatWait(86_399)).toBe("24 h");
     expect(plainSourceName("ITU_RR_2024")).toBe("ITU Radio Regulations, edition of 2024");
     expect(plainSourceName(null)).toBeNull();
     expect(secondsUntil(null, 0)).toBe(0);

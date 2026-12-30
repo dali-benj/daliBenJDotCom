@@ -72,6 +72,32 @@ log_info "Applying database migrations..."
 $COMPOSE_CMD run --rm web python manage.py migrate --noinput
 log_success "Database migrations applied."
 
+# 6b. One-ITU Intelligence Gateway (ask-itu/): a separate compose project.
+#     It starts before step 7 because the nginx container joins its network `one_itu_net`
+#     (declared in docker-compose.override.yml on the server).
+#     Its settings and its LLM key are in a file outside the repository, so that the Django
+#     container, which mounts the repository, cannot read them.
+#     A failure here does not stop the deployment of the main site.
+if [ -f "ask-itu/docker-compose.yml" ]; then
+    if [ ! -f "ask-itu/data/corpus.db" ]; then
+        log_warn "ask-itu/data/corpus.db is missing (it is not in git). Skipping the One-ITU gateway."
+    else
+        ONE_ITU_ENV_FILE="${ONE_ITU_ENV_FILE:-$HOME/one-itu.env}"
+        ONE_ITU_ARGS=()
+        if [ -f "$ONE_ITU_ENV_FILE" ]; then
+            ONE_ITU_ARGS=(--env-file "$ONE_ITU_ENV_FILE")
+        else
+            log_warn "$ONE_ITU_ENV_FILE not found: the One-ITU page will only play recorded answers."
+        fi
+        log_info "Building and starting the One-ITU gateway..."
+        if (cd ask-itu && $COMPOSE_CMD "${ONE_ITU_ARGS[@]}" up -d --build); then
+            log_success "One-ITU gateway started."
+        else
+            log_error "The One-ITU gateway did not start. The main site deployment continues."
+        fi
+    fi
+fi
+
 # 7. Start/Restart services in detached mode
 log_info "Recreating and restarting containers..."
 $COMPOSE_CMD up -d --remove-orphans
@@ -85,6 +111,9 @@ docker image prune -f >/dev/null 2>&1 || true
 echo ""
 log_info "Current running containers:"
 $COMPOSE_CMD ps
+if [ -f "ask-itu/docker-compose.yml" ]; then
+    (cd ask-itu && $COMPOSE_CMD ps) || true
+fi
 
 echo ""
 log_success "Deployment completed successfully!"

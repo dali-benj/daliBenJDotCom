@@ -118,6 +118,14 @@ Then add the routes to the reverse proxy of the site:
 - Caddy: paste `deploy/Caddyfile.snippet` into the site block.
 - nginx: paste `deploy/nginx.snippet.conf` into the server block.
 
+On dalibenj.com the reverse proxy is the nginx container of the main site, and Cloudflare is in front of it. The routes are in `nginx/nginx.conf` at the repository root. Three points differ from the snippet:
+
+1. nginx takes the visitor address and scheme from Cloudflare's headers, and only for requests that come from Cloudflare's address ranges. The rate limits are per visitor address.
+2. The container names are resolved per request. If the gateway is down, only `/portfolio/ask-itu` answers 502.
+3. The nginx container joins the network `one_itu_net`. On the server this is declared in `docker-compose.override.yml` (not in git).
+
+On the server the settings and the LLM key are in `~/one-itu.env`, outside the repository, because the Django container mounts the repository. `deploy.sh` at the repository root starts the gateway with that file.
+
 `--env-file` only feeds the `${...}` placeholders of `docker-compose.yml`. The web-app container receives the LLM key and no other variable of that file; the mcp-server container receives no key. With `--env-file`, compose does not read `.env`, so pass both files if both exist (`--env-file .env --env-file ../secret.env`).
 
 Both containers run as uid 10001 with a read-only root filesystem, no capabilities and a memory limit. The ports are published on 127.0.0.1 only.
@@ -132,6 +140,7 @@ Main settings (all in `.env.example`):
 | `LLM_PROVIDER`, `LLM_BASE_URL` | `openai` plus a base URL selects an OpenAI-compatible provider instead. |
 | `LLM_DAILY_TOKEN_BUDGET`, `LLM_DAILY_USD_CAP` | Daily spending ceiling. |
 | `CHAT_TURNS_PER_MINUTE`, `MCP_REQUESTS_PER_MINUTE` | Per-address rate limits (10 and 30). |
+| `CHAT_TURNS_PER_DAY` | Questions per address over the last 24 hours (10). `0` switches it off. The page does not show the number. |
 | `ONE_ITU_ICT_SOURCE` | `auto`, `datahub` or `data360`. See deviation 1. |
 | `PUBLIC_BASE_URL`, `MCP_ALLOWED_HOSTS`, `MCP_ALLOWED_ORIGINS` | Public address and Host/Origin validation. |
 
@@ -163,6 +172,7 @@ With a Claude key, the playground answers free-form questions live. The model ca
 |---|---|---|
 | MCP requests per address | 30 per minute | `MCP_REQUESTS_PER_MINUTE` |
 | Chat turns per address | 10 per minute | `CHAT_TURNS_PER_MINUTE` |
+| Chat turns per address | 10 per 24 hours, counted in memory (a restart resets the count) | `CHAT_TURNS_PER_DAY` |
 | Config, tools and health calls per address | 120 per minute | web app |
 | Open chat streams, all modes | 50, then HTTP 503 with `Retry-After` | web app |
 | Concurrent turns that use the LLM | 10 | web app |
@@ -177,8 +187,8 @@ The per-address limits apply to requests that arrive through the reverse proxy. 
 
 Checked on the development machine on 2026-12-29:
 
-1. Backend tests: 1518 passed, 4 skipped (the 4 call live upstream APIs). Lint clean.
-2. Frontend: type check, 166 unit tests, build, bundle check (36.4 KB of JS and CSS, gzipped), contrast check (52 colour pairs, 0 below WCAG 2.1 AA).
+1. Backend tests: 1522 passed, 4 skipped (the 4 call live upstream APIs). Lint clean.
+2. Frontend: type check, 167 unit tests, build, bundle check (36.6 KB of JS and CSS, gzipped), contrast check (52 colour pairs, 0 below WCAG 2.1 AA).
 3. Real MCP client (`mcp` SDK): 13 read-only tools listed and called on both protocol versions, directly and through Caddy and nginx test proxies that use the shipped snippets.
 4. About 420 real tool calls with normal and hostile inputs. All 27 footnotes match `corpus.db` character for character. The conflict results match the 9 normative and 5 informative superseded references found by SQL.
 5. Docker: both containers healthy, uid 10001, read-only root filesystem, `corpus.db` not writable, about 145 MiB of memory in total.
@@ -210,7 +220,7 @@ Not checked:
 4. **Runtime volume.** `runtime.db` is in a named Docker volume, not a bind mount of `./data/runtime`, because the non-root container user cannot write a host-owned bind mount.
 5. **Reverse proxy.** The SAD assumes Caddy. A snippet for nginx is provided as well.
 6. **MCP SDK.** The server uses `mcp` 2.4.1 (`MCPServer`), not the older `FastMCP` class named in the SAD.
-7. **HSTS.** The apps send `Strict-Transport-Security` with `includeSubDomains`, as the SAD asks. This binds every subdomain of the host to HTTPS for one year in browsers that visited the app. Remove `includeSubDomains` in `src/one_itu_common/http_middleware.py` and in the proxy snippets if a subdomain serves plain HTTP.
+7. **HSTS.** The apps send `Strict-Transport-Security: max-age=31536000` without `includeSubDomains`. The SAD asks for `includeSubDomains`. It was removed before the first deployment (2026-12-30): the main site sends no HSTS header, and the clause would bind every subdomain of the host to HTTPS for one year in each browser that visited the page. To restore it, change the header in `src/one_itu_common/http_middleware.py`, in the proxy snippets and in `nginx/nginx.conf`.
 8. **Outbound User-Agent.** The default is generic. Set `ONE_ITU_HTTP_USER_AGENT` to identify the deployment to the API operators.
 9. **LLM adapter.** The SRS asks for an OpenAI-compatible adapter (REQ-SW-004). That adapter exists, and a native Claude provider was added next to it.
 10. **Page layout (REQ-UI-002, REQ-UI-003).** The SRS asks for 3 panes shown side by side on a desktop screen (answer, tool trace, citation graph), tabs on a phone, and a pan-and-zoom node graph. The owner reviewed that page and asked for a product that a visitor without a background in AI can use. The page now has one column: the question box, the examples and the cited answer. The content of panes 2 and 3 is kept, behind the switch "Show what happened under the hood". The node graph is replaced by a reference check: one bar with the count of each finding, then every citing standard with its citations listed under it, each with a verdict in words ("Replaced edition", "Inconsistent edition", "Not matched", "Up to date") and the cited clause on demand. The reference check appears when a question triggers a standards lookup; it is no longer loaded at page start. The d3 libraries were removed. The colours, the two typefaces, the unofficial badge, the footer statement, the 3 one-click examples, the MCP connection dialog and the status notices follow the SAD as before.

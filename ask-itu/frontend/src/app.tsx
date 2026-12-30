@@ -25,6 +25,7 @@ import { citedSourceUrls, type GraphTarget, graphTargetForAnchor } from "./state
 import { initialTurnState, isBusy, turnReducer } from "./state/reducer";
 import { createSessionId } from "./state/session";
 import { sourcesOf } from "./state/sources";
+import { DAILY_LIMIT_CODE } from "./state/labels";
 
 type Boot = { status: "loading" } | { status: "ready"; config: AppConfig } | { status: "failed"; error: ApiError };
 type DialogId = "connect" | "scope" | null;
@@ -178,6 +179,7 @@ function Workspace({ config }: WorkspaceProps): JSX.Element {
           busy={busy}
           asked={asked}
           retryInS={retryInS}
+          dailyLimit={turn.error?.code === DAILY_LIMIT_CODE}
           onAsk={(prompt) => void runTurn(prompt, null)}
           onStop={stopTurn}
         />

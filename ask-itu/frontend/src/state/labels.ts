@@ -133,3 +133,20 @@ export function formatDuration(ms: number): string {
 export function formatBand(startMhz: number, endMhz: number): string {
   return `${startMhz}\u2013${endMhz} MHz`;
 }
+
+/** A wait in words: "20 s", "12 min" or "5 h 10 min". Minutes are rounded up, so the wait is never understated. */
+export function formatWait(seconds: number): string {
+  if (seconds < 60) {
+    return `${Math.max(0, Math.ceil(seconds))} s`;
+  }
+  const minutes = Math.ceil(seconds / 60);
+  if (minutes < 60) {
+    return `${minutes} min`;
+  }
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest === 0 ? `${hours} h` : `${hours} h ${rest} min`;
+}
+
+/** Error code of the gateway when a visitor has used the questions of the day. */
+export const DAILY_LIMIT_CODE = "DAILY_LIMIT_REACHED";

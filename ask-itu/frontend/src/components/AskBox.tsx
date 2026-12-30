@@ -7,7 +7,7 @@ import type { JSX } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 
 import type { AppConfig } from "../api/types";
-import { LEGAL_NOTICE, replayReason } from "../state/labels";
+import { formatWait, LEGAL_NOTICE, replayReason } from "../state/labels";
 import { StopIcon } from "./icons";
 
 interface AskBoxProps {
@@ -17,6 +17,8 @@ interface AskBoxProps {
   asked: boolean;
   /** Seconds left before another question may be sent after an HTTP 429, or 0. */
   retryInS: number;
+  /** True when the wait is because the visitor has used the questions of the day. */
+  dailyLimit?: boolean;
   onAsk: (prompt: string) => void;
   onStop: () => void;
 }
@@ -24,7 +26,7 @@ interface AskBoxProps {
 /** Show the character count only when the limit is close. */
 const COUNTER_FROM = 0.8;
 
-export function AskBox({ config, busy, asked, retryInS, onAsk, onStop }: AskBoxProps): JSX.Element {
+export function AskBox({ config, busy, asked, retryInS, dailyLimit = false, onAsk, onStop }: AskBoxProps): JSX.Element {
   const [draft, setDraft] = useState("");
   const input = useRef<HTMLTextAreaElement>(null);
   const wasBusy = useRef(false);
@@ -99,7 +101,12 @@ export function AskBox({ config, busy, asked, retryInS, onAsk, onStop }: AskBoxP
       </div>
       <p id="question-help" class="ask__help">
         <span class="visually-hidden">Enter asks, Shift+Enter adds a line. </span>
-        {retryInS > 0 ? <strong class="ask__wait">Too many questions in a short time. You can ask again in {retryInS} s. </strong> : null}
+        {retryInS > 0 ? (
+          <strong class="ask__wait">
+            {dailyLimit ? "You have used all of today\u2019s questions." : "Too many questions in a short time."} You can ask
+            again in {formatWait(retryInS)}.{" "}
+          </strong>
+        ) : null}
         {draft.length >= maxChars * COUNTER_FROM ? (
           <span class="ask__count">
             {draft.length} of {maxChars} characters.{" "}

@@ -54,7 +54,7 @@ BOUNDARY = make_envelope(
     source="ITU_STANDARDS_GRAPH", verification="NOT_FOUND",
 )
 SECURITY_HEADERS = {
-    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "strict-transport-security": "max-age=31536000",
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
     "x-frame-options": "DENY",
@@ -382,6 +382,54 @@ async def test_chat_turns_are_limited_per_address_and_replays_count(tmp_path):
     assert other_visitor.status_code == 200 and config.status_code == 200
     for header, value in SECURITY_HEADERS.items():
         assert third_turn.headers[header] == value
+
+
+async def test_questions_are_limited_per_address_per_day_without_stating_the_number(tmp_path):
+    settings = make_settings(tmp_path, chat_turns_per_day=3, chat_turns_per_minute=50)
+    app, _, _ = build_app(tmp_path, model=None, settings=settings)
+    visitor = {"X-Forwarded-For": "203.0.113.9"}
+    async with client_for(app) as client:
+        allowed = [await client.post("/api/chat/stream", json=chat_body(), headers=visitor) for _ in range(3)]
+        refused = await client.post("/api/chat/stream", json=chat_body(), headers=visitor)
+        other_visitor = await client.post("/api/chat/stream", json=chat_body(), headers={"X-Forwarded-For": "198.51.100.4"})
+        config = await client.get("/api/config", headers=visitor)
+
+    assert [turn.status_code for turn in allowed] == [200, 200, 200]
+    assert refused.status_code == 429
+    error = refused.json()["error"]
+    assert error["code"] == "DAILY_LIMIT_REACHED"
+    assert error["message"] == "You have used all of today's questions."
+    # The wait runs until the oldest of the day's questions is 24 hours old.
+    assert 86_000 <= int(refused.headers["retry-after"]) <= 86_401
+    assert error["retry_after_s"] == int(refused.headers["retry-after"])
+    # The number is not told to the visitor: not in the refusal and not in the page's configuration.
+    assert "3" not in error["message"] and "chat_turns_per_day" not in config.text
+    assert other_visitor.status_code == 200 and config.status_code == 200
+    for header, value in SECURITY_HEADERS.items():
+        assert refused.headers[header] == value
+
+
+async def test_a_question_refused_by_the_per_minute_limit_does_not_use_up_the_day(tmp_path):
+    settings = make_settings(tmp_path, chat_turns_per_day=2, chat_turns_per_minute=1)
+    app, _, _ = build_app(tmp_path, model=None, settings=settings)
+    visitor = {"X-Forwarded-For": "203.0.113.9"}
+    async with client_for(app) as client:
+        first = await client.post("/api/chat/stream", json=chat_body(), headers=visitor)
+        too_fast = [await client.post("/api/chat/stream", json=chat_body(), headers=visitor) for _ in range(5)]
+
+    assert first.status_code == 200
+    assert {turn.status_code for turn in too_fast} == {429}
+    # Five refusals later the answer is still "too fast", not "the day is used up".
+    assert {turn.json()["error"]["code"] for turn in too_fast} == {"RATE_LIMITED"}
+
+
+async def test_the_daily_limit_can_be_switched_off(tmp_path):
+    settings = make_settings(tmp_path, chat_turns_per_day=0, chat_turns_per_minute=50)
+    app, _, _ = build_app(tmp_path, model=None, settings=settings)
+    visitor = {"X-Forwarded-For": "203.0.113.9"}
+    async with client_for(app) as client:
+        turns = [await client.post("/api/chat/stream", json=chat_body(), headers=visitor) for _ in range(12)]
+    assert {turn.status_code for turn in turns} == {200}
 
 
 async def test_graph_requests_are_limited_per_address(tmp_path):
