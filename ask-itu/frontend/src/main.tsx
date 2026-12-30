@@ -9,7 +9,7 @@ import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/app.css";
-import "./styles/dialogs.css";
+import "./styles/dialog.css";
 import "./styles/hood.css";
 
 import { render } from "preact";

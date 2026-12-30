@@ -1,0 +1,167 @@
+/* --- Dialogs (REQ-UI-005) ---------------------------------------------------------------- */
+
+.dialog {
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(820px, calc(100dvh - 24px));
+  padding: 0;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-panel);
+  background: var(--white);
+  color: var(--slate);
+}
+
+.dialog--wide {
+  width: min(860px, calc(100vw - 24px));
+}
+
+.dialog::backdrop {
+  background: rgb(15 41 66 / 55%);
+}
+
+.dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dialog__header h2 {
+  font-size: 16px;
+}
+
+.dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.dialog__body section > * + * {
+  margin-top: 8px;
+}
+
+.dialog__body h3 {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.dialog__body h4 {
+  font-size: 13px;
+}
+
+.dialog__body h5 {
+  font-size: 12px;
+}
+
+.endpoint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--blue-strong);
+  border-radius: var(--radius);
+  background: var(--blue-tint);
+}
+
+.endpoint__url {
+  flex: 1;
+  min-width: 0;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.snippets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 10px;
+}
+
+.snippet {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.snippet__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.snippet__head .muted {
+  font-size: 12px;
+}
+
+.catalog__suite h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.catalog__list {
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.catalog__tool + .catalog__tool {
+  border-top: 1px solid var(--border);
+}
+
+.catalog__tool summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 7px 10px;
+}
+
+.catalog__tool summary:hover {
+  background: var(--canvas);
+}
+
+.catalog__name {
+  color: var(--navy);
+  font-weight: 650;
+}
+
+.catalog__title {
+  flex: 1;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.catalog__tool details > :not(summary) {
+  margin: 0 10px 10px;
+}
+
+.catalog__description {
+  font-size: 13px;
+}
+
+.sources {
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.sources li + li {
+  margin-top: 4px;
+}
+
