@@ -196,12 +196,22 @@ Checked on the development machine on 2026-12-29:
 7. Latency: p95 from 3 ms to 12 ms per tool call on cached or local data. 10 parallel sessions answered, first chunk within 12 ms.
 8. Headless Chromium, after the redesign of the page (deviation 10): screenshots reviewed at 1440x900 and 390x844 with the mock API (first screen, progress, answer, sources, technical view, reference check), no console error and no horizontal overflow. On the page served by Docker at 1440x900: 1 live question (4 of 4 citations matched, 4 links to official records, reference check shown), both dialogs open and close with Escape and return focus, keyboard order checked, no console error. The 68-check script that ran on the earlier 3-pane page was not ported and not rerun.
 9. Requirement audit: 81 of 99 SRS and SAD items met, 16 partial, 0 not met, 2 not verifiable here. Most partial items were fixed after the audit and are not re-audited.
+10. A fresh clone of the repository (2026-12-30): both images build; backend 1234 passed and 292 skipped (they need `data/corpus.db`, which is not in git); frontend 167 passed.
+11. Deployment on dalibenj.com (2026-12-30), checked from outside through Cloudflare:
+    - The page, the API and the bare-path redirect answer over HTTPS. The security headers are present.
+    - 1 live question in headless Chromium: 2 of 2 citations matched, 2 links to official records.
+    - A live answer streamed without buffering: lookup events after 1.4 s and 2.6 s, the answer after 12 s.
+    - A real MCP client (`mcp` SDK) listed the 13 tools and called 2 of them.
+    - 34 MCP requests from one machine arrived through 9 Cloudflare addresses and were counted as one visitor: 30 allowed, then HTTP 429. A request from another address was allowed at the same moment.
+    - On the server: both containers healthy, uid 10001, read-only root filesystem. The LLM key is present only in the web-app container.
+    - The main site answered HTTP 200 again 1.3 s after its nginx container was replaced.
 
 Not checked:
 
 1. The OpenAI-compatible LLM path against a real provider (fakes only). The Claude path was checked live: 3 adapter requests and 6 full turns (5 free-form, 1 hero prompt), all validated, 1 of them in Docker. `claude-sonnet-5-6` and `claude-haiku-5-5` were run on the same 4 questions (see "LLM provider"). The refusal path and the daily ceiling were not exercised live.
 2. The ITU DataHub client against the live API (HTTP 403, see deviation 1).
-3. The real server: TLS, the HTTP to HTTPS redirect, uptime.
+3. On the real server: uptime, and `deploy.sh` with its new gateway step (the first deployment was done step by step, not with the script). Cloudflare terminates TLS and reaches the server over plain HTTP on port 80. Cloudflare does not redirect HTTP to HTTPS for this site: `http://dalibenj.com/portfolio/ask-itu/` answers over HTTP. Both are settings of the Cloudflare zone, not of this project.
+5. Cloudflare Web Analytics: Cloudflare adds its beacon script to the page, and the page's Content-Security-Policy blocks it (one console error per visit, no effect on the page). The SAD allows no third-party host, so the policy was left as it is.
 4. MCP Inspector and Claude Desktop as clients. Firefox, Safari and screen readers.
 
 ## Known limits
